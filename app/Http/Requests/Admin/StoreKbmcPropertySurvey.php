@@ -49,7 +49,9 @@ class StoreKbmcPropertySurvey extends FormRequest
             'final_bill'=>'required_if:type_of_property_transfer,कु.ब.न.प. द्वारे बांधलेले',
             'sub_malmata' => 'required_if:malmata_types,उद्यान,शौचालय,शाळा',
             'length'=>'required',
-            'breadth'=>'required'
+            'breadth'=>'required',
+            'longitude'=>'required',
+            'lattitude'=>'required'
         ];
     }
 }

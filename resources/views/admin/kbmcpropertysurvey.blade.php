@@ -8,6 +8,7 @@
     <div class="row" id="addContainer" style="display:none;">
         <div class="col-sm-12">
             <div class="card">
+                <meta http-equiv="Permissions-Policy" content="geolocation=(self)">
                 <header class="card-header">
                     <h4 class="card-title">Add DateWiseWorkSheet</h4>
                 </header>
@@ -441,12 +442,12 @@
                             </div>
                              <div class="col-md-4">
                               <label for="lattitude" class="col-form-label">Lattitude <span class="text-danger">*</span></label>
-                              <input type="text" class="form-control" id="lattitude" name="lattitude" placeholder="Enter lattitude" disabled>
+                              <input type="text" class="form-control" id="lattitude" name="lattitude" placeholder="Enter lattitude">
                               <span class="text-danager invalid lattitude_err"></span>
                             </div>
                             <div class="col-md-4">
                                 <label for="longitude" class="col-form-label">Longitude <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="longitude" name="longitude" placeholder="Enter longitude" disabled>
+                                <input type="text" class="form-control" id="longitude" name="longitude" placeholder="Enter longitude">
                                 <span class="text-danager invalid longitude_err"></span>
                             </div>
                             <div class="col-md-4">

@@ -28,7 +28,7 @@ class SecurityHeaders
         $response->headers->set('Content-Security-Policy', "default-src 'self' 'unsafe-inline' 'unsafe-eval' data: https:;  img-src 'self' data: https:;font-src 'self' data: https:");
         $response->headers->set('Access-Control-Allow-Origin', 'SAMEORIGIN');
         $response->headers->set('Cross-Origin-Resource-Policy', 'SAMEORIGIN');
-        $response->headers->set('Permissions-Policy', 'accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()');
+        $response->headers->set('Permissions-Policy', 'accelerometer=(), camera=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()');
         $response->headers->set('Access-Control-Allow-Methods', 'GET,POST');
         $response->headers->set('Access-Control-Allow-Headers', 'Content-Type,Authorization,X-Requested-With,X-CSRF-Token');
 

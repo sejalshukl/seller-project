@@ -39,6 +39,8 @@ class KbmcPropertySurvey extends Model
        'pic_four',
        'sub_malmata',
        'breadth',
-       'length'
+       'length',
+       'longitude',
+       'lattitude'
     ];
 }

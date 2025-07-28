@@ -166,6 +166,7 @@ class KbmcPropertySurveyController extends Controller
                 if ($surveyproperty->$field && Storage::disk('public')->exists($surveyproperty->$field)) {
                     Storage::disk('public')->delete($surveyproperty->$field);
                 }
+
                 // Store new image
                 $path = $request->file($field)->store('kbmc_images', 'public');
                 $input[$field] = $path;
