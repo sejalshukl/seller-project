@@ -94,6 +94,26 @@ class PermissionTableSeeder extends Seeder
                 'name' => 'wards.delete',
                 'group' => 'wards',
             ],
+            [
+                'id'=>17,
+                'name'=>'kbmc-proerty-survey.view',
+                'group'=>'kbmcpropertysurvey'
+            ],
+            [
+                'id'=>18,
+                'name'=>'kbmc-proerty-survey.create',
+                'group'=>'kbmcpropertysurvey'
+            ],
+            [
+                'id'=>19,
+                'name'=>'kbmc-proerty-survey.edit',
+                'group'=>'kbmcpropertysurvey'
+            ],
+            [
+                'id'=>20,
+                'name'=>'kbmc-proerty-survey.delete',
+                'group'=>'kbmcpropertysurvey'
+            ]
         ];
 
         foreach ($permissions as $permission)

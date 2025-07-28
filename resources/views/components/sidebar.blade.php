@@ -61,14 +61,53 @@
                             </ul>
                         </div>
                     </li>
-                @endcanany
 
+                @endcanany
 
                 <li class="nav-item">
                     <a class="nav-link menu-link  {{ request()->routeIs('show-change-password') ? 'active' : 'collapsed' }}" href="{{ route('show-change-password') }}">
                         <i class="ri-lock-password-line"></i>
                         <span data-key="t-dashboards">Change Password</span>
                     </a>
+                </li>
+
+                {{-- <li class="nav-item">
+                    <a class="nav-link menu-link  {{ request()->routeIs('kbmc-proerty-survey') ? 'active' : 'collapsed' }}" href="{{ route('kbmc-proerty-survey.index') }}">
+                        <i class="ri-home-gear-line"></i>
+                        <span data-key="t-dashboards">Kbmc Property Survey</span>
+                    </a>
+                </li> --}}
+                <li class="nav-item">
+                    <a class="nav-link menu-link {{ request()->routeIs('kbmc-proerty-survey.*') ? 'active' : 'collapsed' }}"
+                    href="#sidebarKbmcSurvey" data-bs-toggle="collapse"
+                    role="button" aria-expanded="{{ request()->routeIs('kbmc-proerty-survey.*') ? 'true' : 'false' }}"
+                    aria-controls="sidebarKbmcSurvey">
+                        <i class="ri-home-gear-line"></i>
+                        <span>Kbmc Property Survey</span>
+                    </a>
+                    <div class="collapse {{ request()->routeIs('kbmc-proerty-survey.*') ? 'show' : '' }}" id="sidebarKbmcSurvey">
+                        <ul class="nav nav-sm flex-column">
+                            <li class="nav-item">
+                                <a href="{{ route('kbmc-proerty-survey.index') }}"
+                                class="nav-link {{ request()->routeIs('kbmc-proerty-survey.index') ? 'active' : '' }}">
+                                    Kbmc Property Survey
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="{{ route('kbmc-proerty-survey.draft') }}"
+                                class="nav-link {{ request()->routeIs('kbmc-proerty-survey.draft') ? 'active' : '' }}">
+                                    Draft
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="{{ route('kbmc-proerty-survey.submmited') }}"
+                                class="nav-link {{ request()->routeIs('kbmc-proerty-survey.submmited') ? 'active' : '' }}">
+                                    Submitted
+                                </a>
+                            </li>
+
+                        </ul>
+                    </div>
                 </li>
 
             </ul>

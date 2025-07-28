@@ -1,0 +1,214 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\KbmcPropertySurvey;
+use Illuminate\Http\Request;
+use App\Http\Requests\Admin\StoreKbmcPropertySurvey;
+use App\Http\Requests\Admin\UpdateKbmcPropertySurvey;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
+
+
+class KbmcPropertySurveyController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        $surveyproperty = KbmcPropertySurvey::latest()->get();
+
+        return view('admin.kbmcpropertysurvey')->with(['surveyproperty'=> $surveyproperty
+    ]);
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        //
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(StoreKbmcPropertySurvey $request)
+    {
+    try {
+        // DB::beginTransaction();
+        // dd($request->all());
+        // Get validated input
+        $input = $request->validated();
+        //  Log::info('input',[$input]);
+        // Check action
+        if ($request->input('action') === 'submit') {
+            $input['is_draft'] = 0; // Submit button clicked
+        } else {
+            $input['is_draft'] = 1; // Draft or fallback
+
+        }
+        //  Log::info('input 53',[$input]);
+        // Create record
+
+          $imageFields = [
+            'pic_one',
+            'pic_two',
+            'pic_three',
+            'pic_four',
+            'property_layout',
+            'survey_no_doc',
+            'seven_tewelve',
+            'estimates',
+            'techinal_section',
+            'administrative_approval',
+            'final_bill'
+        ];
+
+        // Handle each image input
+        foreach ($imageFields as $field) {
+            if ($request->hasFile($field)) {
+                $file = $request->file($field);
+                $path = $file->store('kbmc_images', 'public'); // saves to storage/app/public/kbmc_images
+                $input[$field] = $path; // store path in the input to save in DB
+            }
+        }
+
+        KbmcPropertySurvey::create($input);
+
+        // DB::commit();
+
+        return response()->json([
+            'success' => $input['is_draft']
+                        ? 'Saved as draft successfully!'
+                        : 'Submitted successfully!'
+        ]);
+
+    } catch (\Exception $e) {
+        // DB::rollBack();
+        return $this->respondWithAjax($e, 'creating', 'kbmcsurveyreport');
+    }
+   }
+
+    public function draft(){
+
+        $surveyproperty = KbmcPropertySurvey::where('is_draft',1)
+                ->latest()
+                ->get();
+        return view('admin.draft')->with(['surveyproperty' => $surveyproperty]);
+    }
+
+    public function submmited(){
+        $surveyproperty = KbmcPropertySurvey::where('is_draft',0)
+                ->latest()
+                ->get();
+        return view('admin.submmited')->with(['surveyproperty'=> $surveyproperty]);
+    }
+
+
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(string $id)
+    {
+        $surveyproperty = KbmcPropertySurvey::find($id);
+        if ($surveyproperty)
+        {
+            $response = [
+                'result' => 1,
+                'surveyproperty' => $surveyproperty,
+            ];
+        }
+        else
+        {
+            $response = ['result' => 0];
+        }
+        return $response;
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+   public function update(UpdateKbmcPropertySurvey $request, $id)
+   {
+    try {
+        DB::beginTransaction();
+
+        $surveyproperty = KbmcPropertySurvey::findOrFail($id);
+        $input = $request->validated();
+
+        if($request->input('action') === 'submit'){
+            $input['is_draft']=0;
+        }else{
+            $input['is_draft']=1;
+        }
+
+        // List of image fields
+        $imageFields = [ 'pic_one','pic_two','pic_three','pic_four','property_layout','survey_no_doc','seven_tewelve'];
+
+        foreach ($imageFields as $field) {
+            if ($request->hasFile($field)) {
+                // Optional: Delete old image if it exists
+                if ($surveyproperty->$field && Storage::disk('public')->exists($surveyproperty->$field)) {
+                    Storage::disk('public')->delete($surveyproperty->$field);
+                }
+                // Store new image
+                $path = $request->file($field)->store('kbmc_images', 'public');
+                $input[$field] = $path;
+            }
+        }
+
+        $surveyproperty->update($input);
+
+        DB::commit();
+
+        return response()->json([
+            'success' => $input['is_draft']
+                ? 'Saved as draft successfully!'
+                : 'Updated and submitted successfully!' ]);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return $this->respondWithAjax($e, 'updating', 'kbmcpropertysurvey');
+        }
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        try {
+            DB::beginTransaction();
+            $surveyproperty = KbmcPropertySurvey::findOrFail($id);
+            $surveyproperty->delete();
+            DB::commit();
+            return response()->json(['success' => 'kbmcsurveyreport deleted successfully!']);
+        } catch (\Exception $e) {
+            return $this->respondWithAjax($e, 'deleting', 'kbmcsurveyreport');
+        }
+    }
+
+    protected function respondWithAjax($e, $action = '', $entity = '')
+    {
+        DB::rollBack();
+
+        return response()->json([
+            'error' => "An error occurred while $action the $entity.",
+            'message' => $e->getMessage(),
+        ], 500);
+    }
+}

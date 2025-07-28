@@ -1,0 +1,949 @@
+<x-admin.layout>
+    <x-slot name="title">Kbmc Property Survey</x-slot>
+    <x-slot name="heading">Kbmc Property Survey</x-slot>
+    {{-- <x-slot name="subheading">Test</x-slot> --}}
+
+
+    <!-- Add Form -->
+    <div class="row" id="addContainer" style="display:none;">
+        <div class="col-sm-12">
+            <div class="card">
+                <header class="card-header">
+                    <h4 class="card-title">Add DateWiseWorkSheet</h4>
+                </header>
+                <form class="theme-form" name="addForm" id="addForm" enctype="multipart/form-data">
+                    @csrf
+
+                    <div class="card-body">
+                         <input type="hidden" name="is_draft" id="is_draft" value="0">
+                        <div class="mb-3 row">
+                            <div class="col-md-4">
+                                <label class="col-form-label" for="malmata_types">Malmata Types/मालमाटा प्रकार<span class="text-danger">*</span></label>
+                                <select name="malmata_types" id="malmata_types" class="form-control">
+                                    <option value="" class="">--Select Malmata Types/मालमाटा प्रकार--</option>
+                                    <option value="उद्यान">उद्यान</option>
+                                    <option value="समाज मंदिर">समाज मंदिर</option>
+                                    <option value="मोकळी जागा">मोकळी जागा</option>
+                                    <option value="जिमखाना">जिमखाना</option>
+                                    <option value="जिम">जिम</option>
+                                    <option value="अभ्यासिका">अभ्यासिका</option>
+                                    <option value="वाचनालय">वाचनालय</option>
+                                    <option value="शॉपिंग सेंटर">शॉपिंग सेंटर</option>
+                                    <option value="भाजी मार्केट">भाजी मार्केट</option>
+                                    <option value="हॉल">हॉल </option>
+                                    <option value="दवाखाना">दवाखाना </option>
+                                    <option value="वाहन तळ">वाहन तळ</option>
+                                    <option value="टाऊन सेंटर">टाऊन सेंटर</option>
+                                    <option value="शौचालय">शौचालय</option>
+                                    <option value="मैदाने">मैदाने</option>
+                                    <option value="शाळा">शाळा</option>
+                                    <option value="इतर">इतर</option>
+                                </select>
+                                <span class="text-danger invalid malmata_types_err"></span>
+                            </div>
+                            <div class="col-md-4" id="sub_dropdown_container" style="display:none;">
+                                <label class="col-form-label" for="sub_malmata">Sub Types/उप प्रकार</label>
+                                <select name="sub_malmata" id="sub_malmata" class="form-control">
+                                    <option value="">--Select Sub Type--</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="col-form-label" for="ward">Ward/वार्ड<span class="text-danger">*</span></label>
+                                 <select name="ward" id="ward" class="form-control">
+                                    <option value="" class="">--Select Ward--</option>
+                                    <option value="वॉर्ड १" class="">वॉर्ड १</option>
+                                    <option value="वॉर्ड २" class="">वॉर्ड २</option>
+                                    <option value="वॉर्ड ३" class="">वॉर्ड ३</option>
+                                    <option value="वॉर्ड ४" class="">वॉर्ड ४</option>
+                                 </select>
+                                <span class="text-danger invalid ward_err"></span>
+                            </div>
+                             <div class="col-md-4">
+                                <label class="col-form-label" for="address">Address/पत्ता<span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="address" name="address" placeholder="Enter Address">
+                                <span class="text-danger invalid address_err"></span>
+                            </div>
+                             <div class="col-md-4">
+                                <label class="col-form-label" for="survey_no">Survey Number/सर्वेक्षण क्रमांक<span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="survey_no" name="survey_no" placeholder="Enter survey no">
+                                <span class="text-danger invalid survey_no_err"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="col-form-label" for="group_no">Group Number/गट क्रमांक<span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="group_no" name="group_no" placeholder="Enter group no">
+                                <span class="text-danger invalid group_no_err"></span>
+                            </div>
+                              <div class="col-md-4">
+                                <label class="col-form-label" for="part_no">Port Number/पोर्ट क्रमांक<span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="part_no" name="part_no" placeholder="Enter port no">
+                                <span class="text-danger invalid part_no_err"></span>
+                            </div>
+                               <div class="col-md-4">
+                                <label class="col-form-label" for="state_of_affairs">State Of Affairs/सध्यस्थिति<span class="text-danger">*</span></label>
+                                <select name="state_of_affairs" id="state_of_affairs" class="form-control">
+                                    <option value="" class="">--Select State Of Affairs/सध्यस्थिति--</option>
+                                    <option value="बिल्डिंग" class="">बिल्डिंग</option>
+                                    <option value="नगरसेवक" class="">नगरसेवक</option>
+                                    <option value="कु.ब.न.प." class="">कु.ब.न.प.</option>
+                                    <option value="मोकळी जागा" class="">मोकळी जागा</option>
+                                    <option value="बंद" class="">बंद</option>
+                                </select>
+                                <span class="text-danger invalid state_of_affairs_err"></span>
+                            </div>
+                             <div class="col-md-4">
+                                <label class="col-form-label" for="compound_wall">Compound Wall/कंपाऊंड वॉल आहे का?<span class="text-danger">*</span></label>
+                                <select name="compound_wall" id="compound_wall" class="form-control">
+                                    <option value="" class="">--Compound Wall/कंपाऊंड वॉल आहे का?--</option>
+                                    <option value="हो" class="">हो</option>
+                                    <option value="नाही" class="">नाही</option>
+                                </select>
+                                <span class="text-danger invalid compound_wall_err"></span>
+                            </div>
+                             <div class="col-md-4">
+                                <label class="col-form-label" for="is_eligible_to_admission">Is Eligible To Admission/योग्य प्रवेश उपलब्ध आहे का?<span class="text-danger">*</span></label>
+                                <select name="is_eligible_to_admission" id="is_eligible_to_admission" class="form-control">
+                                    <option value="" class="">--Is Eligible to To Admission / योग्य प्रवेश उपलब्ध आहे का?--</option>
+                                    <option value="हो" class="">हो</option>
+                                    <option value="नाही" class="">नाही</option>
+                                </select>
+                                <span class="text-danger invalid is_eligible_to_admission_err"></span>
+                            </div>
+                             <div class="col-md-4">
+                                 <label for="length" class="col-form-label">Length <span class="text-danger">*</span></label>
+                                 <input type="text" class="form-control" id="length" name="length" placeholder="Enter Length">
+                                 <span class="text-danger invalid length_err"></span>
+                             </div>
+                             <div class="col-md-4">
+                                <label for="breadth" class="col-form-label">Breadth <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="breadth" name="breadth" placeholder="Enter Breadth">
+                                <span class="text-danger invalid breadth_err"></span>
+                             </div>
+                             <div class="col-md-4">
+                                <label class="col-form-label" for="area">Area/क्षेत्रफळ<span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="area" name="area" placeholder="Enter area" readonly>
+                                <span class="text-danger invalid area_err"></span>
+                             </div>
+                             {{-- <div class="col-md-4">
+                                <label class="col-form-label" for="type_of_property_transfer">Type Of Property Transfer/मालमत्ता हस्तांतरित प्रकार<span class="text-danger">*</span></label>
+                                <select name="type_of_property_transfer" id="type_of_property_transfer" class="form-control">
+                                    <option value="" class="">--Select Type of Property Transfer --</option>
+                                    <option value="राखीव" class="">राखीव</option>
+                                    <option value="कु.ब.न.प. द्वारे बांधलेले" class="">कु.ब.न.प. द्वारे बांधलेले</option>
+                                </select>
+                                <span class="text-danger invalid type_of_property_transfer_err"></span>
+                            </div> --}}
+                             <div class="col-md-4">
+                                <label class="col-form-label" for="type_of_property_transfer">Type Of Property Transfer/मालमत्ता हस्तांतरित प्रकार<span class="text-danger">*</span></label>
+                                <select name="type_of_property_transfer" id="type_of_property_transfer" class="form-control">
+                                    <option value="">--Select Type of Property Transfer--</option>
+                                    <option value="राखीव">राखीव</option>
+                                    <option value="कु.ब.न.प. द्वारे बांधलेले">कु.ब.न.प. द्वारे बांधलेले</option>
+                                </select>
+                                <span class="text-danger invalid type_of_property_transfer_err"></span>
+                            </div>
+
+                            <!-- 👇 This will be shown only if "कु.ब.न.प. द्वारे बांधलेले" is selected -->
+                            <div id="file-upload-section" style="display: none;">
+                                <div class="col-md-4">
+                                    <label class="col-form-label" for="estimates">Estimates/अंदाज<span class="text-danger">*</span></label>
+                                    <input type="file" class="form-control" id="estimates" name="estimates">
+                                    <span class="text-danger invalid estimates_err"></span>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="col-form-label" for="techinal_section">Techinical Section/तांत्रिक विभाग<span class="text-danger">*</span></label>
+                                    <input type="file" class="form-control" id="techinal_section" name="techinal_section">
+                                    <span class="text-danger invalid techinal_section_err"></span>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="col-form-label" for="administrative_approval">Administrative Approval/प्रशासकीय मान्यता<span class="text-danger">*</span></label>
+                                    <input type="file" class="form-control" id="administrative_approval" name="administrative_approval">
+                                    <span class="text-danger invalid administrative_approval_err"></span>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="col-form-label" for="final_bill">Final Bill/अंतिम बिल<span class="text-danger">*</span></label>
+                                    <input type="file" class="form-control" id="final_bill" name="final_bill">
+                                    <span class="text-danger invalid final_bill_err"></span>
+                                </div>
+                            </div>
+
+                             <div class="col-md-4">
+                                <label class="col-form-label" for="construction_year">Construction Year/बांधकाम वर्ष<span class="text-danger">*</span></label>
+                                <select name="construction_year" id="construction_year" class="form-control">
+                                    <option value="" selected disabled>--Construction Year/बांधकाम वर्ष--</option>
+                                    @for ($year = 1990; $year <= now()->year; $year++)
+                                        <option value="{{ $year }}">{{ $year }}</option>
+                                    @endfor
+                                </select>
+                                <span class="text-danger invalid construction_year_err"></span>
+                            </div>
+                              <div class="col-md-4">
+                                <label class="col-form-label" for="geo_location">Geo Location/भौगोलिक स्थान <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="geo_location" name="geo_location" placeholder="Enter Geo Location">
+                                <span class="text-danger invalid geo_location_err"></span>
+                             </div>
+                            <div class="col-md-12 mt-3">
+                                <button type="button" class="btn btn-primary" onclick="getLocation()">Get Location</button>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="lattitude" class="col-form-label">Latitude <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="lattitude" name="lattitude" placeholder="Latitude" readonly>
+                                <span class="text-danger invalid lattitude_err"></span>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="longitude" class="col-form-label">Longitude <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="longitude" name="longitude" placeholder="Longitude" readonly>
+                                <span class="text-danger invalid longitude_err"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="col-form-label" for="other_information">Other Information/इतर माहिती<span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="other_information" name="other_information" placeholder="Enter Other Information">
+                                <span class="text-danger invalid other_information_err"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="col-form-label" for="property_layout">Property Layout/मालमत्ता लेआउट<span class="text-danger">*</span></label>
+                                <input type="file" class="form-control" id="property_layout" name="property_layout" placeholder="please choose the file">
+                                <span class="text-danger invalid property_layout_err"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="col-form-label" for="survey_no_doc">Survey Number Doc/सर्वेक्षण क्रमांक डॉ<span class="text-danger">*</span></label>
+                                <input type="file" class="form-control" id="survey_no_doc" name="survey_no_doc" placeholder="please choose the file">
+                                <span class="text-danger invalid survey_no_doc_err"></span>
+                            </div>
+                             <div class="col-md-4">
+                                <label class="col-form-label" for="seven_tewelve">seven tewelve/७ / १२<span class="text-danger">*</span></label>
+                                <input type="file" class="form-control" id="seven_tewelve" name="seven_tewelve" placeholder="please choose the file">
+                                <span class="text-danger invalid seven_tewelve_err"></span>
+                             </div>
+                             <div class="col-md-4">
+                               <label for="pic_one" class="col-form-label">Photo 1 <span class="text-danger">*</span></label>
+                               <input type="file" class="form-control" id="pic_one" name="pic_one" placeholder="please choose file">
+                               <span class="text-danger invalid pic_one_err"></span>
+                             </div>
+                             <div class="col-md-4">
+                                 <label for="pic_two" class="col-form-label">photo 2 <span class="text-danger">*</span></label>
+                                 <input type="file" class="form-control" id="pic_two" name="pic_two" placeholder="please choose file">
+                                 <span class="text-danger invalid pic_two_err"></span>
+                             </div>
+                             <div class="col-md-4">
+                               <label for="pic_three" class="col-form-label">photo 3 <span class="text-danger">*</span></label>
+                               <input type="file" class="form-control" id="pic_three" name="pic_three" placeholder="Please choose the file">
+                               <span class="text-danger invalid pic_three_err"></span>
+                             </div>
+                              <div class="col-md-4">
+                               <label for="pic_four" class="col-form-label">photo 4 <span class="text-danger">*</span></label>
+                               <input type="file" class="form-control" id="pic_four" name="pic_four" placeholder="Please choose the file">
+                               <span class="text-danger invalid pic_four_err"></span>
+                              </div>
+                            {{-- <div id="file-upload-section" style="display: none;"> --}}
+                             {{-- <div class="col-md-4">
+                                <label class="col-form-label" for="techinal_section">Estimates/अंदाज<span class="text-danger">*</span></label>
+                                <input type="file" class="form-control" id="estimates" name="estimates" placeholder="please choose the file">
+                                <span class="text-danger invalid estimates_err"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="col-form-label" for="techinal_section">Techinical Section/तांत्रिक विभाग<span class="text-danger">*</span></label>
+                                <input type="file" class="form-control" id="techinal_section" name="techinal_section" placeholder="please choose the file">
+                                <span class="text-danger invalid techinal_section_err"></span>
+                            </div>
+                              <div class="col-md-4">
+                                <label class="col-form-label" for="administrative_approval">Administrative Approval/प्रशासकीय मान्यता<span class="text-danger">*</span></label>
+                                <input type="file" class="form-control" id="administrative_approval" name="administrative_approval" placeholder="please choose the file">
+                                <span class="text-danger invalid administrative_approval_err"></span>
+                            </div>
+                              <div class="col-md-4">
+                                <label class="col-form-label" for="final_bill">Final Bill/अंतिम बिल<span class="text-danger">*</span></label>
+                                <input type="file" class="form-control" id="final_bill" name="final_bill" placeholder="please choose the file">
+                                <span class="text-danger invalid final_bill_err"></span>
+                            </div> --}}
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button type="submit" class="btn btn-primary" id="addSubmit" name="action" value="submit">Submit</button>
+                        <button type="submit" class="btn btn-primary" id="saveAsDraft" name="action" value="draft">Save As Draft</button>
+                        <button type="reset" class="btn btn-warning">Reset</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Edit form -->
+    <div class="row" id="editContainer" style="display:none;">
+        <div class="col">
+            <form class="form-horizontal form-bordered" method="post" id="editForm">
+                @csrf
+                <section class="card">
+                    <header class="card-header">
+                        <h4 class="card-title">Edit Kbmc Property Survey</h4>
+                    </header>
+
+                    <div class="card-body py-2">
+
+                        <input type="hidden" id="edit_model_id" name="edit_model_id" value="">
+                        <div class="mb-3 row">
+
+                        <div class="col-md-4">
+                                <label class="col-form-label" for="malmata_types">
+                                    Malmata Types/मालमाटा प्रकार <span class="text-danger">*</span>
+                                </label>
+                                <select name="malmata_types" id="malmata_types" class="form-control" data-edit-main="{{ old('malmata_types', $model->malmata_types ?? '') }}">
+                                    <option value="">--Select Malmata Types/मालमाटा प्रकार--</option>
+                                    @php
+                                        $malmataTypes = ["उद्यान", "समाज मंदिर", "मोकळी जागा", "जिमखाना", "जिम", "अभ्यासिका", "वाचनालय", "शॉपिंग सेंटर", "भाजी मार्केट", "हॉल", "दवाखाना", "वाहन तळ", "टाऊन सेंटर", "शौचालय", "मैदाने", "शाळा", "इतर"];
+                                    @endphp
+                                    @foreach ($malmataTypes as $type)
+                                        <option value="{{ $type }}" {{ old('malmata_types', $model->malmata_types ?? '') == $type ? 'selected' : '' }}>
+                                            {{ $type }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                                <span class="text-danger invalid malmata_types_err"></span>
+                            </div>
+
+                            <div class="col-md-4" id="sub_dropdown_container" style="display:none;">
+                                <label class="col-form-label" for="sub_malmata">
+                                    Sub Types/उप प्रकार
+                                </label>
+                                <select name="sub_malmata" id="sub_malmata" class="form-control" data-edit-sub="{{ old('sub_malmata', $model->sub_malmata ?? '') }}">
+                                 <option value="">--Select Sub Type--</option>
+                                </select>
+                                <span class="text-danger invalid sub_malmata_err"></span>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="col-form-label" for="ward">Ward/वार्ड<span class="text-danger">*</span></label>
+                                <select name="ward" id="ward" class="form-control">
+                                    <option value="" class="">--Select Ward/वार्ड--</option>
+                                    <option value="वॉर्ड १" class="">वॉर्ड १</option>
+                                    <option value="वॉर्ड २" class="">वॉर्ड २</option>
+                                    <option value="वॉर्ड ३" class="">वॉर्ड ३</option>
+                                    <option value="वॉर्ड ४" class="">वॉर्ड ४</option>
+                                </select>
+                                <span class="text-danger invalid ward_err"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="col-form-label" for="address">address/वार्ड<span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="address" name="address" type="text" placeholder="Enter Address">
+                                <span class="text-danger invalid address_err"></span>
+                            </div>
+                               <div class="col-md-4">
+                                <label class="col-form-label" for="survey_no">survey_no/सर्वेक्षण क्रमांक<span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="survey_no" name="survey_no" type="text" placeholder="Enter survey_no">
+                                <span class="text-danger invalid survey_no_err"></span>
+                            </div>
+                               <div class="col-md-4">
+                                <label class="col-form-label" for="group_no">group_no/गट क्र<span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="group_no" name="group_no" type="text" placeholder="Enter group_no">
+                                <span class="text-danger invalid group_no_err"></span>
+                            </div>
+                              <div class="col-md-4">
+                                <label class="col-form-label" for="part_no">part_no/हिस्सा क्र<span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="part_no" name="part_no" type="text" placeholder="Enter part_no">
+                                <span class="text-danger invalid part_no_err"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="col-form-label" for="state_of_affairs">state_of_affairs/सध्यस्थिति<span class="text-danger">*</span></label>
+                                <select name="state_of_affairs" id="state_of_affairs" class="form-control">
+                                    <option value="" class="">--Select state_of_affairs/सध्यस्थिति--</option>
+                                    <option value="बिल्डिंग" class="">बिल्डिंग</option>
+                                    <option value="नगरसेवक" class="">नगरसेवक</option>
+                                    <option value="कु.ब.न.प." class="">कु.ब.न.प.</option>
+                                    <option value="मोकळी जागा" class="">मोकळी जागा</option>
+                                    <option value="बंद" class="">बंद</option>
+                                </select>
+                                <span class="text-danger invalid state_of_affairs_err"></span>
+                            </div>
+                             <div class="col-md-4">
+                                <label class="col-form-label" for="compound_wall">compound_wall/कंपाऊंड वॉल आहे का?<span class="text-danger">*</span></label>
+                                <select name="compound_wall" id="compound_wall" class="form-control">
+                                    <option value="" class="">--Select compound_wall/कंपाऊंड वॉल आहे का?--</option>
+                                    <option value="हो" class="">हो</option>
+                                    <option value="नाही" class="">नाही</option>
+                                </select>
+                                <span class="text-danger invalid compound_wall_err"></span>
+                            </div>
+                              <div class="col-md-4">
+                                <label class="col-form-label" for="is_eligible_to_admission">Is Eligible To Discussion/योग्य प्रवेश उपलब्ध आहे का?<span class="text-danger">*</span></label>
+                                  <select name="is_eligible_to_admission" id="is_eligible_to_admission" class="form-control">
+                                    <option value="" class="">--Select Is Eligible To Discussion/योग्य प्रवेश उपलब्ध आहे का?--</option>
+                                    <option value="हो" class="">हो</option>
+                                    <option value="नाही" class="">नाही</option>
+                                  </select>
+                                <span class="text-danger invalid is_eligible_to_admission_err"></span>
+                            </div>
+                            <div class="col-md-4">
+                               <label for="length" class="col-form-label">Length<span class="text-danger">*</span></label>
+                               <input type="text" class="form-control" id="length" name="length" type="integer" placeholder="Enter Length" value="{{ old('length' , $data->length ?? '') }}">
+                               <span class="text-danger invalid length_err"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="breadth" class="col-form-label">breadth<span class="text-danger">*</span></label>
+                                 <input type="text" class="form-control" id="breadth" name="breadth" type="integer" placeholder="Enter Breadth" value="{{ old('breadth',$data->breadth ?? '') }}">
+                                 <span class="text-danger invalid breadth_err"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="col-form-label" for="area">Area/क्षेत्रफळ<span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="area" name="area" type="integer" placeholder="Enter area" readonly value="{{ old('area', $data->area ?? '')}}">
+                                <span class="text-danger invalid area_err"></span>
+                            </div>
+                             <div class="col-md-4">
+                                <label class="col-form-label" for="type_of_property_transfer">Type Of Transfer Property/मालमत्ता हस्तांतरित प्रकार<span class="text-danger">*</span></label>
+                                <select name="type_of_property_transfer" id="type_of_property_transfer" class="form-control">
+                                    <option value="">--Select Type Of Transfer Property/मालमत्ता हस्तांतरित प्रकार--</option>
+                                    <option value="राखीव">राखीव</option>
+                                    <option value="कु.ब.न.प. द्वारे बांधलेले">कु.ब.न.प. द्वारे बांधलेले</option>
+                                </select>
+                                <span class="text-danger invalid type_of_property_transfer_err"></span>
+                            </div>
+
+                            <div id="fileSection" style="display:none;" class="row">
+                                <div class="col-md-4">
+                                    <label class="col-form-label">Estimates/अंदाज <span class="text-danger">*</span></label>
+                                    <input type="file" class="form-control" id="estimates" name="estimates">
+                                    <span class="text-danger invalid estimates_err"></span>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label class="col-form-label">Technical Section/तांत्रिक विभाग <span class="text-danger">*</span></label>
+                                    <input type="file" class="form-control" id="technical_section" name="technical_section">
+                                    <span class="text-danger invalid techinal_section_err"></span>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label class="col-form-label">Administrative Approval/प्रशासकीय मान्यता <span class="text-danger">*</span></label>
+                                    <input type="file" class="form-control" id="administrative_approval" name="administrative_approval">
+                                    <span class="text-danger invalid administrative_approval_err"></span>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label class="col-form-label">Final Bill/अंतिम बिल <span class="text-danger">*</span></label>
+                                    <input type="file" class="form-control" id="final_bill" name="final_bill">
+                                    <span class="text-danger invalid final_bill_err"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="col-form-label" for="construction_year">construction year/बांधकाम वर्ष<span class="text-danger">*</span></label>
+                                 <select name="construction_year" id="construction_year" class="form-control">
+                                 <option value="" selected disabled>--Construction Year/बांधकाम वर्ष--</option>
+                                    @for ($year = 1990; $year <= now()->year; $year++)
+                                        <option value="{{ $year }}">{{ $year }}</option>
+                                    @endfor
+                                 </select>
+                                <span class="text-danger invalid construction_year_err"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="col-form-label" for="geo_location">Geo Location/भौगोलिक स्थान<span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="geo_location" name="geo_location" type="text" placeholder="Enter geo_location">
+                                <span class="text-danger invalid geo_location_err"></span>
+                            </div>
+                             <div class="col-md-4">
+                              <label for="lattitude" class="col-form-label">Lattitude <span class="text-danger">*</span></label>
+                              <input type="text" class="form-control" id="lattitude" name="lattitude" placeholder="Enter lattitude" disabled>
+                              <span class="text-danager invalid lattitude_err"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="longitude" class="col-form-label">Longitude <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="longitude" name="longitude" placeholder="Enter longitude" disabled>
+                                <span class="text-danager invalid longitude_err"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="col-form-label" for="other_information">Other Information /इतर माहिती<span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="other_information" name="other_information" type="text" placeholder="Enter other_information">
+                                <span class="text-danger invalid other_information_err"></span>
+                            </div>
+                               <div class="col-md-4">
+                                <label class="col-form-label" for="property_layout">Property Layout/मालमत्ता लेआउट<span class="text-danger">*</span></label>
+                                <input type="file" class="form-control" id="property_layout" name="property_layout" type="text" placeholder="Enter property_layout">
+                                  <a id="propertyLayoutViewFile" target="_blank" title="View Document">View Doc</a>
+                                <span class="text-danger invalid property_layout_err"></span>
+                              </div>
+                               <div class="col-md-4">
+                                <label class="col-form-label" for="survey_no_doc">Survey Number/सर्वेक्षण क्रमांक<span class="text-danger">*</span></label>
+                                <input type="file" class="form-control" id="survey_no_doc" name="survey_no_doc" type="text" placeholder="Enter survey_no_doc">
+                                  <a id="surveyNoViewfile" target="_blank" title="View Document">View Doc</a>
+                                <span class="text-danger invalid survey_no_doc_err"></span>
+                              </div>
+                               <div class="col-md-4">
+                                <label class="col-form-label" for="seven_tewelve">Seven Tewelve/सात बारा<span class="text-danger">*</span></label>
+                                <input type="file" class="form-control" id="seven_tewelve" name="seven_tewelve" type="text" placeholder="Enter seven_tewelve">
+                                  <a id="sevenTewelveViewFile" target="_blank" title="View Document">View Doc</a>
+                                <span class="text-danger invalid seven_tewelve_err"></span>
+                              </div>
+                              <div class="col-md-4">
+                               <label for="pic_one" class="col-form-label">Photo 1 <span class="text-danger">*</span></label>
+                               <input type="file" class="form-control" id="pic_one" name="pic_one" placeholder="please choose file">
+                                <a id="picOne" target="_blank" title="View Document">View Doc</a>
+                               <span class="text-danger invalid pic_one_err"></span>
+                             </div>
+                             <div class="col-md-4">
+                                 <label for="pic_two" class="col-form-label">photo 2 <span class="text-danger">*</span></label>
+                                 <input type="file" class="form-control" id="pic_two" name="pic_two" placeholder="please choose file">
+                                 <a id="picTwo" target="_blank" title="View Document">View Doc</a>
+                                 <span class="text-danger invalid pic_two_err"></span>
+                             </div>
+                             <div class="col-md-4">
+                               <label for="pic_three" class="col-form-label">photo 3 <span class="text-danger">*</span></label>
+                               <input type="file" class="form-control" id="pic_three" name="pic_three" placeholder="Please choose the file">
+                               <a id="picThree" target="_blank" title="View Document">View Doc</a>
+                               <span class="text-danger invalid pic_three_err"></span>
+                             </div>
+                              <div class="col-md-4">
+                               <label for="pic_four" class="col-form-label">photo 4 <span class="text-danger">*</span></label>
+                               <input type="file" class="form-control" id="pic_four" name="pic_four" placeholder="Please choose the file">
+                                <a id="picFour" target="_blank" title="View Document">View Doc</a>
+                               <span class="text-danger invalid pic_four_err"></span>
+                               </div>
+                               <div id="file-upload-section" style="display: none;">
+                               <div class="col-md-4">
+                                <label class="col-form-label" for="estimates">Estimates/सात बारा<span class="text-danger">*</span></label>
+                                <input type="file" class="form-control" id="estimates" name="estimates" type="text" placeholder="Enter seven_tewelve">
+                                <a id="estimatesOne" target="_blank" title="view document">View Doc</a>
+                                <span class="text-danger invalid estimates_err"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="col-form-label" for="techinal_section">Technical Section/सात बारा<span class="text-danger">*</span></label>
+                                <input type="file" class="form-control" id="techinal_section" name="techinal_section" type="text" placeholder="Enter seven_tewelve">
+                                <a id="technicalSection" target="_blank" title="view document">View Doc</a>
+                                <span class="text-danger invalid techinal_section_err"></span>
+                            </div>
+                             <div class="col-md-4">
+                                <label class="col-form-label" for="administrative_approval">Administrative Approval/सात बारा<span class="text-danger">*</span></label>
+                                <input type="file" class="form-control" id="administrative_approval" name="administrative_approval" type="text" placeholder="Enter seven_tewelve">
+                                <a id="administrativeApproval" target="_blank" title="view document">View Doc</a>
+                                <span class="text-danger invalid administrative_approval_err"></span>
+                            </div>
+                              <div class="col-md-4">
+                                <label class="col-form-label" for="final_bill">final bill/सात बारा<span class="text-danger">*</span></label>
+                                <input type="file" class="form-control" id="final_bill" name="final_bill" type="text" placeholder="Enter seven_tewelve">
+                                <a id="finalBill" target="_blank" title="view document">View doc</a>
+                                <span class="text-danger invalid final_bill_err"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                      <button type="submit" class="btn btn-primary" id="addSubmit" name="action" value="submit">Submit</button>
+                        <button type="submit" class="btn btn-primary" id="saveAsDraft" name="action" value="draft">Save As Draft</button>
+                        <button type="reset" class="btn btn-warning">Reset</button>
+                    </div>
+                </section>
+            </form>
+        </div>
+    </div>
+
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card">
+                @can('kbmc-proerty-survey.create')
+                    <div class="card-header">
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="">
+                                    <button id="addToTable" class="btn btn-primary">Add <i class="fa fa-plus"></i></button>
+                                    <button id="btnCancel" class="btn btn-danger" style="display:none;">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                @endcan
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table id="buttons-datatables" class="table table-bordered nowrap align-middle" style="width:100%">
+                            <thead>
+                                <tr>
+                                    <th>Sr No.</th>
+                                    <th>Malmata Types/मालमत्ता प्रकार</th>
+                                    <th>Ward/वॉर्ड</th>
+                                    <th>Address/पत्ता</th>
+                                    <th>Survey Number/सर्वे क्र</th>
+                                    <th>Group Number/गट क्र</th>
+                                    <th>Part Number/हिस्सा क्र</th>
+                                    <th>State Of Affairs/सध्यस्थिति</th>
+                                    <th>Compound Wall/कंपाऊंड वॉल आहे का?</th>
+                                    <th>Is Eligible To Admission/योग्य प्रवेश उपलब्ध आहे का?</th>
+                                    <th>Area/क्षेत्रफळ</th>
+                                    <th>Type Of Property Transfer/मालमत्ता हस्तांतरित प्रकार</th>
+                                    <th>Construction Year/बांधकाम वर्ष</th>
+                                    <th>Geo Locaton</th>
+                                    <th>Other Information/इतर माहिती</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($surveyproperty as $surveypropertys)
+                                    <tr>
+                                        <td>{{ $loop->iteration }}</td>
+                                        <td>{{ $surveypropertys->malmata_types }}</td>
+                                        <td>{{$surveypropertys->ward}}</td>
+                                        <td>{{$surveypropertys->address}}</td>
+                                        <td>{{$surveypropertys->survey_no}}</td>
+                                        <td>{{$surveypropertys->group_no}}</td>
+                                        <td>{{$surveypropertys->part_no}}</td>
+                                        <td>{{$surveypropertys->state_of_affairs}}</td>
+                                        <td>{{$surveypropertys->compound_wall}}</td>
+                                        <td>{{$surveypropertys->is_eligible_to_admission}}</td>
+                                        <td>{{$surveypropertys->area}}</td>
+                                        <td>{{$surveypropertys->type_of_property_transfer}}</td>
+                                        <td>{{$surveypropertys->construction_year}}</td>
+                                        <td>{{$surveypropertys->geo_location}}</td>
+                                        <td>{{$surveypropertys->other_information}}</td>
+                                        {{-- <td>{{$surveypropertys->property_layout}}</td>
+                                        <td>{{$surveypropertys->survey_no_doc}}</td>
+                                        <td>{{$surveypropertys->seven_tewelve}}</td>
+                                        <td>{{$surveypropertys->estimates}}</td>
+                                        <td>{{$surveypropertys->techinal_section}}</td>
+                                        <td>{{$surveypropertys->administrative_approval}}</td>
+                                        <td>{{$surveypropertys->final_bill}}</td> --}}
+                                        {{-- <td>{{Str::limit($datewiseworks->current_date,10)}}</td> --}}
+                                        {{-- <td><p title="{{$datewiseworks->work_details}}">{{Str::limit($datewiseworks->work_details,10)}}</p></td> --}}
+                                        <td>
+                                            @can('kbmc-proerty-survey.edit')
+                                                <button class="edit-element btn btn-secondary px-2 py-1" title="Edit letter" data-id="{{ $surveypropertys->id }}"><i data-feather="edit"></i></button>
+                                            @endcan
+                                            @can('kbmc-proerty-survey.delete')
+                                                <button class="btn btn-danger rem-element px-2 py-1" title="Delete letter" data-id="{{ $surveypropertys->id }}"><i data-feather="trash-2"></i> </button>
+                                            @endcan
+                                        </td>
+                                    </tr>
+                                @endforeach
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+</x-admin.layout>
+
+
+{{-- Add --}}
+<script>
+    let clickedButton = '';
+
+    // Detect which button was clicked
+    $("#addSubmit, #saveAsDraft").on('click', function() {
+        clickedButton = $(this).val(); // will be either "submit" or "draft"
+    });
+
+    $("#addForm").submit(function(e) {
+        e.preventDefault();
+        $("#addSubmit").prop('disabled', true);
+
+        var formdata = new FormData(this);
+        formdata.append('action', clickedButton); // append clicked button value manually
+
+        $.ajax({
+            url: '{{ route('kbmc-proerty-survey.store') }}',
+            type: 'POST',
+            data: formdata,
+            contentType: false,
+            processData: false,
+            success: function(data) {
+                $("#addSubmit").prop('disabled', false);
+                if (!data.error2)
+                    swal("Successful!", data.success, "success")
+                    .then((action) => {
+                        window.location.href = '{{ route('kbmc-proerty-survey.index') }}';
+                    });
+                else
+                    swal("Error!", data.error2, "error");
+            },
+            statusCode: {
+                422: function(responseObject, textStatus, jqXHR) {
+                    $("#addSubmit").prop('disabled', false);
+                    resetErrors();
+                    printErrMsg(responseObject.responseJSON.errors);
+                },
+                500: function(responseObject, textStatus, errorThrown) {
+                    $("#addSubmit").prop('disabled', false);
+                    swal("Error occured!", "Something went wrong please try again", "error");
+                }
+            }
+        });
+
+    });
+</script>
+
+<!-- Edit -->
+<script>
+    $("#buttons-datatables").on("click", ".edit-element", function(e) {
+        e.preventDefault();
+        var model_id = $(this).attr("data-id");
+        var url = "{{ route('kbmc-proerty-survey.edit', ':model_id') }}";
+
+        $.ajax({
+            url: url.replace(':model_id', model_id),
+            type: 'GET',
+            data: {
+                '_token': "{{ csrf_token() }}"
+            },
+            success: function(data, textStatus, jqXHR) {
+                editFormBehaviour();
+                if (!data.error) {
+                    $("#editForm input[name='edit_model_id']").val(data.surveyproperty.id);
+                    $("#editForm select[name='malmata_types']").val(data.surveyproperty.malmata_types);
+                    $("#editForm select[name='ward']").val(data.surveyproperty.ward);
+                    $("#editForm input[name='address']").val(data.surveyproperty.address);
+                    $("#editForm input[name='survey_no']").val(data.surveyproperty.survey_no);
+                    $("#editForm input[name='group_no']").val(data.surveyproperty.group_no);
+                    $("#editForm input[name='part_no']").val(data.surveyproperty.part_no);
+                    $("#editForm select[name='state_of_affairs']").val(data.surveyproperty.state_of_affairs);
+                    $("#editForm select[name='compound_wall']").val(data.surveyproperty.compound_wall);
+                    $("#editForm select[name='is_eligible_to_admission']").val(data.surveyproperty.is_eligible_to_admission);
+                    $("#editForm input[name='area']").val(data.surveyproperty.area);
+                    $("#editForm input[name='length']").val(data.surveyproperty.length);
+                    $("#editForm input[name='breadth']").val(data.surveyproperty.breadth);
+                    $("#editForm select[name='type_of_property_transfer']").val(data.surveyproperty.type_of_property_transfer);
+                    $("#editForm select[name='construction_year']").val(data.surveyproperty.construction_year);
+                    $("#editForm input[name='geo_location']").val(data.surveyproperty.geo_location);
+                    $("#editForm input[name='lattitude']").val(data.surveyproperty.lattitude);
+                    $("#editForm input[name='longitude']").val(data.surveyproperty.longitude);
+                    $("#editForm input[name='other_information']").val(data.surveyproperty.other_information);
+                    $('#editForm #estimatesOne').attr('href', "{{ asset('storage') }}/"+data.surveyproperty.estimates);
+                    $('#editForm #technicalSection').attr('href', "{{ asset('storage') }}/"+data.surveyproperty.techinal_section);
+                    $('#editForm #administrativeApproval').attr('href', "{{ asset('storage') }}/"+data.surveyproperty.administrative_approval);
+                    $('#editForm #finalBill').attr('href', "{{ asset('storage') }}/"+data.surveyproperty.final_bill);
+                    $('#editForm #propertyLayoutViewFile').attr('href', "{{ asset('storage') }}/"+data.surveyproperty.property_layout);
+                    $('#editForm #surveyNoViewfile').attr('href', "{{ asset('storage') }}/"+data.surveyproperty.survey_no_doc);
+                    $('#editForm #sevenTewelveViewFile').attr('href', "{{ asset('storage') }}/"+data.surveyproperty.seven_tewelve);
+                    $('#editForm #picOne').attr('href', "{{ asset('storage') }}/"+data.surveyproperty.pic_one);
+                    $('#editForm #picTwo').attr('href', "{{ asset('storage') }}/"+data.surveyproperty.pic_two);
+                    $('#editForm #picThree').attr('href', "{{ asset('storage') }}/"+data.surveyproperty.pic_three);
+                    $('#editForm #picFour').attr('href', "{{ asset('storage') }}/"+data.surveyproperty.pic_four);
+                } else {
+                    alert(data.error);
+                }
+            },
+            error: function(error, jqXHR, textStatus, errorThrown) {
+                alert("Some thing went wrong");
+            },
+        });
+    });
+</script>
+
+
+<!-- Update -->
+<script>
+   $(document).ready(function () {
+    let clickedAction = 'submit'; // default
+
+    // Capture which submit button is clicked (submit or draft)
+    $('[name="action"]').click(function () {
+        clickedAction = $(this).val(); // 'submit' or 'draft'
+    });
+
+    $("#editForm").submit(function (e) {
+        e.preventDefault();
+        $("#editSubmit").prop('disabled', true);
+
+        var formdata = new FormData(this);
+        formdata.append('_method', 'PUT');
+        formdata.append('action', clickedAction); // append action type to send to controller
+
+        var model_id = $('#edit_model_id').val();
+        var url = "{{ route('kbmc-proerty-survey.update', ':model_id') }}";
+
+        $.ajax({
+            url: url.replace(':model_id', model_id),
+            type: 'POST',
+            data: formdata,
+            contentType: false,
+            processData: false,
+            success: function (data) {
+                $("#editSubmit").prop('disabled', false);
+
+                if (!data.error2) {
+                    swal("Successful!", data.success, "success").then(() => {
+                        window.location.href = '{{ route("kbmc-proerty-survey.index") }}';
+                    });
+                } else {
+                    swal("Error!", data.error2, "error");
+                }
+            },
+            statusCode: {
+                422: function (responseObject) {
+                    $("#editSubmit").prop('disabled', false);
+                    resetErrors();
+                    printErrMsg(responseObject.responseJSON.errors);
+                },
+                500: function () {
+                    $("#editSubmit").prop('disabled', false);
+                    swal("Error occurred!", "Something went wrong. Please try again.", "error");
+                }
+            }
+        });
+    });
+});
+</script>
+
+
+<!-- Delete -->
+<script>
+    $("#buttons-datatables").on("click", ".rem-element", function(e) {
+        e.preventDefault();
+        // alert("sejalshukla");
+        swal({
+                title: "Are you sure to delete this digital letter?",
+                // text: "Make sure if you have filled Vendor details before proceeding further",
+                icon: "info",
+                buttons: ["Cancel", "Confirm"]
+            })
+            .then((justTransfer) => {
+                if (justTransfer) {
+                    var model_id = $(this).attr("data-id");
+                    var url = "{{ route('kbmc-proerty-survey.destroy', ':model_id') }}";
+
+                    $.ajax({
+                        url: url.replace(':model_id', model_id),
+                        type: 'POST',
+                        data: {
+                            '_method': "DELETE",
+                            '_token': "{{ csrf_token() }}"
+                        },
+                        success: function(data, textStatus, jqXHR) {
+                            if (!data.error && !data.error2) {
+                                swal("Success!", data.success, "success")
+                                    .then((action) => {
+                                        window.location.reload();
+                                    });
+                            } else {
+                                if (data.error) {
+                                    swal("Error!", data.error, "error");
+                                } else {
+                                    swal("Error!", data.error2, "error");
+                                }
+                            }
+                        },
+                        error: function(error, jqXHR, textStatus, errorThrown) {
+                            swal("Error!", "Something went wrong", "error");
+                        },
+                    });
+                }
+            });
+    });
+</script>
+<div>
+    <!-- When there is no desire, all things are at peace. - Laozi -->
+</div>
+{{-- for the add --}}
+<script>
+    function initializeEditFormDropdowns() {
+        const subOptions = {
+            "उद्यान": ["उद्यान", "उद्यान आणि बांधकाम"],
+            "शौचालय": ["सार्वजनिक शौचालय", "सामुदायिक शौचालय", "E-शौचालय"],
+            "शाळा": ["मैदान आहे", "मैदान नाही"]
+        };
+
+        const $main = $('#malmata_types');
+        const $sub = $('#sub_malmata');
+        const $container = $('#sub_dropdown_container');
+
+        function populateSubDropdown(mainVal, selectedSubVal = '') {
+            $sub.empty().append('<option value="">--Select Sub Type--</option>');
+
+            if (subOptions[mainVal]) {
+                subOptions[mainVal].forEach(function (item) {
+                    const selected = (item === selectedSubVal) ? 'selected' : '';
+                    $sub.append(`<option value="${item}" ${selected}>${item}</option>`);
+                });
+                $container.show();
+            } else {
+                $container.hide();
+            }
+        }
+
+        // On main dropdown change
+        $main.on('change', function () {
+            populateSubDropdown($(this).val());
+        });
+
+        // Initial population for edit mode
+        const editMain = $main.data('edit-main');
+        const editSub = $sub.data('edit-sub');
+
+        if (editMain) {
+            $main.val(editMain);
+            populateSubDropdown(editMain, editSub);
+        }
+    }
+
+    // Call on page load
+    $(document).ready(function () {
+        initializeEditFormDropdowns();
+    });
+
+    // Optional: Call again if using AJAX load
+    $(document).on('ajaxComplete', function () {
+        initializeEditFormDropdowns();
+    });
+</script>
+{{-- for the add --}}
+<script>
+    $(document).ready(function() {
+        $('#type_of_property_transfer').on('change', function() {
+            var selectedValue = $(this).val();
+
+            if (selectedValue === 'कु.ब.न.प. द्वारे बांधलेले') {
+                $('#file-upload-section').slideDown();
+            } else {
+                $('#file-upload-section').slideUp();
+            }
+        });
+    });
+</script>
+{{-- For the add Area files--}}
+<script>
+    window.addEventListener('DOMContentLoaded',calculateArea);
+
+    document.getElementById('length').addEventListener('input',calculateArea);
+    document.getElementById('breadth').addEventListener('input',calculateArea);
+
+    function calculateArea(){
+          let length = parseFloat(document.getElementById('length').value) || 0;
+          let breadth = parseFloat(document.getElementById('breadth').value) || 0;
+
+          let area = length * breadth;
+
+          document.getElementById('area').value = area.toFixed(2);
+    }
+</script>
+<script>
+function getLocation() {
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+            function(position) {
+                const latitude = position.coords.latitude;
+                const longitude = position.coords.longitude;
+
+                // Fill the inputs
+                document.getElementById('lattitude').value = latitude;
+                document.getElementById('longitude').value = longitude;
+                document.getElementById('geo_location').value = `Latitude: ${latitude}, Longitude: ${longitude}`;
+            },
+            function(error) {
+                switch(error.code) {
+                    case error.PERMISSION_DENIED:
+                        alert("Permission denied for location access.");
+                        break;
+                    case error.POSITION_UNAVAILABLE:
+                        alert("Location information is unavailable.");
+                        break;
+                    case error.TIMEOUT:
+                        alert("The request to get user location timed out.");
+                        break;
+                    case error.UNKNOWN_ERROR:
+                        alert("An unknown error occurred.");
+                        break;
+                }
+            }
+        );
+    } else {
+        alert("Geolocation is not supported by this browser.");
+    }
+}
+</script>

@@ -1,0 +1,55 @@
+<?php
+
+namespace App\Http\Requests\Admin;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class StoreKbmcPropertySurvey extends FormRequest
+{
+    /**
+     * Determine if the user is authorized to make this request.
+     */
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     */
+    public function rules(): array
+    {
+        return [
+            'malmata_types'=>'required',
+            'ward'=>'required',
+            'address'=>'required',
+            'survey_no'=>'required',
+            'group_no'=>'required',
+            'part_no'=>'required',
+            'state_of_affairs'=>'required',
+            'compound_wall'=>'required',
+            'is_eligible_to_admission'=>'required',
+            'area'=>'required',
+            'type_of_property_transfer'=>'required',
+            'construction_year'=>'required',
+            'geo_location'=>'required',
+            'other_information'=>'required',
+            'property_layout'=>'required',
+            'survey_no_doc'=>'required',
+            'seven_tewelve'=>'required',
+            'pic_one'=>'required',
+            'pic_two'=>'required',
+            'pic_three'=>'required',
+            'pic_four'=>'required',
+            'estimates'=>'required_if:type_of_property_transfer,कु.ब.न.प. द्वारे बांधलेले',
+            'techinal_section'=>'required_if:type_of_property_transfer,कु.ब.न.प. द्वारे बांधलेले',
+            'administrative_approval'=>'required_if:type_of_property_transfer,कु.ब.न.प. द्वारे बांधलेले',
+            'final_bill'=>'required_if:type_of_property_transfer,कु.ब.न.प. द्वारे बांधलेले',
+            'sub_malmata' => 'required_if:malmata_types,उद्यान,शौचालय,शाळा',
+            'length'=>'required',
+            'breadth'=>'required'
+        ];
+    }
+}

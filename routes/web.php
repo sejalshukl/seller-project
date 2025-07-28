@@ -31,10 +31,13 @@ Route::middleware(['guest', 'PreventBackHistory', 'firewall.all'])->group(functi
 });
 
 
+//forms
+    Route::resource('kbmc-proerty-survey',App\Http\Controllers\Admin\KbmcPropertySurveyController::class);
+    Route::get('/draft',[App\Http\Controllers\Admin\KbmcPropertySurveyController::class,'draft'])->name('kbmc-proerty-survey.draft');
+    Route::get('/submmited',[App\Http\Controllers\Admin\KbmcPropertySurveyController::class,'submmited'])->name('kbmc-proerty-survey.submmited');
 
-
-// Authenticated users
-Route::middleware(['auth', 'PreventBackHistory', 'firewall.all'])->group(function () {
+    // Authenticated users
+    Route::middleware(['auth', 'PreventBackHistory', 'firewall.all'])->group(function () {
 
     // Auth Routes
     Route::post('logout', [App\Http\Controllers\Registeration\AuthController::class, 'Logout'])->name('logout');
