@@ -183,7 +183,7 @@
                                 <span class="text-danger invalid geo_location_err"></span>
                              </div>
                             <div class="col-md-12 mt-3">
-                                <button type="button" class="btn btn-primary" onclick="getLocation()">Get Location</button>
+                                <button type="button" class="btn btn-primary" onclick="getLocation()">Get Current Location</button>
                             </div>
                             <div class="col-md-4">
                                 <label for="lattitude" class="col-form-label">Latitude <span class="text-danger">*</span></label>
@@ -326,27 +326,27 @@
                                 <span class="text-danger invalid ward_err"></span>
                             </div>
                             <div class="col-md-4">
-                                <label class="col-form-label" for="address">address/वार्ड<span class="text-danger">*</span></label>
+                                <label class="col-form-label" for="address">Address/पत्ता<span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="address" name="address" type="text" placeholder="Enter Address">
                                 <span class="text-danger invalid address_err"></span>
                             </div>
                                <div class="col-md-4">
-                                <label class="col-form-label" for="survey_no">survey_no/सर्वेक्षण क्रमांक<span class="text-danger">*</span></label>
+                                <label class="col-form-label" for="survey_no">Survey Number/सर्वेक्षण क्रमांक<span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="survey_no" name="survey_no" type="text" placeholder="Enter survey_no">
                                 <span class="text-danger invalid survey_no_err"></span>
                             </div>
                                <div class="col-md-4">
-                                <label class="col-form-label" for="group_no">group_no/गट क्र<span class="text-danger">*</span></label>
+                                <label class="col-form-label" for="group_no">Group Number/गट क्र<span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="group_no" name="group_no" type="text" placeholder="Enter group_no">
                                 <span class="text-danger invalid group_no_err"></span>
                             </div>
                               <div class="col-md-4">
-                                <label class="col-form-label" for="part_no">part_no/हिस्सा क्र<span class="text-danger">*</span></label>
+                                <label class="col-form-label" for="part_no">Part Number/हिस्सा क्र<span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="part_no" name="part_no" type="text" placeholder="Enter part_no">
                                 <span class="text-danger invalid part_no_err"></span>
                             </div>
                             <div class="col-md-4">
-                                <label class="col-form-label" for="state_of_affairs">state_of_affairs/सध्यस्थिति<span class="text-danger">*</span></label>
+                                <label class="col-form-label" for="state_of_affairs">State Of Affairs/सध्यस्थिति<span class="text-danger">*</span></label>
                                 <select name="state_of_affairs" id="state_of_affairs" class="form-control">
                                     <option value="" class="">--Select state_of_affairs/सध्यस्थिति--</option>
                                     <option value="बिल्डिंग" class="">बिल्डिंग</option>
@@ -358,7 +358,7 @@
                                 <span class="text-danger invalid state_of_affairs_err"></span>
                             </div>
                              <div class="col-md-4">
-                                <label class="col-form-label" for="compound_wall">compound_wall/कंपाऊंड वॉल आहे का?<span class="text-danger">*</span></label>
+                                <label class="col-form-label" for="compound_wall">Compound Wall/कंपाऊंड वॉल आहे का?<span class="text-danger">*</span></label>
                                 <select name="compound_wall" id="compound_wall" class="form-control">
                                     <option value="" class="">--Select compound_wall/कंपाऊंड वॉल आहे का?--</option>
                                     <option value="हो" class="">हो</option>
@@ -381,7 +381,7 @@
                                <span class="text-danger invalid length_err"></span>
                             </div>
                             <div class="col-md-4">
-                                <label for="breadth" class="col-form-label">breadth<span class="text-danger">*</span></label>
+                                <label for="breadth" class="col-form-label">Breadth<span class="text-danger">*</span></label>
                                  <input type="text" class="form-control" id="breadth" name="breadth" type="integer" placeholder="Enter Breadth" value="{{ old('breadth',$data->breadth ?? '') }}">
                                  <span class="text-danger invalid breadth_err"></span>
                             </div>
@@ -426,7 +426,7 @@
                                 </div>
                             </div>
                             <div class="col-md-4">
-                                <label class="col-form-label" for="construction_year">construction year/बांधकाम वर्ष<span class="text-danger">*</span></label>
+                                <label class="col-form-label" for="construction_year">Construction Year/बांधकाम वर्ष<span class="text-danger">*</span></label>
                                  <select name="construction_year" id="construction_year" class="form-control">
                                  <option value="" selected disabled>--Construction Year/बांधकाम वर्ष--</option>
                                     @for ($year = 1990; $year <= now()->year; $year++)
@@ -480,19 +480,19 @@
                                <span class="text-danger invalid pic_one_err"></span>
                              </div>
                              <div class="col-md-4">
-                                 <label for="pic_two" class="col-form-label">photo 2 <span class="text-danger">*</span></label>
+                                 <label for="pic_two" class="col-form-label">Photo 2 <span class="text-danger">*</span></label>
                                  <input type="file" class="form-control" id="pic_two" name="pic_two" placeholder="please choose file">
                                  <a id="picTwo" target="_blank" title="View Document">View Doc</a>
                                  <span class="text-danger invalid pic_two_err"></span>
                              </div>
                              <div class="col-md-4">
-                               <label for="pic_three" class="col-form-label">photo 3 <span class="text-danger">*</span></label>
+                               <label for="pic_three" class="col-form-label">Photo 3 <span class="text-danger">*</span></label>
                                <input type="file" class="form-control" id="pic_three" name="pic_three" placeholder="Please choose the file">
                                <a id="picThree" target="_blank" title="View Document">View Doc</a>
                                <span class="text-danger invalid pic_three_err"></span>
                              </div>
                               <div class="col-md-4">
-                               <label for="pic_four" class="col-form-label">photo 4 <span class="text-danger">*</span></label>
+                               <label for="pic_four" class="col-form-label">Photo 4 <span class="text-danger">*</span></label>
                                <input type="file" class="form-control" id="pic_four" name="pic_four" placeholder="Please choose the file">
                                 <a id="picFour" target="_blank" title="View Document">View Doc</a>
                                <span class="text-danger invalid pic_four_err"></span>
@@ -517,7 +517,7 @@
                                 <span class="text-danger invalid administrative_approval_err"></span>
                             </div>
                               <div class="col-md-4">
-                                <label class="col-form-label" for="final_bill">final bill/सात बारा<span class="text-danger">*</span></label>
+                                <label class="col-form-label" for="final_bill">Final Bill/सात बारा<span class="text-danger">*</span></label>
                                 <input type="file" class="form-control" id="final_bill" name="final_bill" type="text" placeholder="Enter seven_tewelve">
                                 <a id="finalBill" target="_blank" title="view document">View doc</a>
                                 <span class="text-danger invalid final_bill_err"></span>
