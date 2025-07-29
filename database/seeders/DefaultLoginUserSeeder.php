@@ -71,7 +71,7 @@ class DefaultLoginUserSeeder extends Seeder
        $user = User::updateOrCreate([
           'email' => 'fieldOfficer@gmail.com'
        ],[
-        'name'=>'Hod',
+        'name'=>'fieldOfficer',
         'email'=>'fieldOfficer@gmail.com',
         'mobile'=>'9999999994',
         'password'=>Hash::make('12345678')
