@@ -10,7 +10,7 @@
             <div class="card">
                 <meta http-equiv="Permissions-Policy" content="geolocation=(self)">
                 <header class="card-header">
-                    <h4 class="card-title">Add DateWiseWorkSheet</h4>
+                    <h4 class="card-title">Add Kbmc Property Survey</h4>
                 </header>
                 <form class="theme-form" name="addForm" id="addForm" enctype="multipart/form-data">
                     @csrf
@@ -19,9 +19,9 @@
                          <input type="hidden" name="is_draft" id="is_draft" value="0">
                         <div class="mb-3 row">
                             <div class="col-md-4">
-                                <label class="col-form-label" for="malmata_types">Malmata Types/मालमाटा प्रकार<span class="text-danger">*</span></label>
+                                <label class="col-form-label" for="malmata_types">Malmata Types/मालमत्ता प्रकार<span class="text-danger">*</span></label>
                                 <select name="malmata_types" id="malmata_types" class="form-control">
-                                    <option value="" class="">--Select Malmata Types/मालमाटा प्रकार--</option>
+                                    <option value="" class="">--Select Malmata Types/मालमत्ता प्रकार--</option>
                                     <option value="उद्यान">उद्यान</option>
                                     <option value="समाज मंदिर">समाज मंदिर</option>
                                     <option value="मोकळी जागा">मोकळी जागा</option>
@@ -49,7 +49,7 @@
                                 </select>
                             </div>
                             <div class="col-md-4">
-                                <label class="col-form-label" for="ward">Ward/वार्ड<span class="text-danger">*</span></label>
+                                <label class="col-form-label" for="ward">Ward/वॉर्ड<span class="text-danger">*</span></label>
                                  <select name="ward" id="ward" class="form-control">
                                     <option value="" class="">--Select Ward--</option>
                                     <option value="वॉर्ड १" class="">वॉर्ड १</option>
@@ -65,22 +65,59 @@
                                 <span class="text-danger invalid address_err"></span>
                             </div>
                              <div class="col-md-4">
-                                <label class="col-form-label" for="survey_no">Survey Number/सर्वेक्षण क्रमांक<span class="text-danger">*</span></label>
+                                <label class="col-form-label" for="survey_no">Survey Number/सर्वे क्र<span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="survey_no" name="survey_no" placeholder="Enter survey no">
                                 <span class="text-danger invalid survey_no_err"></span>
                             </div>
                             <div class="col-md-4">
-                                <label class="col-form-label" for="group_no">Group Number/गट क्रमांक<span class="text-danger">*</span></label>
+                                <label class="col-form-label" for="group_no">Out Number/गट क्रमांक<span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="group_no" name="group_no" placeholder="Enter group no">
                                 <span class="text-danger invalid group_no_err"></span>
                             </div>
                               <div class="col-md-4">
-                                <label class="col-form-label" for="part_no">Port Number/पोर्ट क्रमांक<span class="text-danger">*</span></label>
+                                <label class="col-form-label" for="part_no">Hissa Number/हिस्सा क्र<span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="part_no" name="part_no" placeholder="Enter port no">
                                 <span class="text-danger invalid part_no_err"></span>
                             </div>
+                            <div class="col-md-4">
+                              <label for="user" class="col-form-label">User/वापरकरता ?<span class="text-danger">*</span></label>
+                              <select name="user" id="user" class="form-control">
+                                   <option value="" class="">--User/वापरकरता ?--</option>
+                                   <option value="नगरसेवक">नगरसेवक</option>
+                                   <option value="कु.ब.न.प.">कु.ब.न.प.</option>
+                              </select>
+                              <span class="text-danger invalid user_err"></span>
+                            </div>
+                            <div class="col-md-4">
+                              <label for="present_condition" class="col-form-label">Present Condition/सध्यस्थिति<span class="text-danger">*</span></label>
+                               <select name="present_condition" id="present_condition" class="form-control">
+                                     <option value="" class="">--Select Present Condition/सध्यस्थिति--</option>
+                                     <option value="बिल्डिंग">बिल्डिंग</option>
+                                     <option value="मोकळी जागा">मोकळी जागा</option>
+                                     <option value="accommodation reservation">accommodation reservation</option>
+                               </select>
+                               <span class="text-danager invalid present_condition_err"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="is_it_in_use" class="col-form-label">Is It In Use ?/वापरात आहे का ?<span class="text-danger">*</span></label>
+                                <select name="is_it_in_use" id="is_it_in_use" class="form-control">
+                                       <option value="" class="">--Select Is It In Use ?/वापरात आहे का ?--</option>
+                                       <option value="हो">हो</option>
+                                       <option value="नाही">नाही</option>
+                                </select>
+                                <span class="text-danger invalid is_it_in_use_err "></span>
+                            </div>
+                            <div class="col-md-4">
+                               <label for="is_it_rented" class="col-form-label">It Is Rented ? / भाड्याने दिले आहे का ? <span class="text-danger">*</span></label>
+                               <select name="is_it_rented" id="is_it_rented" class="form-control">
+                                     <option value="" class="">--Select It Is Rented ? / भाड्याने दिले आहे का ?--</option>
+                                     <option value="हो" class="">हो</option>
+                                     <option value="नाही">नाही</option>
+                               </select>
+                               <span class="text-danger invalid is_it_rented_err"></span>
+                            </div>
                                <div class="col-md-4">
-                                <label class="col-form-label" for="state_of_affairs">State Of Affairs/सध्यस्थिति<span class="text-danger">*</span></label>
+                                <label class="col-form-label" for="state_of_affairs">Present Condition/सध्यस्थिति<span class="text-danger">*</span></label>
                                 <select name="state_of_affairs" id="state_of_affairs" class="form-control">
                                     <option value="" class="">--Select State Of Affairs/सध्यस्थिति--</option>
                                     <option value="बिल्डिंग" class="">बिल्डिंग</option>
@@ -101,7 +138,7 @@
                                 <span class="text-danger invalid compound_wall_err"></span>
                             </div>
                              <div class="col-md-4">
-                                <label class="col-form-label" for="is_eligible_to_admission">Is Eligible To Admission/योग्य प्रवेश उपलब्ध आहे का?<span class="text-danger">*</span></label>
+                                <label class="col-form-label" for="is_eligible_to_admission">Is Entrance Available/योग्य प्रवेश उपलब्ध आहे का?<span class="text-danger">*</span></label>
                                 <select name="is_eligible_to_admission" id="is_eligible_to_admission" class="form-control">
                                     <option value="" class="">--Is Eligible to To Admission / योग्य प्रवेश उपलब्ध आहे का?--</option>
                                     <option value="हो" class="">हो</option>
@@ -111,17 +148,17 @@
                             </div>
                              <div class="col-md-4">
                                  <label for="length" class="col-form-label">Length <span class="text-danger">*</span></label>
-                                 <input type="text" class="form-control" id="length" name="length" placeholder="Enter Length">
+                                 <input type="number" class="form-control" id="length" name="length" placeholder="Enter Length">
                                  <span class="text-danger invalid length_err"></span>
                              </div>
                              <div class="col-md-4">
                                 <label for="breadth" class="col-form-label">Breadth <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="breadth" name="breadth" placeholder="Enter Breadth">
+                                <input type="number" class="form-control" id="breadth" name="breadth" placeholder="Enter Breadth">
                                 <span class="text-danger invalid breadth_err"></span>
                              </div>
                              <div class="col-md-4">
                                 <label class="col-form-label" for="area">Area/क्षेत्रफळ<span class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="area" name="area" placeholder="Enter area" readonly>
+                                <input type="number" class="form-control" id="area" name="area" placeholder="Enter area" readonly>
                                 <span class="text-danger invalid area_err"></span>
                              </div>
                              {{-- <div class="col-md-4">
@@ -207,12 +244,12 @@
                                 <span class="text-danger invalid property_layout_err"></span>
                             </div>
                             <div class="col-md-4">
-                                <label class="col-form-label" for="survey_no_doc">Survey Number Doc/सर्वेक्षण क्रमांक डॉ<span class="text-danger">*</span></label>
+                                <label class="col-form-label" for="survey_no_doc">Survey Number Doc/सर्वे ब्रह्मांड<span class="text-danger">*</span></label>
                                 <input type="file" class="form-control" id="survey_no_doc" name="survey_no_doc" placeholder="please choose the file">
                                 <span class="text-danger invalid survey_no_doc_err"></span>
                             </div>
                              <div class="col-md-4">
-                                <label class="col-form-label" for="seven_tewelve">seven tewelve/७ / १२<span class="text-danger">*</span></label>
+                                <label class="col-form-label" for="seven_tewelve">7/12 / ७/१२ <span class="text-danger">*</span></label>
                                 <input type="file" class="form-control" id="seven_tewelve" name="seven_tewelve" placeholder="please choose the file">
                                 <span class="text-danger invalid seven_tewelve_err"></span>
                              </div>
@@ -288,10 +325,10 @@
 
                         <div class="col-md-4">
                                 <label class="col-form-label" for="malmata_types">
-                                    Malmata Types/मालमाटा प्रकार <span class="text-danger">*</span>
+                                    Malmata Types/मालमत्ता प्रकार <span class="text-danger">*</span>
                                 </label>
                                 <select name="malmata_types" id="malmata_types" class="form-control" data-edit-main="{{ old('malmata_types', $model->malmata_types ?? '') }}">
-                                    <option value="">--Select Malmata Types/मालमाटा प्रकार--</option>
+                                    <option value="">--Select Malmata Types/मालमत्ता प्रकार--</option>
                                     @php
                                         $malmataTypes = ["उद्यान", "समाज मंदिर", "मोकळी जागा", "जिमखाना", "जिम", "अभ्यासिका", "वाचनालय", "शॉपिंग सेंटर", "भाजी मार्केट", "हॉल", "दवाखाना", "वाहन तळ", "टाऊन सेंटर", "शौचालय", "मैदाने", "शाळा", "इतर"];
                                     @endphp
@@ -331,22 +368,59 @@
                                 <span class="text-danger invalid address_err"></span>
                             </div>
                                <div class="col-md-4">
-                                <label class="col-form-label" for="survey_no">Survey Number/सर्वेक्षण क्रमांक<span class="text-danger">*</span></label>
+                                <label class="col-form-label" for="survey_no">Survey Number/सर्वे क्र<span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="survey_no" name="survey_no" type="text" placeholder="Enter survey_no">
                                 <span class="text-danger invalid survey_no_err"></span>
                             </div>
                                <div class="col-md-4">
-                                <label class="col-form-label" for="group_no">Group Number/गट क्र<span class="text-danger">*</span></label>
+                                <label class="col-form-label" for="group_no">Out Number/गट क्र<span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="group_no" name="group_no" type="text" placeholder="Enter group_no">
                                 <span class="text-danger invalid group_no_err"></span>
                             </div>
                               <div class="col-md-4">
-                                <label class="col-form-label" for="part_no">Part Number/हिस्सा क्र<span class="text-danger">*</span></label>
+                                <label class="col-form-label" for="part_no">Hissa Number/हिस्सा क्र<span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="part_no" name="part_no" type="text" placeholder="Enter part_no">
                                 <span class="text-danger invalid part_no_err"></span>
                             </div>
+                               <div class="col-md-4">
+                              <label for="user" class="col-form-label">User/वापरकरता ?<span class="text-danger">*</span></label>
+                              <select name="user" id="user" class="form-control">
+                                   <option value="" class="">--User/वापरकरता ?--</option>
+                                   <option value="नगरसेवक">नगरसेवक</option>
+                                   <option value="कु.ब.न.प.">कु.ब.न.प.</option>
+                              </select>
+                              <span class="text-danger invalid user_err"></span>
+                            </div>
                             <div class="col-md-4">
-                                <label class="col-form-label" for="state_of_affairs">State Of Affairs/सध्यस्थिति<span class="text-danger">*</span></label>
+                              <label for="present_condition" class="col-form-label">Present Condition/सध्यस्थिति<span class="text-danger">*</span></label>
+                               <select name="present_condition" id="present_condition" class="form-control">
+                                     <option value="" class="">--Select Present Condition/सध्यस्थिति--</option>
+                                     <option value="बिल्डिंग">बिल्डिंग</option>
+                                     <option value="मोकळी जागा">मोकळी जागा</option>
+                                     <option value="accommodation reservation">accommodation reservation</option>
+                               </select>
+                               <span class="text-danager invalid present_condition_err"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="is_it_in_use" class="col-form-label">Is It In Use ?/वापरात आहे का ?<span class="text-danger">*</span></label>
+                                <select name="is_it_in_use" id="is_it_in_use" class="form-control">
+                                       <option value="" class="">--Select Is It In Use ?/वापरात आहे का ?--</option>
+                                       <option value="हो">हो</option>
+                                       <option value="नाही">नाही</option>
+                                </select>
+                                <span class="text-danger invalid is_it_in_use_err "></span>
+                            </div>
+                            <div class="col-md-4">
+                               <label for="is_it_rented" class="col-form-label">It Is Rented ? / भाड्याने दिले आहे का ? <span class="text-danger">*</span></label>
+                               <select name="is_it_rented" id="is_it_rented" class="form-control">
+                                     <option value="" class="">--Select It Is Rented ? / भाड्याने दिले आहे का ?--</option>
+                                     <option value="हो" class="">हो</option>
+                                     <option value="नाही">नाही</option>
+                               </select>
+                               <span class="text-danger invalid is_it_rented_err"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="col-form-label" for="state_of_affairs">Present Condition/सध्यस्थिति<span class="text-danger">*</span></label>
                                 <select name="state_of_affairs" id="state_of_affairs" class="form-control">
                                     <option value="" class="">--Select state_of_affairs/सध्यस्थिति--</option>
                                     <option value="बिल्डिंग" class="">बिल्डिंग</option>
@@ -367,7 +441,7 @@
                                 <span class="text-danger invalid compound_wall_err"></span>
                             </div>
                               <div class="col-md-4">
-                                <label class="col-form-label" for="is_eligible_to_admission">Is Eligible To Discussion/योग्य प्रवेश उपलब्ध आहे का?<span class="text-danger">*</span></label>
+                                <label class="col-form-label" for="is_eligible_to_admission">Is Entrance Available/योग्य प्रवेश उपलब्ध आहे का?<span class="text-danger">*</span></label>
                                   <select name="is_eligible_to_admission" id="is_eligible_to_admission" class="form-control">
                                     <option value="" class="">--Select Is Eligible To Discussion/योग्य प्रवेश उपलब्ध आहे का?--</option>
                                     <option value="हो" class="">हो</option>
@@ -376,19 +450,19 @@
                                 <span class="text-danger invalid is_eligible_to_admission_err"></span>
                             </div>
                             <div class="col-md-4">
+                                <label class="col-form-label" for="area">Area/क्षेत्रफळ<span class="text-danger">*</span></label>
+                                <input type="number" class="form-control" id="area" name="area" type="integer" placeholder="Enter area" readonly value="{{ old('area', $data->area ?? '')}}">
+                                <span class="text-danger invalid area_err"></span>
+                            </div>
+                            <div class="col-md-4">
                                <label for="length" class="col-form-label">Length<span class="text-danger">*</span></label>
-                               <input type="text" class="form-control" id="length" name="length" type="integer" placeholder="Enter Length" value="{{ old('length' , $data->length ?? '') }}">
+                               <input type="number" class="form-control" id="length" name="length" type="integer" placeholder="Enter Length" value="{{ old('length' , $data->length ?? '') }}">
                                <span class="text-danger invalid length_err"></span>
                             </div>
                             <div class="col-md-4">
                                 <label for="breadth" class="col-form-label">Breadth<span class="text-danger">*</span></label>
-                                 <input type="text" class="form-control" id="breadth" name="breadth" type="integer" placeholder="Enter Breadth" value="{{ old('breadth',$data->breadth ?? '') }}">
+                                 <input type="number" class="form-control" id="breadth" name="breadth" type="integer" placeholder="Enter Breadth" value="{{ old('breadth',$data->breadth ?? '') }}">
                                  <span class="text-danger invalid breadth_err"></span>
-                            </div>
-                            <div class="col-md-4">
-                                <label class="col-form-label" for="area">Area/क्षेत्रफळ<span class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="area" name="area" type="integer" placeholder="Enter area" readonly value="{{ old('area', $data->area ?? '')}}">
-                                <span class="text-danger invalid area_err"></span>
                             </div>
                              <div class="col-md-4">
                                 <label class="col-form-label" for="type_of_property_transfer">Type Of Transfer Property/मालमत्ता हस्तांतरित प्रकार<span class="text-danger">*</span></label>
@@ -462,7 +536,7 @@
                                 <span class="text-danger invalid property_layout_err"></span>
                               </div>
                                <div class="col-md-4">
-                                <label class="col-form-label" for="survey_no_doc">Survey Number/सर्वेक्षण क्रमांक<span class="text-danger">*</span></label>
+                                <label class="col-form-label" for="survey_no_doc">Survey Number Doc/सर्वे ब्रह्मांड<span class="text-danger">*</span></label>
                                 <input type="file" class="form-control" id="survey_no_doc" name="survey_no_doc" type="text" placeholder="Enter survey_no_doc">
                                   <a id="surveyNoViewfile" target="_blank" title="View Document">View Doc</a>
                                 <span class="text-danger invalid survey_no_doc_err"></span>
@@ -562,6 +636,10 @@
                                     <th>Survey Number/सर्वे क्र</th>
                                     <th>Group Number/गट क्र</th>
                                     <th>Part Number/हिस्सा क्र</th>
+                                    <th>Uses/वापरकरता</th>
+                                    <th>Present Condition/सध्यस्थिति</th>
+                                    <th>Is It In Use??/वापरात आहे का ?</th>
+                                    <th>Is It In Rented?/भाड्याने दिले आहे का ?</th>
                                     <th>State Of Affairs/सध्यस्थिति</th>
                                     <th>Compound Wall/कंपाऊंड वॉल आहे का?</th>
                                     <th>Is Eligible To Admission/योग्य प्रवेश उपलब्ध आहे का?</th>
@@ -583,6 +661,10 @@
                                         <td>{{$surveypropertys->survey_no}}</td>
                                         <td>{{$surveypropertys->group_no}}</td>
                                         <td>{{$surveypropertys->part_no}}</td>
+                                        <td>{{$surveypropertys->user}}</td>
+                                        <td>{{$surveypropertys->present_condition}}</td>
+                                        <td>{{$surveypropertys->is_it_in_use}}</td>
+                                        <td>{{$surveypropertys->is_it_rented}}</td>
                                         <td>{{$surveypropertys->state_of_affairs}}</td>
                                         <td>{{$surveypropertys->compound_wall}}</td>
                                         <td>{{$surveypropertys->is_eligible_to_admission}}</td>
@@ -693,6 +775,10 @@
                     $("#editForm input[name='survey_no']").val(data.surveyproperty.survey_no);
                     $("#editForm input[name='group_no']").val(data.surveyproperty.group_no);
                     $("#editForm input[name='part_no']").val(data.surveyproperty.part_no);
+                    $("#editForm select[name='user']").val(data.surveyproperty.user);
+                    $("#editForm select[name='present_condition']").val(data.surveyproperty.present_condition);
+                    $("#editForm select[name='is_it_in_use']").val(data.surveyproperty.is_it_in_use);
+                    $("#editForm select[name='is_it_rented']").val(data.surveyproperty.is_it_rented);
                     $("#editForm select[name='state_of_affairs']").val(data.surveyproperty.state_of_affairs);
                     $("#editForm select[name='compound_wall']").val(data.surveyproperty.compound_wall);
                     $("#editForm select[name='is_eligible_to_admission']").val(data.surveyproperty.is_eligible_to_admission);
@@ -883,7 +969,7 @@
         initializeEditFormDropdowns();
     });
 </script>
-{{-- for the add --}}
+{{-- for the type of property transfer add --}}
 <script>
     $(document).ready(function() {
         $('#type_of_property_transfer').on('change', function() {
@@ -914,7 +1000,7 @@
     }
 </script>
 <script>
-function getLocation() {
+ function getLocation() {
     if (navigator.geolocation) {
         navigator.geolocation.getCurrentPosition(
             function(position) {

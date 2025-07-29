@@ -41,6 +41,10 @@ class KbmcPropertySurvey extends Model
        'breadth',
        'length',
        'longitude',
-       'lattitude'
+       'lattitude',
+       'user',
+       'present_condition',
+       'is_it_in_use',
+       'is_it_rented'
     ];
 }

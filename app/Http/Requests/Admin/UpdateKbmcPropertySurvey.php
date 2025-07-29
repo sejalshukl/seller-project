@@ -37,10 +37,14 @@ class UpdateKbmcPropertySurvey extends FormRequest
             'geo_location'=>'required',
             'other_information'=>'required',
             'sub_malmata' => 'required_if:malmata_types,उद्यान,शौचालय,शाळा',
-            'length'=>'required',
-            'breadth'=>'required',
+            'length'=>'required|numeric',
+            'breadth'=>'required|numeric',
             'longitude'=>'required',
-            'lattitude'=>'required'
+            'lattitude'=>'required',
+            'user'=>'required',
+            'present_condition'=>'required',
+            'is_it_in_use'=>'required',
+            'is_it_rented'=>'required'
             // 'property_layout'=>'required',
             // 'survey_no_doc'=>'required',
             // 'seven_tewelve'=>'required',

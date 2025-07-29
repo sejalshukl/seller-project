@@ -48,10 +48,14 @@ class StoreKbmcPropertySurvey extends FormRequest
             'administrative_approval'=>'required_if:type_of_property_transfer,कु.ब.न.प. द्वारे बांधलेले',
             'final_bill'=>'required_if:type_of_property_transfer,कु.ब.न.प. द्वारे बांधलेले',
             'sub_malmata' => 'required_if:malmata_types,उद्यान,शौचालय,शाळा',
-            'length'=>'required',
-            'breadth'=>'required',
+            'length'=>'required|numeric',
+            'breadth'=>'required|numeric',
             'longitude'=>'required',
-            'lattitude'=>'required'
+            'lattitude'=>'required',
+            'user'=>'required',
+            'present_condition'=>'required',
+            'is_it_in_use'=>'required',
+            'is_it_rented'=>'required'
         ];
     }
 }
