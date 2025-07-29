@@ -943,12 +943,11 @@
             }
         }
 
-        // On main dropdown change
+
         $main.on('change', function () {
             populateSubDropdown($(this).val());
         });
 
-        // Initial population for edit mode
         const editMain = $main.data('edit-main');
         const editSub = $sub.data('edit-sub');
 
@@ -958,12 +957,11 @@
         }
     }
 
-    // Call on page load
+
     $(document).ready(function () {
         initializeEditFormDropdowns();
     });
 
-    // Optional: Call again if using AJAX load
     $(document).on('ajaxComplete', function () {
         initializeEditFormDropdowns();
     });
@@ -982,7 +980,7 @@
         });
     });
 </script>
-{{-- For the add Area files--}}
+{{-- For the add  & Edit Area files--}}
 <script>
     $(document).ready(function(){
 
@@ -1038,7 +1036,7 @@
 }
 </script>
 
-{{-- <script>
+ {{-- <script>
 function getLocation() {
     if (navigator.geolocation) {
         navigator.geolocation.getCurrentPosition(
@@ -1078,7 +1076,7 @@ function getLocation() {
     }
 }
 </script> --}}
-{{-- <script>
+ {{-- <script>
     window.addEventListener('DOMContentLoaded',calculateArea);
 
     document.getElementById('length').addEventListener('input',calculateArea);
