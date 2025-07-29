@@ -6,8 +6,8 @@
     <meta charset="utf-8" />
     <title>{{ config('app.name') }} | Sign In</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta content="Premium Multipurpose Admin & Dashboard Template" name="description" />
-    <meta content="Themesbrand" name="author" />
+    <meta content="" name="description" />
+    <meta content="" name="author" />
     <link rel="shortcut icon" href="{{ asset('admin/images/favicon.ico') }}">
     <script src="{{ asset('admin/js/layout.js') }}"></script>
     <link href="{{ asset('admin/css/bootstrap.min.css') }}" rel="stylesheet" type="text/css" />
@@ -32,9 +32,9 @@
                                         <div class="bg-overlay"></div>
                                         <div class="position-relative h-100 d-flex flex-column">
                                             <div class="mb-4">
-                                                <a href="index.html" class="d-block">
+                                                {{-- <a href="index.html" class="d-block">
                                                     <img src="{{ asset('admin/images/logo-light.png') }}" alt="" height="18">
-                                                </a>
+                                                </a> --}}
                                             </div>
                                             <div class="mt-auto">
                                                 <div class="mb-3">
@@ -63,6 +63,9 @@
                                 <div class="col-lg-6">
                                     <div class="p-lg-5 p-4">
                                         <div>
+                                            <div class="d-flex justify-content-center mb-4">
+                                                <img src="{{ asset('admin/images/logo-light.png') }}" class="img-fluid" width="250" alt="login-logo">
+                                            </div>
                                             <h5 class="text-primary">User Login !</h5>
                                             <p class="text-muted">Sign in to continue to {{ config('app.name') }}.</p>
                                         </div>
@@ -120,7 +123,7 @@
                             <p class="mb-0">&copy;
                                 <script>
                                     document.write(new Date().getFullYear())
-                                </script> Velzon. Crafted with <i class="mdi mdi-heart text-danger"></i> by Themesbrand
+                                </script> {{ env('APP_NAME') }}. Crafted with <i class="mdi mdi-heart text-danger"></i>
                             </p>
                         </div>
                     </div>

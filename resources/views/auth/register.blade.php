@@ -5,10 +5,10 @@
 <head>
 
     <meta charset="utf-8" />
-    <title>Sign Up | Velzon - Admin & Dashboard Template</title>
+    <title>Sign Up | {{ env('APP_NAME') }}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta content="Premium Multipurpose Admin & Dashboard Template" name="description" />
-    <meta content="Themesbrand" name="author" />
+    <meta content="" name="description" />
+    <meta content="" name="author" />
     <!-- App favicon -->
     <link rel="shortcut icon" href="{{ asset('admin/images/favicon.ico') }}">
 
@@ -80,7 +80,6 @@
                                     <div class="p-lg-5 p-4">
                                         <div>
                                             <h5 class="text-primary">Register</h5>
-                                            {{-- <p class="text-muted">Get your Free Velzon account now.</p> --}}
                                         </div>
 
                                         <div class="mt-4">
@@ -154,7 +153,7 @@
                     <div class="col-lg-12">
                         <div class="text-center">
                             <p class="mb-0">&copy;
-                                <script>document.write(new Date().getFullYear())</script> Velzon. Crafted with <i class="mdi mdi-heart text-danger"></i> by Themesbrand
+                                <script>document.write(new Date().getFullYear())</script> {{ env('APP_NAME') }}. Crafted with <i class="mdi mdi-heart text-danger"></i>
                             </p>
                         </div>
                     </div>
@@ -211,7 +210,7 @@
                         swal("Error occured!", "Something went wrong please try again", "error");
                     },
                 });
-        
+
                 function resetErrors() {
                     var form = document.getElementById('loginForm');
                     var data = new FormData(form);
@@ -222,7 +221,7 @@
                         $('#' + key).addClass('is-valid');
                     }
                 }
-        
+
                 function printErrMsg(msg) {
                     $.each(msg, function(key, value) {
                         console.log(key);
@@ -230,7 +229,7 @@
                         $('#' + key).addClass('is-invalid');
                     });
                 }
-        
+
             });
         });
     </script>
