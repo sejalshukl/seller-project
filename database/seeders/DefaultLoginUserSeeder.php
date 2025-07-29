@@ -63,5 +63,19 @@ class DefaultLoginUserSeeder extends Seeder
         'password'=>Hash::make('12345678')
        ]);
        $user->assignRole([$hodRole->id]);
+
+       $fieldOfficer = Role::updateOrCreate(['name'=> 'Field Officer']);
+       $permissions = Permission::pluck('id','id')->all();
+       $fieldOfficer->syncPermissions($permissions);
+
+       $user = User::updateOrCreate([
+          'email' => 'fieldOfficer@gmail.com'
+       ],[
+        'name'=>'Hod',
+        'email'=>'fieldOfficer@gmail.com',
+        'mobile'=>'9999999994',
+        'password'=>Hash::make('12345678')
+       ]);
+       $user->assignRole([$fieldOfficer->id]);
     }
 }
