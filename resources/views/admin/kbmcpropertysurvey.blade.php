@@ -1000,37 +1000,42 @@
     }
 </script>
 <script>
- function getLocation() {
+function getLocation() {
     if (navigator.geolocation) {
         navigator.geolocation.getCurrentPosition(
-            function(position) {
-                const latitude = position.coords.latitude;
-                const longitude = position.coords.longitude;
+            async function (position) {
+                const lat = position.coords.latitude;
+                const lon = position.coords.longitude;
 
-                // Fill the inputs
-                document.getElementById('lattitude').value = latitude;
-                document.getElementById('longitude').value = longitude;
-                document.getElementById('geo_location').value = `Latitude: ${latitude}, Longitude: ${longitude}`;
+                document.getElementById('lattitude').value = lat;
+                document.getElementById('longitude').value = lon;
+
+                // Reverse geocode using OpenStreetMap Nominatim
+                const response = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json`);
+                const data = await response.json();
+
+                const area = data.address.city || data.address.town || data.address.village || data.address.state || "Unknown Area";
+                document.getElementById('geo_location').value = area;
             },
-            function(error) {
-                switch(error.code) {
+            function (error) {
+                switch (error.code) {
                     case error.PERMISSION_DENIED:
-                        alert("Permission denied for location access.");
+                        alert("Location permission denied.");
                         break;
                     case error.POSITION_UNAVAILABLE:
-                        alert("Location information is unavailable.");
+                        alert("Location unavailable.");
                         break;
                     case error.TIMEOUT:
-                        alert("The request to get user location timed out.");
+                        alert("Location request timed out.");
                         break;
-                    case error.UNKNOWN_ERROR:
+                    default:
                         alert("An unknown error occurred.");
                         break;
                 }
             }
         );
     } else {
-        alert("Geolocation is not supported by this browser.");
+        alert("Geolocation is not supported by your browser.");
     }
 }
 </script>
