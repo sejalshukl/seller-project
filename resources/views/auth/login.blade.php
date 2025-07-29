@@ -38,22 +38,22 @@
                                             </div>
                                             <div class="mt-auto">
                                                 <div class="mb-3">
-                                                    <i class="ri-double-quotes-l display-4 text-success"></i>
+                                                    {{-- <i class="ri-double-quotes-l display-4 text-success"></i> --}}
                                                 </div>
 
                                                 <div id="qoutescarouselIndicators" class="carousel slide" data-bs-ride="carousel">
                                                     <div class="carousel-indicators">
-                                                        <button type="button" data-bs-target="#qoutescarouselIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                                                        {{-- <button type="button" data-bs-target="#qoutescarouselIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
                                                         <button type="button" data-bs-target="#qoutescarouselIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
-                                                        <button type="button" data-bs-target="#qoutescarouselIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                                                        <button type="button" data-bs-target="#qoutescarouselIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button> --}}
                                                     </div>
-                                                    <div class="carousel-inner text-center text-white pb-5">
+                                                    {{-- <div class="carousel-inner text-center text-white pb-5">
                                                         @foreach ($quotes as $quote)
                                                             <div class="carousel-item {{ $loop->first ? 'active' : '' }}">
                                                                 <p class="fs-15 fst-italic">{!! $quote !!}</p>
                                                             </div>
                                                         @endforeach
-                                                    </div>
+                                                    </div> --}}
                                                 </div>
                                             </div>
                                         </div>

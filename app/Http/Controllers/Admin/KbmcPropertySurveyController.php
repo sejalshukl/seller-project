@@ -45,6 +45,7 @@ class KbmcPropertySurveyController extends Controller
         // dd($request->all());
         // Get validated input
         $input = $request->validated();
+        // dd($input);
         //  Log::info('input',[$input]);
         // Check action
         if ($request->input('action') === 'submit') {
@@ -70,6 +71,7 @@ class KbmcPropertySurveyController extends Controller
             'final_bill'
         ];
 
+        // dd($imageFields);
         // Handle each image input
         foreach ($imageFields as $field) {
             if ($request->hasFile($field)) {
@@ -126,6 +128,7 @@ class KbmcPropertySurveyController extends Controller
     public function edit(string $id)
     {
         $surveyproperty = KbmcPropertySurvey::find($id);
+        // dd($surveyproperty);
         if ($surveyproperty)
         {
             $response = [
@@ -146,11 +149,13 @@ class KbmcPropertySurveyController extends Controller
    public function update(UpdateKbmcPropertySurvey $request, $id)
    {
     try {
+        // dd($request->all());
         DB::beginTransaction();
 
         $surveyproperty = KbmcPropertySurvey::findOrFail($id);
+        // dd($surveyproperty);
         $input = $request->validated();
-
+        // dd($input);
         if($request->input('action') === 'submit'){
             $input['is_draft']=0;
         }else{

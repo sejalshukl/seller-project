@@ -52,10 +52,9 @@
                                 <label class="col-form-label" for="ward">Ward/वॉर्ड<span class="text-danger">*</span></label>
                                  <select name="ward" id="ward" class="form-control">
                                     <option value="" class="">--Select Ward--</option>
-                                    <option value="वॉर्ड १" class="">वॉर्ड १</option>
-                                    <option value="वॉर्ड २" class="">वॉर्ड २</option>
-                                    <option value="वॉर्ड ३" class="">वॉर्ड ३</option>
-                                    <option value="वॉर्ड ४" class="">वॉर्ड ४</option>
+                                   @for ($i = 1; $i <= 47; $i++)
+                                     <option value="वॉर्ड {{ $i }}">वॉर्ड {{ $i }}</option>
+                                   @endfor
                                  </select>
                                 <span class="text-danger invalid ward_err"></span>
                             </div>
@@ -70,7 +69,7 @@
                                 <span class="text-danger invalid survey_no_err"></span>
                             </div>
                             <div class="col-md-4">
-                                <label class="col-form-label" for="group_no">Out Number/गट क्रमांक<span class="text-danger">*</span></label>
+                                <label class="col-form-label" for="group_no">Gut Number/गट क्रमांक<span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="group_no" name="group_no" placeholder="Enter group no">
                                 <span class="text-danger invalid group_no_err"></span>
                             </div>
@@ -116,7 +115,7 @@
                                </select>
                                <span class="text-danger invalid is_it_rented_err"></span>
                             </div>
-                               <div class="col-md-4">
+                               {{-- <div class="col-md-4">
                                 <label class="col-form-label" for="state_of_affairs">Present Condition/सध्यस्थिति<span class="text-danger">*</span></label>
                                 <select name="state_of_affairs" id="state_of_affairs" class="form-control">
                                     <option value="" class="">--Select State Of Affairs/सध्यस्थिति--</option>
@@ -127,7 +126,7 @@
                                     <option value="बंद" class="">बंद</option>
                                 </select>
                                 <span class="text-danger invalid state_of_affairs_err"></span>
-                            </div>
+                            </div> --}}
                              <div class="col-md-4">
                                 <label class="col-form-label" for="compound_wall">Compound Wall/कंपाऊंड वॉल आहे का?<span class="text-danger">*</span></label>
                                 <select name="compound_wall" id="compound_wall" class="form-control">
@@ -181,29 +180,6 @@
                             </div>
 
                             <!-- 👇 This will be shown only if "कु.ब.न.प. द्वारे बांधलेले" is selected -->
-                            <div id="file-upload-section" style="display: none;">
-                                <div class="col-md-4">
-                                    <label class="col-form-label" for="estimates">Estimates/अंदाज<span class="text-danger">*</span></label>
-                                    <input type="file" class="form-control" id="estimates" name="estimates">
-                                    <span class="text-danger invalid estimates_err"></span>
-                                </div>
-                                <div class="col-md-4">
-                                    <label class="col-form-label" for="techinal_section">Techinical Section/तांत्रिक विभाग<span class="text-danger">*</span></label>
-                                    <input type="file" class="form-control" id="techinal_section" name="techinal_section">
-                                    <span class="text-danger invalid techinal_section_err"></span>
-                                </div>
-                                <div class="col-md-4">
-                                    <label class="col-form-label" for="administrative_approval">Administrative Approval/प्रशासकीय मान्यता<span class="text-danger">*</span></label>
-                                    <input type="file" class="form-control" id="administrative_approval" name="administrative_approval">
-                                    <span class="text-danger invalid administrative_approval_err"></span>
-                                </div>
-                                <div class="col-md-4">
-                                    <label class="col-form-label" for="final_bill">Final Bill/अंतिम बिल<span class="text-danger">*</span></label>
-                                    <input type="file" class="form-control" id="final_bill" name="final_bill">
-                                    <span class="text-danger invalid final_bill_err"></span>
-                                </div>
-                            </div>
-
                              <div class="col-md-4">
                                 <label class="col-form-label" for="construction_year">Construction Year/बांधकाम वर्ष<span class="text-danger">*</span></label>
                                 <select name="construction_year" id="construction_year" class="form-control">
@@ -273,6 +249,28 @@
                                <input type="file" class="form-control" id="pic_four" name="pic_four" placeholder="Please choose the file">
                                <span class="text-danger invalid pic_four_err"></span>
                               </div>
+                              <div id="file-upload-section" style="display: none;">
+                                <div class="col-md-4">
+                                    <label class="col-form-label" for="estimates">Estimates/अंदाज<span class="text-danger">*</span></label>
+                                    <input type="file" class="form-control" id="estimates" name="estimates">
+                                    <span class="text-danger invalid estimates_err"></span>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="col-form-label" for="techinal_section">Techinical Section/तांत्रिक विभाग<span class="text-danger">*</span></label>
+                                    <input type="file" class="form-control" id="techinal_section" name="techinal_section">
+                                    <span class="text-danger invalid techinal_section_err"></span>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="col-form-label" for="administrative_approval">Administrative Approval/प्रशासकीय मान्यता<span class="text-danger">*</span></label>
+                                    <input type="file" class="form-control" id="administrative_approval" name="administrative_approval">
+                                    <span class="text-danger invalid administrative_approval_err"></span>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="col-form-label" for="final_bill">Final Bill/अंतिम बिल<span class="text-danger">*</span></label>
+                                    <input type="file" class="form-control" id="final_bill" name="final_bill">
+                                    <span class="text-danger invalid final_bill_err"></span>
+                                </div>
+                            </div>
                             {{-- <div id="file-upload-section" style="display: none;"> --}}
                              {{-- <div class="col-md-4">
                                 <label class="col-form-label" for="techinal_section">Estimates/अंदाज<span class="text-danger">*</span></label>
@@ -355,10 +353,12 @@
                                 <label class="col-form-label" for="ward">Ward/वार्ड<span class="text-danger">*</span></label>
                                 <select name="ward" id="ward" class="form-control">
                                     <option value="" class="">--Select Ward/वार्ड--</option>
-                                    <option value="वॉर्ड १" class="">वॉर्ड १</option>
-                                    <option value="वॉर्ड २" class="">वॉर्ड २</option>
-                                    <option value="वॉर्ड ३" class="">वॉर्ड ३</option>
-                                    <option value="वॉर्ड ४" class="">वॉर्ड ४</option>
+                                        @for ($i = 1; $i <= 47; $i++)
+                                            <option value="वॉर्ड {{ $i }}"
+                                                {{ (isset($data->ward) && $data->ward == "वॉर्ड $i") ? 'selected' : '' }}>
+                                                वॉर्ड {{ $i }}
+                                            </option>
+                                        @endfor
                                 </select>
                                 <span class="text-danger invalid ward_err"></span>
                             </div>
@@ -373,7 +373,7 @@
                                 <span class="text-danger invalid survey_no_err"></span>
                             </div>
                                <div class="col-md-4">
-                                <label class="col-form-label" for="group_no">Out Number/गट क्र<span class="text-danger">*</span></label>
+                                <label class="col-form-label" for="group_no">Gut Number/गट क्र<span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="group_no" name="group_no" type="text" placeholder="Enter group_no">
                                 <span class="text-danger invalid group_no_err"></span>
                             </div>
@@ -419,7 +419,7 @@
                                </select>
                                <span class="text-danger invalid is_it_rented_err"></span>
                             </div>
-                            <div class="col-md-4">
+                            {{-- <div class="col-md-4">
                                 <label class="col-form-label" for="state_of_affairs">Present Condition/सध्यस्थिति<span class="text-danger">*</span></label>
                                 <select name="state_of_affairs" id="state_of_affairs" class="form-control">
                                     <option value="" class="">--Select state_of_affairs/सध्यस्थिति--</option>
@@ -430,7 +430,7 @@
                                     <option value="बंद" class="">बंद</option>
                                 </select>
                                 <span class="text-danger invalid state_of_affairs_err"></span>
-                            </div>
+                            </div> --}}
                              <div class="col-md-4">
                                 <label class="col-form-label" for="compound_wall">Compound Wall/कंपाऊंड वॉल आहे का?<span class="text-danger">*</span></label>
                                 <select name="compound_wall" id="compound_wall" class="form-control">
@@ -472,32 +472,6 @@
                                     <option value="कु.ब.न.प. द्वारे बांधलेले">कु.ब.न.प. द्वारे बांधलेले</option>
                                 </select>
                                 <span class="text-danger invalid type_of_property_transfer_err"></span>
-                            </div>
-
-                            <div id="fileSection" style="display:none;" class="row">
-                                <div class="col-md-4">
-                                    <label class="col-form-label">Estimates/अंदाज <span class="text-danger">*</span></label>
-                                    <input type="file" class="form-control" id="estimates" name="estimates">
-                                    <span class="text-danger invalid estimates_err"></span>
-                                </div>
-
-                                <div class="col-md-4">
-                                    <label class="col-form-label">Technical Section/तांत्रिक विभाग <span class="text-danger">*</span></label>
-                                    <input type="file" class="form-control" id="technical_section" name="technical_section">
-                                    <span class="text-danger invalid techinal_section_err"></span>
-                                </div>
-
-                                <div class="col-md-4">
-                                    <label class="col-form-label">Administrative Approval/प्रशासकीय मान्यता <span class="text-danger">*</span></label>
-                                    <input type="file" class="form-control" id="administrative_approval" name="administrative_approval">
-                                    <span class="text-danger invalid administrative_approval_err"></span>
-                                </div>
-
-                                <div class="col-md-4">
-                                    <label class="col-form-label">Final Bill/अंतिम बिल <span class="text-danger">*</span></label>
-                                    <input type="file" class="form-control" id="final_bill" name="final_bill">
-                                    <span class="text-danger invalid final_bill_err"></span>
-                                </div>
                             </div>
                             <div class="col-md-4">
                                 <label class="col-form-label" for="construction_year">Construction Year/बांधकाम वर्ष<span class="text-danger">*</span></label>
@@ -596,6 +570,31 @@
                                 <a id="finalBill" target="_blank" title="view document">View doc</a>
                                 <span class="text-danger invalid final_bill_err"></span>
                             </div>
+                            <div id="fileSection" style="display:none;" class="row">
+                                <div class="col-md-4">
+                                    <label class="col-form-label">Estimates/अंदाज <span class="text-danger">*</span></label>
+                                    <input type="file" class="form-control" id="estimates" name="estimates">
+                                    <span class="text-danger invalid estimates_err"></span>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label class="col-form-label">Technical Section/तांत्रिक विभाग <span class="text-danger">*</span></label>
+                                    <input type="file" class="form-control" id="technical_section" name="technical_section">
+                                    <span class="text-danger invalid techinal_section_err"></span>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label class="col-form-label">Administrative Approval/प्रशासकीय मान्यता <span class="text-danger">*</span></label>
+                                    <input type="file" class="form-control" id="administrative_approval" name="administrative_approval">
+                                    <span class="text-danger invalid administrative_approval_err"></span>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label class="col-form-label">Final Bill/अंतिम बिल <span class="text-danger">*</span></label>
+                                    <input type="file" class="form-control" id="final_bill" name="final_bill">
+                                    <span class="text-danger invalid final_bill_err"></span>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <div class="card-footer">
@@ -634,7 +633,7 @@
                                     <th>Ward/वॉर्ड</th>
                                     <th>Address/पत्ता</th>
                                     <th>Survey Number/सर्वे क्र</th>
-                                    <th>Group Number/गट क्र</th>
+                                    <th>Gut Number/गट क्र</th>
                                     <th>Part Number/हिस्सा क्र</th>
                                     <th>Uses/वापरकरता</th>
                                     <th>Present Condition/सध्यस्थिति</th>
@@ -1000,6 +999,41 @@
     }
 </script>
 <script>
+ function getLocation() {
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+            function(position) {
+                const latitude = position.coords.latitude;
+                const longitude = position.coords.longitude;
+
+                // Fill the inputs
+                document.getElementById('lattitude').value = latitude;
+                document.getElementById('longitude').value = longitude;
+                document.getElementById('geo_location').value = `Latitude: ${latitude}, Longitude: ${longitude}`;
+            },
+            function(error) {
+                switch(error.code) {
+                    case error.PERMISSION_DENIED:
+                        alert("Permission denied for location access.");
+                        break;
+                    case error.POSITION_UNAVAILABLE:
+                        alert("Location information is unavailable.");
+                        break;
+                    case error.TIMEOUT:
+                        alert("The request to get user location timed out.");
+                        break;
+                    case error.UNKNOWN_ERROR:
+                        alert("An unknown error occurred.");
+                        break;
+                }
+            }
+        );
+    } else {
+        alert("Geolocation is not supported by this browser.");
+    }
+}
+</script>
+{{-- <script>
 function getLocation() {
     if (navigator.geolocation) {
         navigator.geolocation.getCurrentPosition(
@@ -1015,7 +1049,7 @@ function getLocation() {
                 const data = await response.json();
 
                 const area = data.address.city || data.address.town || data.address.village || data.address.state || "Unknown Area";
-                document.getElementById('geo_location').value = area;
+                document.getElementById('location_name').value = area;
             },
             function (error) {
                 switch (error.code) {
@@ -1038,4 +1072,4 @@ function getLocation() {
         alert("Geolocation is not supported by your browser.");
     }
 }
-</script>
+</script> --}}
