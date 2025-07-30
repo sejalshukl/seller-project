@@ -43,7 +43,7 @@ class StoreKbmcPropertySurvey extends FormRequest
             'pic_two'=>'required',
             'pic_three'=>'required',
             'pic_four'=>'required',
-            'other_doc'=>'required',
+            'other_doc'=>'nullable',
             'oc_cc_doc'=>'required',
             'conversion_deed'=>'required',
             'tdr_documents'=>'required',

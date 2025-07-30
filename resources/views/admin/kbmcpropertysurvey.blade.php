@@ -249,7 +249,7 @@
                                <span class="text-danger invalid pic_four_err"></span>
                               </div>
                               <div class="col-md-4">
-                                 <label for="other_doc" class="col-form-label">Other Documents <span class="text-danger">*</span></label>
+                                 <label for="other_doc" class="col-form-label">Other Documents <span class="text-danger"></span></label>
                                  <input type="file" class="form-control" id="other_doc" name="other_doc" placeholder="Please choose the file">
                                  <span class="text-danger invalid other_doc_err"></span>
                               </div>
@@ -567,7 +567,7 @@
                                <span class="text-danger invalid pic_four_err"></span>
                                </div>
                                <div class="col-md-4">
-                                   <label for="other_doc" class="col-form-label">Other Document<span class="text-danger">*</span></label>
+                                   <label for="other_doc" class="col-form-label">Other Document<span class="text-danger"></span></label>
                                    <input type="file" class="form-control" id="other_doc" name="other_doc" placeholder="Please choose the file">
                                    <a id="otherDoc" target="_blank" title="View Document">View Doc</a>
                                    <span class="text-danger invalid other_doc_err"></span>
