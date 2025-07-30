@@ -45,6 +45,12 @@ class KbmcPropertySurvey extends Model
        'user',
        'present_condition',
        'is_it_in_use',
-       'is_it_rented'
+       'is_it_rented',
+       'malmata_main_type',
+       'malmata_sub_type',
+       'other_doc',
+       'oc_cc_doc',
+       'conversion_deed',
+       'tdr_documents'
     ];
 }

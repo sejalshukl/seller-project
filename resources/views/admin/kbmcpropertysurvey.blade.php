@@ -42,7 +42,7 @@
                                 </select>
                                 <span class="text-danger invalid malmata_types_err"></span>
                             </div>
-                            <div class="col-md-4" id="sub_dropdown_container" style="display:none;">
+                            <div class="col-md-4 d-none" id="sub_dropdown_container">
                                 <label class="col-form-label" for="sub_malmata">Sub Types/उप प्रकार</label>
                                 <select name="sub_malmata" id="sub_malmata" class="form-control">
                                     <option value="">--Select Sub Type--</option>
@@ -79,9 +79,9 @@
                                 <span class="text-danger invalid part_no_err"></span>
                             </div>
                             <div class="col-md-4">
-                              <label for="user" class="col-form-label">User/वापरकरता ?<span class="text-danger">*</span></label>
+                              <label for="user" class="col-form-label">User/वापरकर्ता ?<span class="text-danger">*</span></label>
                               <select name="user" id="user" class="form-control">
-                                   <option value="" class="">--User/वापरकरता ?--</option>
+                                   <option value="" class="">--User/वापरकर्ता ?--</option>
                                    <option value="नगरसेवक">नगरसेवक</option>
                                    <option value="कु.ब.न.प.">कु.ब.न.प.</option>
                               </select>
@@ -93,7 +93,6 @@
                                      <option value="" class="">--Select Present Condition/सध्यस्थिति--</option>
                                      <option value="बिल्डिंग">बिल्डिंग</option>
                                      <option value="मोकळी जागा">मोकळी जागा</option>
-                                     <option value="accommodation reservation">accommodation reservation</option>
                                </select>
                                <span class="text-danager invalid present_condition_err"></span>
                             </div>
@@ -173,7 +172,7 @@
                                 <label class="col-form-label" for="type_of_property_transfer">Type Of Property Transfer/मालमत्ता हस्तांतरित प्रकार<span class="text-danger">*</span></label>
                                 <select name="type_of_property_transfer" id="type_of_property_transfer" class="form-control">
                                     <option value="">--Select Type of Property Transfer--</option>
-                                    <option value="राखीव">राखीव</option>
+                                    <option value="accommodation reservation">accommodation reservation</option>
                                     <option value="कु.ब.न.प. द्वारे बांधलेले">कु.ब.न.प. द्वारे बांधलेले</option>
                                 </select>
                                 <span class="text-danger invalid type_of_property_transfer_err"></span>
@@ -210,7 +209,7 @@
                                 <span class="text-danger invalid longitude_err"></span>
                             </div>
                             <div class="col-md-4">
-                                <label class="col-form-label" for="other_information">Other Information/इतर माहिती<span class="text-danger">*</span></label>
+                                <label class="col-form-label" for="other_information">Other Information/इतर माहिती<span class="text-danger"></span></label>
                                 <input type="text" class="form-control" id="other_information" name="other_information" placeholder="Enter Other Information">
                                 <span class="text-danger invalid other_information_err"></span>
                             </div>
@@ -249,6 +248,11 @@
                                <input type="file" class="form-control" id="pic_four" name="pic_four" placeholder="Please choose the file">
                                <span class="text-danger invalid pic_four_err"></span>
                               </div>
+                              <div class="col-md-4">
+                                 <label for="other_doc" class="col-form-label">Other Documents <span class="text-danger">*</span></label>
+                                 <input type="file" class="form-control" id="other_doc" name="other_doc" placeholder="Please choose the file">
+                                 <span class="text-danger invalid other_doc_err"></span>
+                              </div>
                               <div id="file-upload-section" style="display: none;">
                                 <div class="col-md-4">
                                     <label class="col-form-label" for="estimates">Estimates/अंदाज<span class="text-danger">*</span></label>
@@ -256,7 +260,7 @@
                                     <span class="text-danger invalid estimates_err"></span>
                                 </div>
                                 <div class="col-md-4">
-                                    <label class="col-form-label" for="techinal_section">Techinical Section/तांत्रिक विभाग<span class="text-danger">*</span></label>
+                                    <label class="col-form-label" for="techinal_section">Techinical Section/तांत्रिक मान्यता<span class="text-danger">*</span></label>
                                     <input type="file" class="form-control" id="techinal_section" name="techinal_section">
                                     <span class="text-danger invalid techinal_section_err"></span>
                                 </div>
@@ -269,6 +273,23 @@
                                     <label class="col-form-label" for="final_bill">Final Bill/अंतिम बिल<span class="text-danger">*</span></label>
                                     <input type="file" class="form-control" id="final_bill" name="final_bill">
                                     <span class="text-danger invalid final_bill_err"></span>
+                                </div>
+                            </div>
+                               <div id="files-uploads-sections" style="display: none;">
+                                <div class="col-md-4">
+                                    <label class="col-form-label" for="oc_cc_doc">Oc-Cc/ बांधकाम पूर्णत्वाचा दाखला<span class="text-danger">*</span></label>
+                                    <input type="file" class="form-control" id="oc_cc_doc" name="oc_cc_doc">
+                                    <span class="text-danger invalid oc_cc_doc_err"></span>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="col-form-label" for="conversion_deed">conversion deed / खरेदी प्रमाणपत्र<span class="text-danger">*</span></label>
+                                    <input type="file" class="form-control" id="conversion_deed" name="conversion_deed">
+                                    <span class="text-danger invalid conversion_deed_err"></span>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="col-form-label" for="tdr_documents">TDR Documents / TDR प्रमाणपत्र<span class="text-danger">*</span></label>
+                                    <input type="file" class="form-control" id="tdr_documents" name="tdr_documents">
+                                    <span class="text-danger invalid tdr_documents_err"></span>
                                 </div>
                             </div>
                             {{-- <div id="file-upload-section" style="display: none;"> --}}
@@ -383,9 +404,9 @@
                                 <span class="text-danger invalid part_no_err"></span>
                             </div>
                                <div class="col-md-4">
-                              <label for="user" class="col-form-label">User/वापरकरता ?<span class="text-danger">*</span></label>
+                              <label for="user" class="col-form-label">User/वापरकर्ता ?<span class="text-danger">*</span></label>
                               <select name="user" id="user" class="form-control">
-                                   <option value="" class="">--User/वापरकरता ?--</option>
+                                   <option value="" class="">--User/वापरकर्ता ?--</option>
                                    <option value="नगरसेवक">नगरसेवक</option>
                                    <option value="कु.ब.न.प.">कु.ब.न.प.</option>
                               </select>
@@ -468,7 +489,7 @@
                                 <label class="col-form-label" for="type_of_property_transfer">Type Of Transfer Property/मालमत्ता हस्तांतरित प्रकार<span class="text-danger">*</span></label>
                                 <select name="type_of_property_transfer" id="type_of_property_transfer" class="form-control">
                                     <option value="">--Select Type Of Transfer Property/मालमत्ता हस्तांतरित प्रकार--</option>
-                                    <option value="राखीव">राखीव</option>
+                                    <option value="accommodation reservation">accommodation reservation</option>
                                     <option value="कु.ब.न.प. द्वारे बांधलेले">कु.ब.न.प. द्वारे बांधलेले</option>
                                 </select>
                                 <span class="text-danger invalid type_of_property_transfer_err"></span>
@@ -545,6 +566,12 @@
                                 <a id="picFour" target="_blank" title="View Document">View Doc</a>
                                <span class="text-danger invalid pic_four_err"></span>
                                </div>
+                               <div class="col-md-4">
+                                   <label for="other_doc" class="col-form-label">Other Document<span class="text-danger">*</span></label>
+                                   <input type="file" class="form-control" id="other_doc" name="other_doc" placeholder="Please choose the file">
+                                   <a id="otherDoc" target="_blank" title="View Document">View Doc</a>
+                                   <span class="text-danger invalid other_doc_err"></span>
+                               </div>
                                <div id="file-upload-section" style="display: none;">
                                <div class="col-md-4">
                                 <label class="col-form-label" for="estimates">Estimates/सात बारा<span class="text-danger">*</span></label>
@@ -553,7 +580,7 @@
                                 <span class="text-danger invalid estimates_err"></span>
                             </div>
                             <div class="col-md-4">
-                                <label class="col-form-label" for="techinal_section">Technical Section/सात बारा<span class="text-danger">*</span></label>
+                                <label class="col-form-label" for="techinal_section">Technical Section/तांत्रिक मान्यता<span class="text-danger">*</span></label>
                                 <input type="file" class="form-control" id="techinal_section" name="techinal_section" type="text" placeholder="Enter seven_tewelve">
                                 <a id="technicalSection" target="_blank" title="view document">View Doc</a>
                                 <span class="text-danger invalid techinal_section_err"></span>
@@ -801,6 +828,7 @@
                     $('#editForm #picTwo').attr('href', "{{ asset('storage') }}/"+data.surveyproperty.pic_two);
                     $('#editForm #picThree').attr('href', "{{ asset('storage') }}/"+data.surveyproperty.pic_three);
                     $('#editForm #picFour').attr('href', "{{ asset('storage') }}/"+data.surveyproperty.pic_four);
+                    $('#editForm #otherDoc').attr('href', "{{ asset('storage') }}/"+data.surveyproperty.other_doc);
                 } else {
                     alert(data.error);
                 }
@@ -913,11 +941,44 @@
             });
     });
 </script>
-<div>
-    <!-- When there is no desire, all things are at peace. - Laozi -->
-</div>
-{{-- for the add --}}
 <script>
+    $(document).ready(function(){
+        $('body').on('change', '#malmata_types', function(){
+            let malmataType = $(this).val();
+            let subOptionHtml = "";
+            if(malmataType == "उद्यान"){
+                subOptionHtml += `
+                    <option value="उद्यान">उद्यान</option>
+                    <option value="उद्यान आणि बांधकाम">उद्यान आणि बांधकाम</option>
+                `;
+            }
+
+            if(malmataType == "शौचालय"){
+                subOptionHtml += `
+                    <option value="सार्वजनिक शौचालय">सार्वजनिक शौचालय</option>
+                    <option value="सामुदायिक शौचालय">सामुदायिक शौचालय</option>
+                    <option value="E-शौचालय">E-शौचालय</option>
+                `;
+            }
+
+            if(malmataType == "शाळा"){
+                subOptionHtml += `
+                    <option value="मैदान आहे">मैदान आहे</option>
+                    <option value="मैदान नाही">मैदान नाही</option>
+                `;
+            }
+
+            if(subOptionHtml == ""){
+                $('#sub_dropdown_container').addClass('d-none');
+            }else{
+                $('#sub_dropdown_container').removeClass('d-none');
+            }
+            $('#sub_malmata').html(subOptionHtml);
+        });
+    })
+</script>
+{{-- for the add --}}
+{{-- <script>
     function initializeEditFormDropdowns() {
         const subOptions = {
             "उद्यान": ["उद्यान", "उद्यान आणि बांधकाम"],
@@ -965,20 +1026,27 @@
     $(document).on('ajaxComplete', function () {
         initializeEditFormDropdowns();
     });
-</script>
+</script> --}}
 {{-- for the type of property transfer add --}}
 <script>
-    $(document).ready(function() {
-        $('#type_of_property_transfer').on('change', function() {
+    $(document).ready(function(){
+        $('#type_of_property_transfer').on('change',function(){
             var selectedValue = $(this).val();
 
-            if (selectedValue === 'कु.ब.न.प. द्वारे बांधलेले') {
+            if(selectedValue === 'कु.ब.न.प. द्वारे बांधलेले'){
                 $('#file-upload-section').slideDown();
-            } else {
+            }
+            else{
                 $('#file-upload-section').slideUp();
             }
-        });
-    });
+
+            if(selectedValue == 'accommodation reservation'){
+                $('#files-uploads-sections').slideDown();
+            }else{
+                $('#files-uploads-sections').slideUp();
+            }
+        })
+    })
 </script>
 {{-- For the add  & Edit Area files--}}
 <script>

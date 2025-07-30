@@ -62,13 +62,17 @@ class KbmcPropertySurveyController extends Controller
             'pic_two',
             'pic_three',
             'pic_four',
+            'other_doc',
             'property_layout',
             'survey_no_doc',
             'seven_tewelve',
             'estimates',
             'techinal_section',
             'administrative_approval',
-            'final_bill'
+            'final_bill',
+            'oc_cc_doc',
+            'conversion_deed',
+            'tdr_documents'
         ];
 
         // dd($imageFields);
@@ -163,7 +167,8 @@ class KbmcPropertySurveyController extends Controller
         }
 
         // List of image fields
-        $imageFields = [ 'pic_one','pic_two','pic_three','pic_four','property_layout','survey_no_doc','seven_tewelve'];
+        $imageFields = [ 'pic_one','pic_two','pic_three','pic_four','other_doc','property_layout','survey_no_doc','seven_tewelve',
+       'tdr_documents','conversion_deed','oc_cc_doc'];
 
         foreach ($imageFields as $field) {
             if ($request->hasFile($field)) {

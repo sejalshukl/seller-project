@@ -35,7 +35,7 @@ class StoreKbmcPropertySurvey extends FormRequest
             'type_of_property_transfer'=>'required',
             'construction_year'=>'required',
             'geo_location'=>'required',
-            'other_information'=>'required',
+            'other_information'=>'nullable',
             'property_layout'=>'required',
             'survey_no_doc'=>'required',
             'seven_tewelve'=>'required',
@@ -43,6 +43,10 @@ class StoreKbmcPropertySurvey extends FormRequest
             'pic_two'=>'required',
             'pic_three'=>'required',
             'pic_four'=>'required',
+            'other_doc'=>'required',
+            'oc_cc_doc'=>'required',
+            'conversion_deed'=>'required',
+            'tdr_documents'=>'required',
             'estimates'=>'required_if:type_of_property_transfer,कु.ब.न.प. द्वारे बांधलेले',
             'techinal_section'=>'required_if:type_of_property_transfer,कु.ब.न.प. द्वारे बांधलेले',
             'administrative_approval'=>'required_if:type_of_property_transfer,कु.ब.न.प. द्वारे बांधलेले',
@@ -55,7 +59,7 @@ class StoreKbmcPropertySurvey extends FormRequest
             'user'=>'required',
             'present_condition'=>'required',
             'is_it_in_use'=>'required',
-            'is_it_rented'=>'required'
+            'is_it_rented'=>'required',
         ];
     }
 }
