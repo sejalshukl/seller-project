@@ -960,7 +960,7 @@
         e.preventDefault();
         // alert("sejalshukla");
         swal({
-                title: "Are you sure to delete this digital letter?",
+                title: "Are you sure to delete this Kbmc Property Survey ?",
                 // text: "Make sure if you have filled Vendor details before proceeding further",
                 icon: "info",
                 buttons: ["Cancel", "Confirm"]
