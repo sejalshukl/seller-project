@@ -1,8 +1,6 @@
 <x-admin.layout>
     <x-slot name="title">Kbmc Property Survey</x-slot>
     <x-slot name="heading">Kbmc Property Survey</x-slot>
-    {{-- <x-slot name="subheading">Test</x-slot> --}}
-
 
     <!-- Add Form -->
     <div class="row" id="addContainer" style="display:none;">
@@ -114,18 +112,6 @@
                                </select>
                                <span class="text-danger invalid is_it_rented_err"></span>
                             </div>
-                               {{-- <div class="col-md-4">
-                                <label class="col-form-label" for="state_of_affairs">Present Condition/सध्यस्थिति<span class="text-danger">*</span></label>
-                                <select name="state_of_affairs" id="state_of_affairs" class="form-control">
-                                    <option value="" class="">--Select State Of Affairs/सध्यस्थिति--</option>
-                                    <option value="बिल्डिंग" class="">बिल्डिंग</option>
-                                    <option value="नगरसेवक" class="">नगरसेवक</option>
-                                    <option value="कु.ब.न.प." class="">कु.ब.न.प.</option>
-                                    <option value="मोकळी जागा" class="">मोकळी जागा</option>
-                                    <option value="बंद" class="">बंद</option>
-                                </select>
-                                <span class="text-danger invalid state_of_affairs_err"></span>
-                            </div> --}}
                              <div class="col-md-4">
                                 <label class="col-form-label" for="compound_wall">Compound Wall/कंपाऊंड वॉल आहे का?<span class="text-danger">*</span></label>
                                 <select name="compound_wall" id="compound_wall" class="form-control">
@@ -159,15 +145,6 @@
                                 <input type="number" class="form-control" id="addarea" name="area" placeholder="Enter area" readonly>
                                 <span class="text-danger invalid area_err"></span>
                              </div>
-                             {{-- <div class="col-md-4">
-                                <label class="col-form-label" for="type_of_property_transfer">Type Of Property Transfer/मालमत्ता हस्तांतरित प्रकार<span class="text-danger">*</span></label>
-                                <select name="type_of_property_transfer" id="type_of_property_transfer" class="form-control">
-                                    <option value="" class="">--Select Type of Property Transfer --</option>
-                                    <option value="राखीव" class="">राखीव</option>
-                                    <option value="कु.ब.न.प. द्वारे बांधलेले" class="">कु.ब.न.प. द्वारे बांधलेले</option>
-                                </select>
-                                <span class="text-danger invalid type_of_property_transfer_err"></span>
-                            </div> --}}
                              <div class="col-md-4">
                                 <label class="col-form-label" for="type_of_property_transfer">Type Of Property Transfer/मालमत्ता हस्तांतरित प्रकार<span class="text-danger">*</span></label>
                                 <select name="type_of_property_transfer" id="type_of_property_transfer" class="form-control">
@@ -177,8 +154,6 @@
                                 </select>
                                 <span class="text-danger invalid type_of_property_transfer_err"></span>
                             </div>
-
-                            <!-- 👇 This will be shown only if "कु.ब.न.प. द्वारे बांधलेले" is selected -->
                              <div class="col-md-4">
                                 <label class="col-form-label" for="construction_year">Construction Year/बांधकाम वर्ष<span class="text-danger">*</span></label>
                                 <select name="construction_year" id="construction_year" class="form-control">
@@ -292,27 +267,6 @@
                                     <span class="text-danger invalid tdr_documents_err"></span>
                                 </div>
                             </div>
-                            {{-- <div id="file-upload-section" style="display: none;"> --}}
-                             {{-- <div class="col-md-4">
-                                <label class="col-form-label" for="techinal_section">Estimates/अंदाज<span class="text-danger">*</span></label>
-                                <input type="file" class="form-control" id="estimates" name="estimates" placeholder="please choose the file">
-                                <span class="text-danger invalid estimates_err"></span>
-                            </div>
-                            <div class="col-md-4">
-                                <label class="col-form-label" for="techinal_section">Techinical Section/तांत्रिक विभाग<span class="text-danger">*</span></label>
-                                <input type="file" class="form-control" id="techinal_section" name="techinal_section" placeholder="please choose the file">
-                                <span class="text-danger invalid techinal_section_err"></span>
-                            </div>
-                              <div class="col-md-4">
-                                <label class="col-form-label" for="administrative_approval">Administrative Approval/प्रशासकीय मान्यता<span class="text-danger">*</span></label>
-                                <input type="file" class="form-control" id="administrative_approval" name="administrative_approval" placeholder="please choose the file">
-                                <span class="text-danger invalid administrative_approval_err"></span>
-                            </div>
-                              <div class="col-md-4">
-                                <label class="col-form-label" for="final_bill">Final Bill/अंतिम बिल<span class="text-danger">*</span></label>
-                                <input type="file" class="form-control" id="final_bill" name="final_bill" placeholder="please choose the file">
-                                <span class="text-danger invalid final_bill_err"></span>
-                            </div> --}}
                         </div>
                     </div>
                     <div class="card-footer">
@@ -346,7 +300,7 @@
                                 <label class="col-form-label" for="malmata_types">
                                     Malmata Types/मालमत्ता प्रकार <span class="text-danger">*</span>
                                 </label>
-                                <select name="malmata_types" id="malmata_types" class="form-control" data-edit-main="{{ old('malmata_types', $model->malmata_types ?? '') }}">
+                                <select name="malmata_types" id="edit_malmata_types" class="form-control" data-edit-main="{{ old('malmata_types', $model->malmata_types ?? '') }}">
                                     <option value="">--Select Malmata Types/मालमत्ता प्रकार--</option>
                                     @php
                                         $malmataTypes = ["उद्यान", "समाज मंदिर", "मोकळी जागा", "जिमखाना", "जिम", "अभ्यासिका", "वाचनालय", "शॉपिंग सेंटर", "भाजी मार्केट", "हॉल", "दवाखाना", "वाहन तळ", "टाऊन सेंटर", "शौचालय", "मैदाने", "शाळा", "इतर"];
@@ -360,11 +314,11 @@
                                 <span class="text-danger invalid malmata_types_err"></span>
                             </div>
 
-                            <div class="col-md-4" id="sub_dropdown_container" style="display:none;">
+                            <div class="col-md-4 d-none" id="edit_sub_dropdown_container">
                                 <label class="col-form-label" for="sub_malmata">
                                     Sub Types/उप प्रकार
                                 </label>
-                                <select name="sub_malmata" id="sub_malmata" class="form-control" data-edit-sub="{{ old('sub_malmata', $model->sub_malmata ?? '') }}">
+                                <select name="sub_malmata" id="edit_sub_malmata" class="form-control" data-edit-sub="{{ old('sub_malmata', $model->sub_malmata ?? '') }}">
                                  <option value="">--Select Sub Type--</option>
                                 </select>
                                 <span class="text-danger invalid sub_malmata_err"></span>
@@ -440,18 +394,6 @@
                                </select>
                                <span class="text-danger invalid is_it_rented_err"></span>
                             </div>
-                            {{-- <div class="col-md-4">
-                                <label class="col-form-label" for="state_of_affairs">Present Condition/सध्यस्थिति<span class="text-danger">*</span></label>
-                                <select name="state_of_affairs" id="state_of_affairs" class="form-control">
-                                    <option value="" class="">--Select state_of_affairs/सध्यस्थिति--</option>
-                                    <option value="बिल्डिंग" class="">बिल्डिंग</option>
-                                    <option value="नगरसेवक" class="">नगरसेवक</option>
-                                    <option value="कु.ब.न.प." class="">कु.ब.न.प.</option>
-                                    <option value="मोकळी जागा" class="">मोकळी जागा</option>
-                                    <option value="बंद" class="">बंद</option>
-                                </select>
-                                <span class="text-danger invalid state_of_affairs_err"></span>
-                            </div> --}}
                              <div class="col-md-4">
                                 <label class="col-form-label" for="compound_wall">Compound Wall/कंपाऊंड वॉल आहे का?<span class="text-danger">*</span></label>
                                 <select name="compound_wall" id="compound_wall" class="form-control">
@@ -487,7 +429,7 @@
                             </div>
                              <div class="col-md-4">
                                 <label class="col-form-label" for="type_of_property_transfer">Type Of Transfer Property/मालमत्ता हस्तांतरित प्रकार<span class="text-danger">*</span></label>
-                                <select name="type_of_property_transfer" id="type_of_property_transfer" class="form-control">
+                                <select name="type_of_property_transfer" id="edit_type_of_property_transfer" class="form-control">
                                     <option value="">--Select Type Of Transfer Property/मालमत्ता हस्तांतरित प्रकार--</option>
                                     <option value="accommodation reservation">accommodation reservation</option>
                                     <option value="कु.ब.न.प. द्वारे बांधलेले">कु.ब.न.प. द्वारे बांधलेले</option>
@@ -572,54 +514,50 @@
                                    <a id="otherDoc" target="_blank" title="View Document">View Doc</a>
                                    <span class="text-danger invalid other_doc_err"></span>
                                </div>
-                               <div id="file-upload-section" style="display: none;">
+                            <div id="filess-uploadss-sectionss" class="d-none">
                                <div class="col-md-4">
-                                <label class="col-form-label" for="estimates">Estimates/सात बारा<span class="text-danger">*</span></label>
-                                <input type="file" class="form-control" id="estimates" name="estimates" type="text" placeholder="Enter seven_tewelve">
-                                <a id="estimatesOne" target="_blank" title="view document">View Doc</a>
-                                <span class="text-danger invalid estimates_err"></span>
-                            </div>
-                            <div class="col-md-4">
-                                <label class="col-form-label" for="techinal_section">Technical Section/तांत्रिक मान्यता<span class="text-danger">*</span></label>
-                                <input type="file" class="form-control" id="techinal_section" name="techinal_section" type="text" placeholder="Enter seven_tewelve">
-                                <a id="technicalSection" target="_blank" title="view document">View Doc</a>
-                                <span class="text-danger invalid techinal_section_err"></span>
-                            </div>
-                             <div class="col-md-4">
-                                <label class="col-form-label" for="administrative_approval">Administrative Approval/सात बारा<span class="text-danger">*</span></label>
-                                <input type="file" class="form-control" id="administrative_approval" name="administrative_approval" type="text" placeholder="Enter seven_tewelve">
-                                <a id="administrativeApproval" target="_blank" title="view document">View Doc</a>
-                                <span class="text-danger invalid administrative_approval_err"></span>
-                            </div>
-                              <div class="col-md-4">
-                                <label class="col-form-label" for="final_bill">Final Bill/सात बारा<span class="text-danger">*</span></label>
-                                <input type="file" class="form-control" id="final_bill" name="final_bill" type="text" placeholder="Enter seven_tewelve">
-                                <a id="finalBill" target="_blank" title="view document">View doc</a>
-                                <span class="text-danger invalid final_bill_err"></span>
-                            </div>
-                            <div id="fileSection" style="display:none;" class="row">
-                                <div class="col-md-4">
-                                    <label class="col-form-label">Estimates/अंदाज <span class="text-danger">*</span></label>
-                                    <input type="file" class="form-control" id="estimates" name="estimates">
+                                    <label class="col-form-label" for="estimates">Estimates/सात बारा<span class="text-danger">*</span></label>
+                                    <input type="file" class="form-control" id="estimates" name="estimates" type="text" placeholder="Enter seven tewelve">
+                                    <a id="estimatesOne" target="_blank" title="view document">View Doc</a>
                                     <span class="text-danger invalid estimates_err"></span>
                                 </div>
-
                                 <div class="col-md-4">
-                                    <label class="col-form-label">Technical Section/तांत्रिक विभाग <span class="text-danger">*</span></label>
-                                    <input type="file" class="form-control" id="technical_section" name="technical_section">
+                                    <label class="col-form-label" for="techinal_section">Technical Section/तांत्रिक मान्यता<span class="text-danger">*</span></label>
+                                    <input type="file" class="form-control" id="techinal_section" name="techinal_section" type="text" placeholder="Enter seven tewelve">
+                                    <a id="technicalSection" target="_blank" title="view document">View Doc</a>
                                     <span class="text-danger invalid techinal_section_err"></span>
                                 </div>
-
                                 <div class="col-md-4">
-                                    <label class="col-form-label">Administrative Approval/प्रशासकीय मान्यता <span class="text-danger">*</span></label>
-                                    <input type="file" class="form-control" id="administrative_approval" name="administrative_approval">
+                                    <label class="col-form-label" for="administrative_approval">Administrative Approval/सात बारा<span class="text-danger">*</span></label>
+                                    <input type="file" class="form-control" id="administrative_approval" name="administrative_approval" type="text" placeholder="Enter seven tewelve">
+                                    <a id="administrativeApproval" target="_blank" title="view document">View Doc</a>
                                     <span class="text-danger invalid administrative_approval_err"></span>
                                 </div>
-
                                 <div class="col-md-4">
-                                    <label class="col-form-label">Final Bill/अंतिम बिल <span class="text-danger">*</span></label>
-                                    <input type="file" class="form-control" id="final_bill" name="final_bill">
+                                    <label class="col-form-label" for="final_bill">Final Bill/सात बारा<span class="text-danger">*</span></label>
+                                    <input type="file" class="form-control" id="final_bill" name="final_bill" type="text" placeholder="Enter seven tewelve">
+                                    <a id="finalBill" target="_blank" title="view document">View doc</a>
                                     <span class="text-danger invalid final_bill_err"></span>
+                                </div>
+                            </div>
+                            <div id="edit_files" class="d-none">
+                                <div class="col-md-4">
+                                    <label class="col-form-label" for="oc_cc_doc">Oc-Cc/ बांधकाम पूर्णत्वाचा दाखला<span class="text-danger">*</span></label>
+                                    <input type="file" class="form-control" id="oc_cc_doc" name="oc_cc_doc">
+                                    <a id="OcView" target="_blank" title="view document">View doc</a>
+                                    <span class="text-danger invalid oc_cc_doc_err"></span>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="col-form-label" for="conversion_deed">conversion deed / खरेदी प्रमाणपत्र<span class="text-danger">*</span></label>
+                                    <input type="file" class="form-control" id="conversion_deed" name="conversion_deed">
+                                    <a id="conversionDead" target="_blank" title="view document">view doc</a>
+                                    <span class="text-danger invalid conversion_deed_err"></span>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="col-form-label" for="tdr_documents">TDR Documents / TDR प्रमाणपत्र<span class="text-danger">*</span></label>
+                                    <input type="file" class="form-control" id="tdr_documents" name="tdr_documents">
+                                    <a id="tdrView" target="_blank" title="view document">View doc</a>
+                                    <span class="text-danger invalid tdr_documents_err"></span>
                                 </div>
                             </div>
                         </div>
@@ -681,7 +619,7 @@
                                 @foreach ($surveyproperty as $surveypropertys)
                                     <tr>
                                         <td>{{ $loop->iteration }}</td>
-                                        <td>{{ $surveypropertys->malmata_types }}</td>
+                                        <td>{{$surveypropertys->malmata_types }}</td>
                                         <td>{{$surveypropertys->ward}}</td>
                                         <td>{{$surveypropertys->address}}</td>
                                         <td>{{$surveypropertys->survey_no}}</td>
@@ -699,15 +637,6 @@
                                         <td>{{$surveypropertys->construction_year}}</td>
                                         <td>{{$surveypropertys->geo_location}}</td>
                                         <td>{{$surveypropertys->other_information}}</td>
-                                        {{-- <td>{{$surveypropertys->property_layout}}</td>
-                                        <td>{{$surveypropertys->survey_no_doc}}</td>
-                                        <td>{{$surveypropertys->seven_tewelve}}</td>
-                                        <td>{{$surveypropertys->estimates}}</td>
-                                        <td>{{$surveypropertys->techinal_section}}</td>
-                                        <td>{{$surveypropertys->administrative_approval}}</td>
-                                        <td>{{$surveypropertys->final_bill}}</td> --}}
-                                        {{-- <td>{{Str::limit($datewiseworks->current_date,10)}}</td> --}}
-                                        {{-- <td><p title="{{$datewiseworks->work_details}}">{{Str::limit($datewiseworks->work_details,10)}}</p></td> --}}
                                         <td>
                                             @can('kbmc-proerty-survey.edit')
                                                 <button class="edit-element btn btn-secondary px-2 py-1" title="Edit letter" data-id="{{ $surveypropertys->id }}"><i data-feather="edit"></i></button>
@@ -794,8 +723,133 @@
             success: function(data, textStatus, jqXHR) {
                 editFormBehaviour();
                 if (!data.error) {
+
+
+                    let subOptionHtml = "";
+                    if(data.surveyproperty.malmata_types == "उद्यान"){
+                        subOptionHtml += `
+                            <option ${(data.surveyproperty.sub_malmata == "उद्यान") ? 'selected' : ''} value="उद्यान">उद्यान</option>
+                            <option ${(data.surveyproperty.sub_malmata == "उद्यान आणि बांधकाम") ? 'selected' : ''} value="उद्यान आणि बांधकाम">उद्यान आणि बांधकाम</option>
+                        `;
+                    }
+
+                    if(data.surveyproperty.malmata_types == "शौचालय"){
+                        subOptionHtml += `
+                            <option ${(data.surveyproperty.sub_malmata == "सार्वजनिक शौचालय") ? 'selected' : ''} value="सार्वजनिक शौचालय">सार्वजनिक शौचालय</option>
+                            <option ${(data.surveyproperty.sub_malmata == "सामुदायिक शौचालय") ? 'selected' : ''} value="सामुदायिक शौचालय">सामुदायिक शौचालय</option>
+                            <option ${(data.surveyproperty.sub_malmata == "E-शौचालय") ? 'selected' : ''} value="E-शौचालय">E-शौचालय</option>
+                        `;
+                    }
+
+                    if(data.surveyproperty.malmata_types == "शाळा"){
+                        subOptionHtml += `
+                            <option ${(data.surveyproperty.sub_malmata == "मैदान आहे") ? 'selected' : ''} value="मैदान आहे">मैदान आहे</option>
+                            <option ${(data.surveyproperty.sub_malmata == "मैदान नाही") ? 'selected' : ''} value="मैदान नाही">मैदान नाही</option>
+                        `;
+                    }
+
+                   if(subOptionHtml == ""){
+                        $('#edit_sub_dropdown_container').addClass('d-none');
+                    }else{
+                        $('#edit_sub_dropdown_container').removeClass('d-none');
+                    }
+                    $("#editForm select[name='sub_malmata']").html(subOptionHtml);
+
+                         if (data.surveyproperty.type_of_property_transfer === "accommodation reservation") {
+
+                            $('#editForm #estimatesOne, #technicalSection, #administrativeApproval, #finalBill').addClass('d-none');
+                            $('#filess-uploadss-sectionss').addClass('d-none');
+
+                            if (data.surveyproperty.tdr_documents) {
+                                $('#editForm #tdrView')
+                                    .attr('href', "/storage/" + data.surveyproperty.tdr_documents)
+                                    .removeClass('d-none');
+                            } else {
+                                $('#editForm #tdrView').addClass('d-none');
+                            }
+
+                            if (data.surveyproperty.conversion_deed) {
+                                $('#editForm #conversionDead')
+                                    .attr('href', "/storage/" + data.surveyproperty.conversion_deed)
+                                    .removeClass('d-none');
+                            } else {
+                                $('#editForm #conversionDead').addClass('d-none');
+                            }
+
+                            if (data.surveyproperty.oc_cc_doc) {
+                                $('#editForm #OcView')
+                                    .attr('href', "/storage/" + data.surveyproperty.oc_cc_doc)
+                                    .removeClass('d-none');
+                            } else {
+                                $('#editForm #OcView').addClass('d-none');
+                            }
+
+                            if (
+                                data.surveyproperty.tdr_documents ||
+                                data.surveyproperty.conversion_deed ||
+                                data.surveyproperty.oc_cc_doc
+                            ) {
+                                $('#edit_files').removeClass('d-none');
+                            } else {
+                                $('#edit_files').addClass('d-none');
+                            }
+
+                        } else if (data.surveyproperty.type_of_property_transfer === "कु.ब.न.प. द्वारे बांधलेले") {
+
+                            $('#editForm #tdrView, #conversionDead, #OcView').addClass('d-none');
+                            $('#edit_files').addClass('d-none');
+
+                            if (data.surveyproperty.estimates) {
+                                $('#editForm #estimatesOne')
+                                    .attr('href', "/storage/" + data.surveyproperty.estimates)
+                                    .removeClass('d-none');
+                            } else {
+                                $('#editForm #estimatesOne').addClass('d-none');
+                            }
+
+                            if (data.surveyproperty.techinal_section) {
+                                $('#editForm #technicalSection')
+                                    .attr('href', "/storage/" + data.surveyproperty.techinal_section)
+                                    .removeClass('d-none');
+                            } else {
+                                $('#editForm #technicalSection').addClass('d-none');
+                            }
+
+                            if (data.surveyproperty.administrative_approval) {
+                                $('#editForm #administrativeApproval')
+                                    .attr('href', "/storage/" + data.surveyproperty.administrative_approval)
+                                    .removeClass('d-none');
+                            } else {
+                                $('#editForm #administrativeApproval').addClass('d-none');
+                            }
+
+                            if (data.surveyproperty.final_bill) {
+                                $('#editForm #finalBill')
+                                    .attr('href', "/storage/" + data.surveyproperty.final_bill)
+                                    .removeClass('d-none');
+                            } else {
+                                $('#editForm #finalBill').addClass('d-none');
+                            }
+
+                            if (
+                                data.surveyproperty.estimates ||
+                                data.surveyproperty.techinal_section ||
+                                data.surveyproperty.administrative_approval ||
+                                data.surveyproperty.final_bill
+                            ) {
+                                $('#filess-uploadss-sectionss').removeClass('d-none');
+                            } else {
+                                $('#filess-uploadss-sectionss').addClass('d-none');
+                            }
+
+                        } else {
+                            $('#editForm #tdrView, #conversionDead, #OcView, #estimatesOne, #technicalSection, #administrativeApproval, #finalBill').addClass('d-none');
+                            $('#edit_files, #filess-uploadss-sectionss').addClass('d-none');
+                        }
+
                     $("#editForm input[name='edit_model_id']").val(data.surveyproperty.id);
                     $("#editForm select[name='malmata_types']").val(data.surveyproperty.malmata_types);
+                    // $("#editForm select[name='sub_malmata']").val(data.surveyproperty.sub_malmata);
                     $("#editForm select[name='ward']").val(data.surveyproperty.ward);
                     $("#editForm input[name='address']").val(data.surveyproperty.address);
                     $("#editForm input[name='survey_no']").val(data.surveyproperty.survey_no);
@@ -811,16 +865,20 @@
                     $("#editForm input[name='area']").val(data.surveyproperty.area);
                     $("#editForm input[name='length']").val(data.surveyproperty.length);
                     $("#editForm input[name='breadth']").val(data.surveyproperty.breadth);
-                    $("#editForm select[name='type_of_property_transfer']").val(data.surveyproperty.type_of_property_transfer);
+                    // $("#editForm select[name='type_of_property_transfer']").val(data.surveyproperty.type_of_property_transfer);
                     $("#editForm select[name='construction_year']").val(data.surveyproperty.construction_year);
                     $("#editForm input[name='geo_location']").val(data.surveyproperty.geo_location);
                     $("#editForm input[name='lattitude']").val(data.surveyproperty.lattitude);
                     $("#editForm input[name='longitude']").val(data.surveyproperty.longitude);
                     $("#editForm input[name='other_information']").val(data.surveyproperty.other_information);
+                    $("#editForm select[name='type_of_property_transfer']").val(data.surveyproperty.type_of_property_transfer);
                     $('#editForm #estimatesOne').attr('href', "{{ asset('storage') }}/"+data.surveyproperty.estimates);
                     $('#editForm #technicalSection').attr('href', "{{ asset('storage') }}/"+data.surveyproperty.techinal_section);
                     $('#editForm #administrativeApproval').attr('href', "{{ asset('storage') }}/"+data.surveyproperty.administrative_approval);
                     $('#editForm #finalBill').attr('href', "{{ asset('storage') }}/"+data.surveyproperty.final_bill);
+                    $('#editForm #tdrView').attr('href', "{{ asset('storage') }}/"+data.surveyproperty.tdr_documents);
+                    $('#editForm #conversionDead').attr('href', "{{ asset('storage') }}/"+data.surveyproperty.conversion_deed);
+                    $('#editForm #OcView').attr('href', "{{ ('storage') }}/"+data.surveyproperty.oc_cc_doc);
                     $('#editForm #propertyLayoutViewFile').attr('href', "{{ asset('storage') }}/"+data.surveyproperty.property_layout);
                     $('#editForm #surveyNoViewfile').attr('href', "{{ asset('storage') }}/"+data.surveyproperty.survey_no_doc);
                     $('#editForm #sevenTewelveViewFile').attr('href', "{{ asset('storage') }}/"+data.surveyproperty.seven_tewelve);
@@ -941,9 +999,10 @@
             });
     });
 </script>
+{{-- for the add --}}
 <script>
     $(document).ready(function(){
-        $('body').on('change', '#malmata_types', function(){
+        $('body').on('change', '#malmata_types, #edit_malmata_types', function(){
             let malmataType = $(this).val();
             let subOptionHtml = "";
             if(malmataType == "उद्यान"){
@@ -970,63 +1029,56 @@
 
             if(subOptionHtml == ""){
                 $('#sub_dropdown_container').addClass('d-none');
+                $('#edit_sub_dropdown_container').addClass('d-none');
             }else{
                 $('#sub_dropdown_container').removeClass('d-none');
+                $('#edit_sub_dropdown_container').removeClass('d-none');
             }
             $('#sub_malmata').html(subOptionHtml);
+            $('#edit_sub_malmata').html(subOptionHtml);
         });
     })
 </script>
-{{-- for the add --}}
-{{-- <script>
-    function initializeEditFormDropdowns() {
-        const subOptions = {
-            "उद्यान": ["उद्यान", "उद्यान आणि बांधकाम"],
-            "शौचालय": ["सार्वजनिक शौचालय", "सामुदायिक शौचालय", "E-शौचालय"],
-            "शाळा": ["मैदान आहे", "मैदान नाही"]
-        };
+{{-- for the edit --}}
+<script>
+    $(document).ready(function(){
+        $('body').on('change','#malmata_types',function(){
+            let malmataType = $(this).val();
+            let subOptionHtml = "";
 
-        const $main = $('#malmata_types');
-        const $sub = $('#sub_malmata');
-        const $container = $('#sub_dropdown_container');
-
-        function populateSubDropdown(mainVal, selectedSubVal = '') {
-            $sub.empty().append('<option value="">--Select Sub Type--</option>');
-
-            if (subOptions[mainVal]) {
-                subOptions[mainVal].forEach(function (item) {
-                    const selected = (item === selectedSubVal) ? 'selected' : '';
-                    $sub.append(`<option value="${item}" ${selected}>${item}</option>`);
-                });
-                $container.show();
-            } else {
-                $container.hide();
+              if(malmataType == "उद्यान"){
+                subOptionHtml += `
+                    <option value="उद्यान">उद्यान</option>
+                    <option value="उद्यान आणि बांधकाम">उद्यान आणि बांधकाम</option>
+                `;
             }
-        }
 
+            if(malmataType == "शौचालय"){
+                subOptionHtml += `
+                    <option value="सार्वजनिक शौचालय">सार्वजनिक शौचालय</option>
+                    <option value="सामुदायिक शौचालय">सामुदायिक शौचालय</option>
+                    <option value="E-शौचालय">E-शौचालय</option>
+                `;
+            }
 
-        $main.on('change', function () {
-            populateSubDropdown($(this).val());
+            if(malmataType == "शाळा"){
+                subOptionHtml += `
+                    <option value="मैदान आहे">मैदान आहे</option>
+                    <option value="मैदान नाही">मैदान नाही</option>
+                `;
+            }
+
+            if(subOptionHtml == ""){
+                $('#edit_sub_dropdown_container').addClass('d-none');
+            }else{
+                $('#edit_sub_dropdown_container').removeClass('d-none');
+            }
         });
 
-        const editMain = $main.data('edit-main');
-        const editSub = $sub.data('edit-sub');
-
-        if (editMain) {
-            $main.val(editMain);
-            populateSubDropdown(editMain, editSub);
-        }
-    }
-
-
-    $(document).ready(function () {
-        initializeEditFormDropdowns();
+        $('#malmata_types').trigger('change');
     });
+</script>
 
-    $(document).on('ajaxComplete', function () {
-        initializeEditFormDropdowns();
-    });
-</script> --}}
 {{-- for the type of property transfer add --}}
 <script>
     $(document).ready(function(){
@@ -1046,6 +1098,26 @@
                 $('#files-uploads-sections').slideUp();
             }
         })
+    })
+</script>
+{{-- for the type of property transfer edit --}}
+<script>
+    $(document).ready(function(){
+        $('body').on('change', '#edit_type_of_property_transfer', function(){
+            var selectedValue = $(this).val();
+
+            if(selectedValue === 'कु.ब.न.प. द्वारे बांधलेले'){
+                $('#filess-uploadss-sectionss').removeClass('d-none');
+                $('#edit_files').addClass('d-none');
+            }
+            else if(selectedValue === 'accommodation reservation'){
+                $('#edit_files').removeClass('d-none');
+                $('#filess-uploadss-sectionss').addClass('d-none');
+            }else{
+                $('#edit_files').addClass('d-none');
+                $('#filess-uploadss-sectionss').addClass('d-none');
+            }
+        });
     })
 </script>
 {{-- For the add  & Edit Area files--}}
@@ -1104,58 +1176,3 @@
 }
 </script>
 
- {{-- <script>
-function getLocation() {
-    if (navigator.geolocation) {
-        navigator.geolocation.getCurrentPosition(
-            async function (position) {
-                const lat = position.coords.latitude;
-                const lon = position.coords.longitude;
-
-                document.getElementById('lattitude').value = lat;
-                document.getElementById('longitude').value = lon;
-
-                // Reverse geocode using OpenStreetMap Nominatim
-                const response = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json`);
-                const data = await response.json();
-
-                const area = data.address.city || data.address.town || data.address.village || data.address.state || "Unknown Area";
-                document.getElementById('location_name').value = area;
-            },
-            function (error) {
-                switch (error.code) {
-                    case error.PERMISSION_DENIED:
-                        alert("Location permission denied.");
-                        break;
-                    case error.POSITION_UNAVAILABLE:
-                        alert("Location unavailable.");
-                        break;
-                    case error.TIMEOUT:
-                        alert("Location request timed out.");
-                        break;
-                    default:
-                        alert("An unknown error occurred.");
-                        break;
-                }
-            }
-        );
-    } else {
-        alert("Geolocation is not supported by your browser.");
-    }
-}
-</script> --}}
- {{-- <script>
-    window.addEventListener('DOMContentLoaded',calculateArea);
-
-    document.getElementById('length').addEventListener('input',calculateArea);
-    document.getElementById('breadth').addEventListener('input',calculateArea);
-
-    function calculateArea(){
-          let length = parseFloat(document.getElementById('length').value) || 0;
-          let breadth = parseFloat(document.getElementById('breadth').value) || 0;
-
-          let area = length * breadth;
-
-          document.getElementById('area').value = area.toFixed(2);
-    }
-</script> --}}

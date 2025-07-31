@@ -129,23 +129,24 @@ class KbmcPropertySurveyController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
-    {
-        $surveyproperty = KbmcPropertySurvey::find($id);
-        // dd($surveyproperty);
-        if ($surveyproperty)
-        {
-            $response = [
-                'result' => 1,
-                'surveyproperty' => $surveyproperty,
-            ];
+          public function edit(
+            string $id)
+            {
+            //  dd($request->all());
+            $surveyproperty = KbmcPropertySurvey::find($id);
+            // Log::info($surveyproperty);
+            if ($surveyproperty) {
+                $response = [
+                    'result' => 1,
+                    'surveyproperty' => $surveyproperty
+                ];
+            } else {
+                $response = ['result' => 0];
+            }
+
+            return response()->json($response);
         }
-        else
-        {
-            $response = ['result' => 0];
-        }
-        return $response;
-    }
+
 
     /**
      * Update the specified resource in storage.
