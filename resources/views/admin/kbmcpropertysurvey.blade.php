@@ -194,7 +194,7 @@
                                 <span class="text-danger invalid property_layout_err"></span>
                             </div>
                             <div class="col-md-4">
-                                <label class="col-form-label" for="survey_no_doc">Survey Number Doc/सर्वे ब्रह्मांड<span class="text-danger">*</span></label>
+                                <label class="col-form-label" for="survey_no_doc">Survey Number Doc/सर्वे क्र<span class="text-danger">*</span></label>
                                 <input type="file" class="form-control" id="survey_no_doc" name="survey_no_doc" placeholder="please choose the file">
                                 <span class="text-danger invalid survey_no_doc_err"></span>
                             </div>
@@ -473,13 +473,13 @@
                                 <span class="text-danger invalid property_layout_err"></span>
                               </div>
                                <div class="col-md-4">
-                                <label class="col-form-label" for="survey_no_doc">Survey Number Doc/सर्वे ब्रह्मांड<span class="text-danger">*</span></label>
+                                <label class="col-form-label" for="survey_no_doc">Survey Number Doc/सर्वे क्र<span class="text-danger">*</span></label>
                                 <input type="file" class="form-control" id="survey_no_doc" name="survey_no_doc" type="text" placeholder="Enter survey_no_doc">
                                   <a id="surveyNoViewfile" target="_blank" title="View Document">View Doc</a>
                                 <span class="text-danger invalid survey_no_doc_err"></span>
                               </div>
                                <div class="col-md-4">
-                                <label class="col-form-label" for="seven_tewelve">Seven Tewelve/सात बारा<span class="text-danger">*</span></label>
+                                <label class="col-form-label" for="seven_tewelve">7/12 / ७/१२ <span class="text-danger">*</span></label>
                                 <input type="file" class="form-control" id="seven_tewelve" name="seven_tewelve" type="text" placeholder="Enter seven_tewelve">
                                   <a id="sevenTewelveViewFile" target="_blank" title="View Document">View Doc</a>
                                 <span class="text-danger invalid seven_tewelve_err"></span>
