@@ -15,28 +15,45 @@ class DashboardController extends Controller
     // }
 
     public function index()
-    {
+{
+    $types = ['उद्यान',
+     'समाज मंदिर',
+     'मोकळी जागा',
+     'जिमखाना',
+     'जिम',
+     'अभ्यासिका',
+     'वाचनालय',
+     'शॉपिंग सेंटर',
+     'भाजी मार्केट',
+     'हॉल',
+     'दवाखाना',
+     'वाहन तळ',
+     'टाऊन सेंटर',
+     'शौचालय',
+     'मैदाने',
+     'शाळा',
+     'इतर'
+       ]; // Add more if needed
     $counts = [];
 
-    // Define sub_malmata mapping
-    $mapping = [
-        'उद्यान' => ['उद्यान', 'उद्यान आणि बांधकाम'],
-        'शौचालय' => ['सार्वजनिक शौचालय', 'सामुदायिक शौचालय', 'E-शौचालय'],
-        'शाळा' => ['मैदान आहे', 'मैदान नाही']
-    ];
-    // dd($mapping);
-
-    foreach ($mapping as $type => $subTypes) {
-        $counts[$type] = DB::table('kbmc_property_surveys')
+    foreach ($types as $type) {
+        $total = DB::table('kbmc_property_surveys')
             ->where('malmata_types', $type)
-            ->whereIn('sub_malmata', $subTypes)
-            ->where('is_it_rented', 'हो')
             ->count();
-            // dd($counts[$type]);
+
+        $rented = DB::table('kbmc_property_surveys')
+            ->where('malmata_types', $type)
+            ->whereRaw("TRIM(is_it_rented) = 'हो'")
+            ->count();
+
+        $counts[$type] = [
+            'total' => $total,
+            'rented' => $rented,
+        ];
     }
 
     return view('admin.dashboard', compact('counts'));
-   }
+}
 
     public function changeThemeMode()
     {
