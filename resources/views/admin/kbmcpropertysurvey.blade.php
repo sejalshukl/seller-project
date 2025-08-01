@@ -18,7 +18,7 @@
                         <div class="mb-3 row">
                             <div class="col-md-4">
                                 <label class="col-form-label" for="malmata_types">Malmata Types/मालमत्ता प्रकार<span class="text-danger">*</span></label>
-                                <select name="malmata_types" id="malmata_types" class="form-control">
+                                <select name="malmata_types" id="malmata_types" class="form-select">
                                     <option value="" class="">--Select Malmata Types/मालमत्ता प्रकार--</option>
                                     <option value="उद्यान">उद्यान</option>
                                     <option value="समाज मंदिर">समाज मंदिर</option>
@@ -42,13 +42,13 @@
                             </div>
                             <div class="col-md-4 d-none" id="sub_dropdown_container">
                                 <label class="col-form-label" for="sub_malmata">Sub Types/उप प्रकार</label>
-                                <select name="sub_malmata" id="sub_malmata" class="form-control">
+                                <select name="sub_malmata" id="sub_malmata" class="form-select">
                                     <option value="">--Select Sub Type--</option>
                                 </select>
                             </div>
                             <div class="col-md-4">
                                 <label class="col-form-label" for="ward">Ward/वॉर्ड<span class="text-danger">*</span></label>
-                                 <select name="ward" id="ward" class="form-control">
+                                 <select name="ward" id="ward" class="form-select">
                                     <option value="" class="">--Select Ward--</option>
                                    @for ($i = 1; $i <= 47; $i++)
                                      <option value="वॉर्ड {{ $i }}">वॉर्ड {{ $i }}</option>
@@ -78,7 +78,7 @@
                             </div>
                             <div class="col-md-4">
                               <label for="user" class="col-form-label">User/वापरकर्ता ?<span class="text-danger">*</span></label>
-                              <select name="user" id="user" class="form-control">
+                              <select name="user" id="user" class="form-select">
                                    <option value="" class="">--User/वापरकर्ता ?--</option>
                                    <option value="नगरसेवक">नगरसेवक</option>
                                    <option value="कु.ब.न.प.">कु.ब.न.प.</option>
@@ -87,7 +87,7 @@
                             </div>
                             <div class="col-md-4">
                               <label for="present_condition" class="col-form-label">Present Condition/सध्यस्थिति<span class="text-danger">*</span></label>
-                               <select name="present_condition" id="present_condition" class="form-control">
+                               <select name="present_condition" id="present_condition" class="form-select">
                                      <option value="" class="">--Select Present Condition/सध्यस्थिति--</option>
                                      <option value="बिल्डिंग">बिल्डिंग</option>
                                      <option value="मोकळी जागा">मोकळी जागा</option>
@@ -96,7 +96,7 @@
                             </div>
                             <div class="col-md-4">
                                 <label for="is_it_in_use" class="col-form-label">Is It In Use ?/वापरात आहे का ?<span class="text-danger">*</span></label>
-                                <select name="is_it_in_use" id="is_it_in_use" class="form-control">
+                                <select name="is_it_in_use" id="is_it_in_use" class="form-select">
                                        <option value="" class="">--Select Is It In Use ?/वापरात आहे का ?--</option>
                                        <option value="हो">हो</option>
                                        <option value="नाही">नाही</option>
@@ -105,7 +105,7 @@
                             </div>
                             <div class="col-md-4">
                                <label for="is_it_rented" class="col-form-label">It Is Rented ? / भाड्याने दिले आहे का ? <span class="text-danger">*</span></label>
-                               <select name="is_it_rented" id="is_it_rented" class="form-control">
+                               <select name="is_it_rented" id="is_it_rented" class="form-select">
                                      <option value="" class="">--Select It Is Rented ? / भाड्याने दिले आहे का ?--</option>
                                      <option value="हो" class="">हो</option>
                                      <option value="नाही">नाही</option>
@@ -114,7 +114,7 @@
                             </div>
                              <div class="col-md-4">
                                 <label class="col-form-label" for="compound_wall">Compound Wall/कंपाऊंड वॉल आहे का?<span class="text-danger">*</span></label>
-                                <select name="compound_wall" id="compound_wall" class="form-control">
+                                <select name="compound_wall" id="compound_wall" class="form-select">
                                     <option value="" class="">--Compound Wall/कंपाऊंड वॉल आहे का?--</option>
                                     <option value="हो" class="">हो</option>
                                     <option value="नाही" class="">नाही</option>
@@ -123,7 +123,7 @@
                             </div>
                              <div class="col-md-4">
                                 <label class="col-form-label" for="is_eligible_to_admission">Is Entrance Available/योग्य प्रवेश उपलब्ध आहे का?<span class="text-danger">*</span></label>
-                                <select name="is_eligible_to_admission" id="is_eligible_to_admission" class="form-control">
+                                <select name="is_eligible_to_admission" id="is_eligible_to_admission" class="form-select">
                                     <option value="" class="">--Is Eligible to To Admission / योग्य प्रवेश उपलब्ध आहे का?--</option>
                                     <option value="हो" class="">हो</option>
                                     <option value="नाही" class="">नाही</option>
@@ -147,7 +147,7 @@
                              </div>
                              <div class="col-md-4">
                                 <label class="col-form-label" for="type_of_property_transfer">Type Of Property Transfer/मालमत्ता हस्तांतरित प्रकार<span class="text-danger">*</span></label>
-                                <select name="type_of_property_transfer" id="type_of_property_transfer" class="form-control">
+                                <select name="type_of_property_transfer" id="type_of_property_transfer" class="form-select">
                                     <option value="">--Select Type of Property Transfer--</option>
                                     <option value="accommodation reservation">accommodation reservation</option>
                                     <option value="कु.ब.न.प. द्वारे बांधलेले">कु.ब.न.प. द्वारे बांधलेले</option>
@@ -156,7 +156,7 @@
                             </div>
                              <div class="col-md-4">
                                 <label class="col-form-label" for="construction_year">Construction Year/बांधकाम वर्ष<span class="text-danger">*</span></label>
-                                <select name="construction_year" id="construction_year" class="form-control">
+                                <select name="construction_year" id="construction_year" class="form-select">
                                     <option value="" selected disabled>--Construction Year/बांधकाम वर्ष--</option>
                                     @for ($year = 1990; $year <= now()->year; $year++)
                                         <option value="{{ $year }}">{{ $year }}</option>
@@ -300,7 +300,7 @@
                                 <label class="col-form-label" for="malmata_types">
                                     Malmata Types/मालमत्ता प्रकार <span class="text-danger">*</span>
                                 </label>
-                                <select name="malmata_types" id="edit_malmata_types" class="form-control" data-edit-main="{{ old('malmata_types', $model->malmata_types ?? '') }}">
+                                <select name="malmata_types" id="edit_malmata_types" class="form-select" data-edit-main="{{ old('malmata_types', $model->malmata_types ?? '') }}">
                                     <option value="">--Select Malmata Types/मालमत्ता प्रकार--</option>
                                     @php
                                         $malmataTypes = ["उद्यान", "समाज मंदिर", "मोकळी जागा", "जिमखाना", "जिम", "अभ्यासिका", "वाचनालय", "शॉपिंग सेंटर", "भाजी मार्केट", "हॉल", "दवाखाना", "वाहन तळ", "टाऊन सेंटर", "शौचालय", "मैदाने", "शाळा", "इतर"];
@@ -326,7 +326,7 @@
 
                             <div class="col-md-4">
                                 <label class="col-form-label" for="ward">Ward/वार्ड<span class="text-danger">*</span></label>
-                                <select name="ward" id="ward" class="form-control">
+                                <select name="ward" id="ward" class="form-select">
                                     <option value="" class="">--Select Ward/वार्ड--</option>
                                         @for ($i = 1; $i <= 47; $i++)
                                             <option value="वॉर्ड {{ $i }}"
@@ -359,7 +359,7 @@
                             </div>
                                <div class="col-md-4">
                               <label for="user" class="col-form-label">User/वापरकर्ता ?<span class="text-danger">*</span></label>
-                              <select name="user" id="user" class="form-control">
+                              <select name="user" id="user" class="form-select">
                                    <option value="" class="">--User/वापरकर्ता ?--</option>
                                    <option value="नगरसेवक">नगरसेवक</option>
                                    <option value="कु.ब.न.प.">कु.ब.न.प.</option>
@@ -368,7 +368,7 @@
                             </div>
                             <div class="col-md-4">
                               <label for="present_condition" class="col-form-label">Present Condition/सध्यस्थिति<span class="text-danger">*</span></label>
-                               <select name="present_condition" id="present_condition" class="form-control">
+                               <select name="present_condition" id="present_condition" class="form-select">
                                      <option value="" class="">--Select Present Condition/सध्यस्थिति--</option>
                                      <option value="बिल्डिंग">बिल्डिंग</option>
                                      <option value="मोकळी जागा">मोकळी जागा</option>
@@ -378,7 +378,7 @@
                             </div>
                             <div class="col-md-4">
                                 <label for="is_it_in_use" class="col-form-label">Is It In Use ?/वापरात आहे का ?<span class="text-danger">*</span></label>
-                                <select name="is_it_in_use" id="is_it_in_use" class="form-control">
+                                <select name="is_it_in_use" id="is_it_in_use" class="form-select">
                                        <option value="" class="">--Select Is It In Use ?/वापरात आहे का ?--</option>
                                        <option value="हो">हो</option>
                                        <option value="नाही">नाही</option>
@@ -387,7 +387,7 @@
                             </div>
                             <div class="col-md-4">
                                <label for="is_it_rented" class="col-form-label">It Is Rented ? / भाड्याने दिले आहे का ? <span class="text-danger">*</span></label>
-                               <select name="is_it_rented" id="is_it_rented" class="form-control">
+                               <select name="is_it_rented" id="is_it_rented" class="form-select">
                                      <option value="" class="">--Select It Is Rented ? / भाड्याने दिले आहे का ?--</option>
                                      <option value="हो" class="">हो</option>
                                      <option value="नाही">नाही</option>
@@ -396,7 +396,7 @@
                             </div>
                              <div class="col-md-4">
                                 <label class="col-form-label" for="compound_wall">Compound Wall/कंपाऊंड वॉल आहे का?<span class="text-danger">*</span></label>
-                                <select name="compound_wall" id="compound_wall" class="form-control">
+                                <select name="compound_wall" id="compound_wall" class="form-select">
                                     <option value="" class="">--Select compound_wall/कंपाऊंड वॉल आहे का?--</option>
                                     <option value="हो" class="">हो</option>
                                     <option value="नाही" class="">नाही</option>
@@ -405,7 +405,7 @@
                             </div>
                               <div class="col-md-4">
                                 <label class="col-form-label" for="is_eligible_to_admission">Is Entrance Available/योग्य प्रवेश उपलब्ध आहे का?<span class="text-danger">*</span></label>
-                                  <select name="is_eligible_to_admission" id="is_eligible_to_admission" class="form-control">
+                                  <select name="is_eligible_to_admission" id="is_eligible_to_admission" class="form-select">
                                     <option value="" class="">--Select Is Eligible To Discussion/योग्य प्रवेश उपलब्ध आहे का?--</option>
                                     <option value="हो" class="">हो</option>
                                     <option value="नाही" class="">नाही</option>
@@ -429,7 +429,7 @@
                             </div>
                              <div class="col-md-4">
                                 <label class="col-form-label" for="type_of_property_transfer">Type Of Transfer Property/मालमत्ता हस्तांतरित प्रकार<span class="text-danger">*</span></label>
-                                <select name="type_of_property_transfer" id="edit_type_of_property_transfer" class="form-control">
+                                <select name="type_of_property_transfer" id="edit_type_of_property_transfer" class="form-select">
                                     <option value="">--Select Type Of Transfer Property/मालमत्ता हस्तांतरित प्रकार--</option>
                                     <option value="accommodation reservation">accommodation reservation</option>
                                     <option value="कु.ब.न.प. द्वारे बांधलेले">कु.ब.न.प. द्वारे बांधलेले</option>
@@ -438,7 +438,7 @@
                             </div>
                             <div class="col-md-4">
                                 <label class="col-form-label" for="construction_year">Construction Year/बांधकाम वर्ष<span class="text-danger">*</span></label>
-                                 <select name="construction_year" id="construction_year" class="form-control">
+                                 <select name="construction_year" id="construction_year" class="form-select">
                                  <option value="" selected disabled>--Construction Year/बांधकाम वर्ष--</option>
                                     @for ($year = 1990; $year <= now()->year; $year++)
                                         <option value="{{ $year }}">{{ $year }}</option>
