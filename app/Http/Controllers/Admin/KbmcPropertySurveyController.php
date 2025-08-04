@@ -21,7 +21,7 @@ class KbmcPropertySurveyController extends Controller
      */
     public function index()
     {
-        $surveyproperty = KbmcPropertySurvey::latest()->get();
+        $surveyproperty = KbmcPropertySurvey::where('is_draft',0)->latest()->get();
 
         return view('admin.kbmcpropertysurvey')->with(['surveyproperty'=> $surveyproperty
     ]);
