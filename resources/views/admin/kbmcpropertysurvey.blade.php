@@ -594,7 +594,7 @@
                             <thead>
                                 <tr>
                                     <th>Sr No.</th>
-                                    <th>Malmata Types/मालमत्ता प्रकार</th>
+                                    <th>Property Types/मालमत्ता प्रकार</th>
                                     <th>Ward/वॉर्ड</th>
                                     <th>Address/पत्ता</th>
                                     <th>Survey Number/सर्वे क्र</th>
