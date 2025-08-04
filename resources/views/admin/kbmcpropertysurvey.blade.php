@@ -17,7 +17,7 @@
                          <input type="hidden" name="is_draft" id="is_draft" value="0">
                         <div class="mb-3 row">
                             <div class="col-md-4">
-                                <label class="col-form-label" for="malmata_types">Malmata Types/मालमत्ता प्रकार<span class="text-danger">*</span></label>
+                                <label class="col-form-label" for="malmata_types">Property Types/मालमत्ता प्रकार<span class="text-danger">*</span></label>
                                 <select name="malmata_types" id="malmata_types" class="form-select">
                                     <option value="" class="">--Select Malmata Types/मालमत्ता प्रकार--</option>
                                     <option value="उद्यान">उद्यान</option>
@@ -235,7 +235,7 @@
                                     <span class="text-danger invalid estimates_err"></span>
                                 </div>
                                 <div class="col-md-4">
-                                    <label class="col-form-label" for="techinal_section">Techinical Section/तांत्रिक मान्यता<span class="text-danger">*</span></label>
+                                    <label class="col-form-label" for="techinal_section">Techinical Sanction/तांत्रिक मान्यता<span class="text-danger">*</span></label>
                                     <input type="file" class="form-control" id="techinal_section" name="techinal_section">
                                     <span class="text-danger invalid techinal_section_err"></span>
                                 </div>
@@ -298,7 +298,7 @@
 
                         <div class="col-md-4">
                                 <label class="col-form-label" for="malmata_types">
-                                    Malmata Types/मालमत्ता प्रकार <span class="text-danger">*</span>
+                                    Property Types/मालमत्ता प्रकार <span class="text-danger">*</span>
                                 </label>
                                 <select name="malmata_types" id="edit_malmata_types" class="form-select" data-edit-main="{{ old('malmata_types', $model->malmata_types ?? '') }}">
                                     <option value="">--Select Malmata Types/मालमत्ता प्रकार--</option>
@@ -522,7 +522,7 @@
                                     <span class="text-danger invalid estimates_err"></span>
                                 </div>
                                 <div class="col-md-4">
-                                    <label class="col-form-label" for="techinal_section">Technical Section/तांत्रिक मान्यता<span class="text-danger">*</span></label>
+                                    <label class="col-form-label" for="techinal_section">Technical Sanction/तांत्रिक मान्यता<span class="text-danger">*</span></label>
                                     <input type="file" class="form-control" id="techinal_section" name="techinal_section" type="text" placeholder="Enter seven tewelve">
                                     <a id="technicalSection" target="_blank" title="view document">View Doc</a>
                                     <span class="text-danger invalid techinal_section_err"></span>

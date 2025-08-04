@@ -15,7 +15,7 @@ class DashboardController extends Controller
     // }
 
     public function index()
-{
+    {
     $types = ['उद्यान',
      'समाज मंदिर',
      'मोकळी जागा',
@@ -50,10 +50,10 @@ class DashboardController extends Controller
             'total' => $total,
             'rented' => $rented,
         ];
-    }
+     }
 
     return view('admin.dashboard', compact('counts'));
-}
+    }
 
     public function changeThemeMode()
     {
@@ -67,4 +67,4 @@ class DashboardController extends Controller
         return true;
     }
 
-}
+ }
