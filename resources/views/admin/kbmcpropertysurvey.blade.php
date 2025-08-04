@@ -637,14 +637,19 @@
                                         <td>{{$surveypropertys->construction_year}}</td>
                                         <td>{{$surveypropertys->geo_location}}</td>
                                         <td>{{$surveypropertys->other_information}}</td>
-                                        <td>
-                                            @can('kbmc-proerty-survey.edit')
-                                                <button class="edit-element btn btn-secondary px-2 py-1" title="Edit letter" data-id="{{ $surveypropertys->id }}"><i data-feather="edit"></i></button>
-                                            @endcan
-                                            @can('kbmc-proerty-survey.delete')
-                                                <button class="btn btn-danger rem-element px-2 py-1" title="Delete letter" data-id="{{ $surveypropertys->id }}"><i data-feather="trash-2"></i> </button>
-                                            @endcan
-                                        </td>
+                                       <td>
+                                        @canany(['kbmc-proerty-survey.edit', 'kbmc-proerty-survey.draft.view'])
+                                            <button class="edit-element btn btn-secondary px-2 py-1" title="Edit letter" data-id="{{ $surveypropertys->id }}">
+                                                <i data-feather="edit"></i>
+                                            </button>
+                                        @endcanany
+
+                                        @canany(['kbmc-proerty-survey.delete', 'kbmc-proerty-survey.draft.view'])
+                                            <button class="btn btn-danger rem-element px-2 py-1" title="Delete letter" data-id="{{ $surveypropertys->id }}">
+                                                <i data-feather="trash-2"></i>
+                                            </button>
+                                        @endcanany
+                                    </td>
                                     </tr>
                                 @endforeach
                         </table>

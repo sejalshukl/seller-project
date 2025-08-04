@@ -113,7 +113,12 @@ class PermissionTableSeeder extends Seeder
                 'id'=>20,
                 'name'=>'kbmc-proerty-survey.delete',
                 'group'=>'kbmcpropertysurvey'
-            ]
+            ],
+            // [
+            //     'id'=>21,
+            //     'name'=>'kbmc-proerty-survey.draft.view',
+            //     'group'=>'kbmcpropertysurvey'
+            // ]
         ];
 
         foreach ($permissions as $permission)

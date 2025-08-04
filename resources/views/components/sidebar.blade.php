@@ -105,7 +105,6 @@
                                     Submitted
                                 </a>
                             </li>
-
                         </ul>
                     </div>
                 </li>
