@@ -49,7 +49,7 @@
                             </div>
 
                             <div class="col-md-4 mt-3">
-                                <label class="col-form-label" for="password">Password <span class="text-danger">*</span></label>
+                                <label class="col-form-label" for="password">Old Password <span class="text-danger">*</span></label>
                                 <input class="form-control" id="password" name="password" type="password" placeholder="********">
                                 <span class="text-danger is-invalid password_err"></span>
                             </div>
@@ -207,7 +207,7 @@
 
                         <div class="col-8 mx-auto my-2">
                             <div class="form-group">
-                                <label>Password</label>
+                                <label>Old Password</label>
                                 <div class="input-group"><span class="input-group-text"><i class="fas fa-unlock-keyhole"></i></span>
                                     <input class="form-control" type="password" id="new_password" name="new_password">
                                     {{-- <div class="show-hide"><span class="show"></span></div> --}}
