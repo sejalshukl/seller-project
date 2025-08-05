@@ -49,7 +49,7 @@
                             </div>
 
                             <div class="col-md-4 mt-3">
-                                <label class="col-form-label" for="password">Old Password <span class="text-danger">*</span></label>
+                                <label class="col-form-label" for="password">Password <span class="text-danger">*</span></label>
                                 <input class="form-control" id="password" name="password" type="password" placeholder="********">
                                 <span class="text-danger is-invalid password_err"></span>
                             </div>
@@ -207,13 +207,19 @@
 
                         <div class="col-8 mx-auto my-2">
                             <div class="form-group">
-                                <label>Old Password</label>
+                                <label>Password</label>
                                 <div class="input-group"><span class="input-group-text"><i class="fas fa-unlock-keyhole"></i></span>
                                     <input class="form-control" type="password" id="new_password" name="new_password">
                                     {{-- <div class="show-hide"><span class="show"></span></div> --}}
+                                    <!-- Eye Icon Button -->
+                                  <span class="input-group-text" onclick="togglePasswordVisibility()"
+                                    style="cursor: pointer;">
+                                    <i class="fas fa-eye" id="togglePasswordIcon"></i>
+                                </span>
                                 </div>
                                 <span class="text-danger is-invalid password_err"></span>
                             </div>
+
                         </div>
 
                         <div class="col-8 mx-auto my-2">
@@ -222,6 +228,10 @@
                                 <div class="input-group"><span class="input-group-text"><i class="fas fa-unlock-keyhole"></i></span>
                                     <input class="form-control" type="password" id="confirmed_password" name="confirmed_password">
                                     {{-- <div class="show-hide"><span class="show"></span></div> --}}
+                                    <span class="input-group-text" onclick="toggleConfirmPasswordVisibility()" style="cursor: pointer;">
+                                     <i class="fas fa-eye" id="toggleConfirmPasswordIcon"></i>
+                                   </span>
+                                </span>
                                 </div>
                                 <span class="text-danger is-invalid confirmed_password_err"></span>
                             </div>
@@ -603,3 +613,39 @@
 
     });
 </script>
+{{-- password change  --}}
+<script>
+    function togglePasswordVisibility() {
+        const passwordInput = document.getElementById('new_password');
+        const icon = document.getElementById('togglePasswordIcon');
+
+        if (passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            icon.classList.remove('fa-eye');
+            icon.classList.add('fa-eye-slash');
+        } else {
+            passwordInput.type = 'password';
+            icon.classList.remove('fa-eye-slash');
+            icon.classList.add('fa-eye');
+        }
+    }
+</script>
+{{-- confirmed password --}}
+<script>
+    function toggleConfirmPasswordVisibility() {
+        const passwordInput = document.getElementById('confirmed_password');
+        const icon = document.getElementById('toggleConfirmPasswordIcon');
+
+        if (passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            icon.classList.remove('fa-eye');
+            icon.classList.add('fa-eye-slash');
+        } else {
+            passwordInput.type = 'password';
+            icon.classList.remove('fa-eye-slash');
+            icon.classList.add('fa-eye');
+        }
+    }
+</script>
+
+
