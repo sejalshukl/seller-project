@@ -39,7 +39,7 @@
                                     <option value="इतर">इतर</option>
                                     <option value="नगर भवन">नगर भवन</option>
                                     <option value="महिला कल्याण केंद्र">महिला कल्याण केंद्र</option>
-                                    <option value="दवाखाना">दवाखाना</option>
+                                    <option value="डिस्पेंसरी">डिस्पेंसरी</option>
                                 </select>
                                 <span class="text-danger invalid malmata_types_err"></span>
                             </div>
@@ -306,7 +306,7 @@
                                 <select name="malmata_types" id="edit_malmata_types" class="form-select" data-edit-main="{{ old('malmata_types', $model->malmata_types ?? '') }}">
                                     <option value="">--Select Malmata Types/मालमत्ता प्रकार--</option>
                                     @php
-                                        $malmataTypes = ["उद्यान", "समाज मंदिर", "मोकळी जागा", "जिमखाना", "जिम", "अभ्यासिका", "वाचनालय", "शॉपिंग सेंटर", "भाजी मार्केट", "हॉल", "दवाखाना", "वाहन तळ", "टाऊन सेंटर", "शौचालय", "मैदाने", "शाळा", "इतर","नगर भवन","महिला कल्याण केंद्र","दवाखाना"];
+                                        $malmataTypes = ["उद्यान", "समाज मंदिर", "मोकळी जागा", "जिमखाना", "जिम", "अभ्यासिका", "वाचनालय", "शॉपिंग सेंटर", "भाजी मार्केट", "हॉल", "दवाखाना", "वाहन तळ", "टाऊन सेंटर", "शौचालय", "मैदाने", "शाळा", "इतर","नगर भवन","महिला कल्याण केंद्र","डिस्पेंसरी"];
                                     @endphp
                                     @foreach ($malmataTypes as $type)
                                         <option value="{{ $type }}" {{ old('malmata_types', $model->malmata_types ?? '') == $type ? 'selected' : '' }}>
