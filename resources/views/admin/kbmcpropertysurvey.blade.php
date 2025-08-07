@@ -597,21 +597,21 @@
                                     <th>Property Types/मालमत्ता प्रकार</th>
                                     <th>Ward/वॉर्ड</th>
                                     <th>Address/पत्ता</th>
-                                    <th>Survey Number/सर्वे क्र</th>
+                                    {{-- <th>Survey Number/सर्वे क्र</th>
                                     <th>Gut Number/गट क्र</th>
-                                    <th>Part Number/हिस्सा क्र</th>
-                                    <th>Uses/वापरकरता</th>
+                                    <th>Part Number/हिस्सा क्र</th> --}}
+                                    {{-- <th>Uses/वापरकरता</th>
                                     <th>Present Condition/सध्यस्थिति</th>
-                                    <th>Is It In Use??/वापरात आहे का ?</th>
+                                    <th>Is It In Use??/वापरात आहे का ?</th> --}}
                                     <th>Is It In Rented?/भाड्याने दिले आहे का ?</th>
-                                    <th>State Of Affairs/सध्यस्थिति</th>
+                                    {{-- <th>State Of Affairs/सध्यस्थिति</th>
                                     <th>Compound Wall/कंपाऊंड वॉल आहे का?</th>
-                                    <th>Is Eligible To Admission/योग्य प्रवेश उपलब्ध आहे का?</th>
+                                    <th>Is Eligible To Admission/योग्य प्रवेश उपलब्ध आहे का?</th> --}}
                                     <th>Area/क्षेत्रफळ</th>
-                                    <th>Type Of Property Transfer/मालमत्ता हस्तांतरित प्रकार</th>
-                                    <th>Construction Year/बांधकाम वर्ष</th>
+                                    {{-- <th>Type Of Property Transfer/मालमत्ता हस्तांतरित प्रकार</th> --}}
+                                    {{-- <th>Construction Year/बांधकाम वर्ष</th>
                                     <th>Geo Locaton</th>
-                                    <th>Other Information/इतर माहिती</th>
+                                    <th>Other Information/इतर माहिती</th> --}}
                                     <th>Action</th>
                                 </tr>
                             </thead>
@@ -622,21 +622,21 @@
                                         <td>{{$surveypropertys->malmata_types }}</td>
                                         <td>{{$surveypropertys->ward}}</td>
                                         <td>{{$surveypropertys->address}}</td>
-                                        <td>{{$surveypropertys->survey_no}}</td>
+                                        {{-- <td>{{$surveypropertys->survey_no}}</td>
                                         <td>{{$surveypropertys->group_no}}</td>
-                                        <td>{{$surveypropertys->part_no}}</td>
-                                        <td>{{$surveypropertys->user}}</td>
+                                        <td>{{$surveypropertys->part_no}}</td> --}}
+                                        {{-- <td>{{$surveypropertys->user}}</td>
                                         <td>{{$surveypropertys->present_condition}}</td>
-                                        <td>{{$surveypropertys->is_it_in_use}}</td>
+                                        <td>{{$surveypropertys->is_it_in_use}}</td> --}}
                                         <td>{{$surveypropertys->is_it_rented}}</td>
-                                        <td>{{$surveypropertys->state_of_affairs}}</td>
+                                        {{-- <td>{{$surveypropertys->state_of_affairs}}</td>
                                         <td>{{$surveypropertys->compound_wall}}</td>
-                                        <td>{{$surveypropertys->is_eligible_to_admission}}</td>
+                                        <td>{{$surveypropertys->is_eligible_to_admission}}</td> --}}
                                         <td>{{$surveypropertys->area}}</td>
-                                        <td>{{$surveypropertys->type_of_property_transfer}}</td>
-                                        <td>{{$surveypropertys->construction_year}}</td>
+                                        {{-- <td>{{$surveypropertys->type_of_property_transfer}}</td> --}}
+                                        {{-- <td>{{$surveypropertys->construction_year}}</td>
                                         <td>{{$surveypropertys->geo_location}}</td>
-                                        <td>{{$surveypropertys->other_information}}</td>
+                                        <td>{{$surveypropertys->other_information}}</td> --}}
                                        <td>
                                         @canany(['kbmc-proerty-survey.edit', 'kbmc-proerty-survey.draft.view'])
                                             <button class="edit-element btn btn-secondary px-2 py-1" title="Edit letter" data-id="{{ $surveypropertys->id }}">
