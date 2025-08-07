@@ -19,8 +19,50 @@ class StoreKbmcPropertySurvey extends FormRequest
      *
      * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
      */
-    public function rules(): array
-    {
+      public function rules(): array
+      {
+        if ($this->input('action') === 'draft'){
+              return [
+            'malmata_types'=>'nullable',
+            'ward'=>'nullable',
+            'address'=>'nullable',
+            'survey_no' => ['nullable', 'regex:/^[A-Za-z0-9]+$/'],
+            'group_no'  => ['nullable', 'regex:/^[A-Za-z0-9]+$/'],
+            'part_no'   => ['nullable', 'regex:/^[A-Za-z0-9]+$/'],
+            // 'state_of_affairs'=>'nullable',
+            'compound_wall'=>'nullable',
+            'is_eligible_to_admission'=>'nullable',
+            'area'=>'nullable',
+            'type_of_property_transfer'=>'nullable',
+            'construction_year'=>'nullable',
+            'geo_location'=>'nullable',
+            'other_information'=>'nullable',
+            'property_layout'=>'nullable',
+            'survey_no_doc'=>'nullable',
+            'seven_tewelve'=>'nullable',
+            'pic_one'=>'nullable',
+            'pic_two'=>'nullable',
+            'pic_three'=>'nullable',
+            'pic_four'=>'nullable',
+            'other_doc'=>'nullable',
+            'oc_cc_doc'=>'nullable',
+            'conversion_deed'=>'nullable',
+            'tdr_documents'=>'nullable',
+            'estimates'=>'nullable_if:type_of_property_transfer,कु.ब.न.प. द्वारे बांधलेले',
+            'techinal_section'=>'nullable_if:type_of_property_transfer,कु.ब.न.प. द्वारे बांधलेले',
+            'administrative_approval'=>'nullable_if:type_of_property_transfer,कु.ब.न.प. द्वारे बांधलेले',
+            'final_bill'=>'nullable_if:type_of_property_transfer,कु.ब.न.प. द्वारे बांधलेले',
+            'sub_malmata' => 'nullable_if:malmata_types,उद्यान,शौचालय,शाळा',
+            'length'=>'nullable|numeric',
+            'breadth'=>'nullable|numeric',
+            'longitude'=>'nullable',
+            'lattitude'=>'nullable',
+            'user'=>'nullable',
+            'present_condition'=>'nullable',
+            'is_it_in_use'=>'nullable',
+            'is_it_rented'=>'nullable',
+        ];
+      }
         return [
             'malmata_types'=>'required',
             'ward'=>'required',

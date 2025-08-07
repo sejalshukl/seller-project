@@ -96,7 +96,7 @@ class KbmcPropertySurveyController extends Controller
         ]);
 
     } catch (\Exception $e) {
-        \Log::info($e);
+        // \Log::info($e);
         // DB::rollBack();
         return $this->respondWithAjax($e, 'creating', 'kbmcsurveyreport');
     }
