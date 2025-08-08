@@ -30,18 +30,18 @@
                                     <th>Malmata Types/मालमत्ता प्रकार</th>
                                     <th>Ward/वॉर्ड</th>
                                     <th>Address/पत्ता</th>
-                                    {{-- <th>Survey Number/सर्वे क्र</th>
+                                    <th>Survey Number/सर्वे क्र</th>
                                     <th>Group Number/गट क्र</th>
-                                    <th>Part Number/हिस्सा क्र</th> --}}
-                                    {{-- <th>State Of Affairs/सध्यस्थिति</th>
+                                    <th>Part Number/हिस्सा क्र</th>
+                                    <th>State Of Affairs/सध्यस्थिति</th>
                                     <th>Compound Wall/कंपाऊंड वॉल आहे का?</th>
-                                    <th>Is Eligible To Admission/योग्य प्रवेश उपलब्ध आहे का?</th> --}}
+                                    <th>Is Eligible To Admission/योग्य प्रवेश उपलब्ध आहे का?</th>
                                     <th>Area/क्षेत्रफळ</th>
-                                    {{-- <th>Type Of Property Transfer/मालमत्ता हस्तांतरित प्रकार</th>
+                                    <th>Type Of Property Transfer/मालमत्ता हस्तांतरित प्रकार</th>
                                     <th>Construction Year/बांधकाम वर्ष</th>
                                     <th>Geo Locaton</th>
-                                    <th>Other Information/इतर माहिती</th> --}}
-                                    {{-- <th>Action</th> --}}
+                                    <th>Other Information/इतर माहिती</th>
+                                    <th>Action</th>
                                 </tr>
                             </thead>
                             <tbody>
