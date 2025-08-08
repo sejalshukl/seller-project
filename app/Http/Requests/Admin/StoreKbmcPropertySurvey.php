@@ -22,7 +22,7 @@ class StoreKbmcPropertySurvey extends FormRequest
       public function rules(): array
       {
         if ($this->input('action') === 'draft'){
-              return [
+            return [
             'malmata_types'=>'nullable',
             'ward'=>'nullable',
             'address'=>'nullable',
