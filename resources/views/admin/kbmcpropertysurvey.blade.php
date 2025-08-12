@@ -569,7 +569,7 @@
                         </div>
                     </div>
                     <div class="card-footer">
-                      <button type="submit" class="btn btn-primary" id="addSubmit" name="action" value="submit">Submit</button>
+                        <button type="submit" class="btn btn-primary" id="addSubmit" name="action" value="submit">Submit</button>
                         <button type="submit" class="btn btn-primary" id="saveAsDraft" name="action" value="draft">Save As Draft</button>
                         <button type="reset" class="btn btn-warning">Reset</button>
                     </div>
