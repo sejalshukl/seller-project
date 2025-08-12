@@ -41,7 +41,7 @@
                                     <th>Construction Year/बांधकाम वर्ष</th>
                                     <th>Geo Locaton</th>
                                     <th>Other Information/इतर माहिती</th>
-                                    <th>Action</th>
+                                    {{-- <th>Action</th> --}}
                                 </tr>
                             </thead>
                             <tbody>
@@ -51,17 +51,17 @@
                                         <td>{{ $surveypropertys->malmata_types }}</td>
                                         <td>{{$surveypropertys->ward}}</td>
                                         <td>{{$surveypropertys->address}}</td>
-                                        {{-- <td>{{$surveypropertys->survey_no}}</td>
+                                        <td>{{$surveypropertys->survey_no}}</td>
                                         <td>{{$surveypropertys->group_no}}</td>
                                         <td>{{$surveypropertys->part_no}}</td>
                                         <td>{{$surveypropertys->state_of_affairs}}</td>
                                         <td>{{$surveypropertys->compound_wall}}</td>
-                                        <td>{{$surveypropertys->is_eligible_to_admission}}</td> --}}
+                                        <td>{{$surveypropertys->is_eligible_to_admission}}</td>
                                         <td>{{$surveypropertys->area}}</td>
-                                        {{-- <td>{{$surveypropertys->type_of_property_transfer}}</td>
+                                        <td>{{$surveypropertys->type_of_property_transfer}}</td>
                                         <td>{{$surveypropertys->construction_year}}</td>
                                         <td>{{$surveypropertys->geo_location}}</td>
-                                        <td>{{$surveypropertys->other_information}}</td> --}}
+                                        <td>{{$surveypropertys->other_information}}</td>
                                         {{-- <td>{{$surveypropertys->property_layout}}</td>
                                         <td>{{$surveypropertys->survey_no_doc}}</td>
                                         <td>{{$surveypropertys->seven_tewelve}}</td>
