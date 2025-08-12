@@ -19,9 +19,9 @@ class UpdateKbmcPropertySurvey extends FormRequest
      *
      * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
      */
-  public function rules(): array
+     public function rules(): array
 {
-    // Base rules (for draft mode)
+    // Base rules (draft mode: all nullable)
     $rules = [
         'malmata_types' => 'nullable',
         'ward' => 'nullable',
@@ -36,13 +36,13 @@ class UpdateKbmcPropertySurvey extends FormRequest
         'construction_year' => 'nullable',
         'geo_location' => 'nullable',
         'other_information' => 'nullable',
-        'property_layout' => 'nullable',
-        'survey_no_doc' => 'nullable',
-        'seven_tewelve' => 'nullable',
-        'pic_one' => 'nullable',
-        'pic_two' => 'nullable',
-        'pic_three' => 'nullable',
-        'pic_four' => 'nullable',
+        'property_layout' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
+        'survey_no_doc' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
+        'seven_tewelve' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
+        'pic_one' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+        'pic_two' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+        'pic_three' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+        'pic_four' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
         'other_doc' => 'nullable',
         'oc_cc_doc' => 'nullable',
         'conversion_deed' => 'nullable',
@@ -62,37 +62,40 @@ class UpdateKbmcPropertySurvey extends FormRequest
         'is_it_rented' => 'nullable',
     ];
 
-    // If "submit" mode → all fields required
+    // Image fields that should always stay nullable
+    $imageFields = [
+        'oc_cc_doc',
+        'conversion_deed',
+        'tdr_documents',
+        'estimates',
+        'techinal_section',
+        'administrative_approval',
+        'final_bill',
+        'other_doc'
+    ];
+
+    // If submit → make all NON-image fields required
     if ($this->input('action') === 'submit') {
         foreach ($rules as $field => $rule) {
-            // For file fields, add file validations
-            if (in_array($field, [
-                'property_layout',
-                'survey_no_doc',
-                'seven_tewelve',
-                'pic_one',
-                'pic_two',
-                'pic_three',
-                'pic_four'
-            ])) {
-                $rules[$field] = 'required|file|mimes:jpg,jpeg,png,pdf|max:2048';
-            }
-            // For numeric fields
-            elseif (in_array($field, ['length', 'breadth'])) {
-                $rules[$field] = 'required|numeric';
-            }
-            // For regex fields
-            elseif (in_array($field, ['survey_no', 'group_no', 'part_no'])) {
-                $rules[$field] = str_replace('nullable', 'required', $rule);
-            }
-            // Default: just required
-            else {
-                $rules[$field] = 'required';
+            if (!in_array($field, $imageFields)) {
+                // If numeric field
+                if (in_array($field, ['length', 'breadth'])) {
+                    $rules[$field] = 'required|numeric';
+                }
+                // If regex field
+                elseif (in_array($field, ['survey_no', 'group_no', 'part_no'])) {
+                    $rules[$field] = str_replace('nullable', 'required', $rule);
+                }
+                // Else general required
+                else {
+                    $rules[$field] = 'required';
+                }
             }
         }
     }
 
     return $rules;
 }
+
 
 }
