@@ -451,17 +451,20 @@
                             </div>
                             <div class="col-md-4">
                                 <label class="col-form-label" for="geo_location">Geo Location/भौगोलिक स्थान<span class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="geo_location" name="geo_location" type="text" placeholder="Enter geo_location">
+                                <input type="text" class="form-control" id="geo_location" name="geo_location" type="text" placeholder="Enter geo_location"  value="{{ $record->geo_location ?? ''}}">
                                 <span class="text-danger invalid geo_location_err"></span>
                             </div>
-                             <div class="col-md-4">
+                            <div class="col-md-12 mt-3">
+                                <button type="button" class="btn btn-primary" onclick="getLocationEdit()">Get Current Location</button>
+                            </div>
+                            <div class="col-md-4">
                               <label for="lattitude" class="col-form-label">Lattitude <span class="text-danger">*</span></label>
-                              <input type="text" class="form-control" id="lattitude" name="lattitude" placeholder="Enter lattitude">
+                              <input type="text" class="form-control" id="lattitude" name="lattitude" placeholder="Enter lattitude" value="{{ $record->lattitude ?? ''}}">
                               <span class="text-danager invalid lattitude_err"></span>
                             </div>
                             <div class="col-md-4">
                                 <label for="longitude" class="col-form-label">Longitude <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="longitude" name="longitude" placeholder="Enter longitude">
+                                <input type="text" class="form-control" id="longitude" name="longitude" placeholder="Enter longitude" value="{{ $record->longitude ?? ''}}">
                                 <span class="text-danager invalid longitude_err"></span>
                             </div>
                             <div class="col-md-4">
@@ -1148,6 +1151,7 @@
         });
     });
 </script>
+{{-- for the add --}}
 <script>
  function getLocation() {
     if (navigator.geolocation) {
@@ -1183,4 +1187,52 @@
     }
 }
 </script>
+{{-- for the edit --}}
+<script>
+function getLocationEdit() {
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(showPositionEdit, showErrorEdit, {
+            enableHighAccuracy: true,
+            timeout: 10000,
+            maximumAge: 0
+        });
+    } else {
+        alert("Geolocation is not supported by this browser.");
+    }
+}
 
+function showPositionEdit(position) {
+    let lat = position.coords.latitude;
+    let lon = position.coords.longitude;
+
+    // Overwrite existing values
+    document.getElementById("lattitude").value = lat;
+    document.getElementById("longitude").value = lon;
+
+    // Reverse geocoding to update address
+    fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json`)
+        .then(response => response.json())
+        .then(data => {
+            if (data && data.display_name) {
+                document.getElementById("geo_location").value = data.display_name;
+            }
+        })
+        .catch(err => console.error("Error fetching address:", err));
+}
+
+function showErrorEdit(error) {
+    switch (error.code) {
+        case error.PERMISSION_DENIED:
+            alert("Permission denied for location.");
+            break;
+        case error.POSITION_UNAVAILABLE:
+            alert("Location unavailable.");
+            break;
+        case error.TIMEOUT:
+            alert("Request timed out.");
+            break;
+        default:
+            alert("Unknown error occurred.");
+    }
+}
+</script>

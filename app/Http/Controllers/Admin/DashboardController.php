@@ -15,7 +15,7 @@ class DashboardController extends Controller
     // }
 
     public function index()
-{
+    {
     $types = [
         'उद्यान',
         'समाज मंदिर',
@@ -44,12 +44,12 @@ class DashboardController extends Controller
     foreach ($types as $type) {
         $total = DB::table('kbmc_property_surveys')
             ->where('malmata_types', $type)
-            ->where('is_draft', 0) 
+            ->where('is_draft', 0)
             ->count();
 
         $rented = DB::table('kbmc_property_surveys')
             ->where('malmata_types', $type)
-            ->where('is_draft', 0) 
+            ->where('is_draft', 0)
             ->whereRaw("TRIM(is_it_rented) = 'हो'")
             ->count();
 
@@ -60,7 +60,7 @@ class DashboardController extends Controller
     }
 
     return view('admin.dashboard', compact('counts'));
-}
+  }
 
 
     public function changeThemeMode()
