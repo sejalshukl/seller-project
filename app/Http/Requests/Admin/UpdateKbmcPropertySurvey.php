@@ -73,15 +73,7 @@ class UpdateKbmcPropertySurvey extends FormRequest
                 'pic_one',
                 'pic_two',
                 'pic_three',
-                'pic_four',
-                'other_doc',
-                'oc_cc_doc',
-                'conversion_deed',
-                'tdr_documents',
-                'estimates',
-                'techinal_section',
-                'administrative_approval',
-                'final_bill'
+                'pic_four'
             ])) {
                 $rules[$field] = 'required|file|mimes:jpg,jpeg,png,pdf|max:2048';
             }
