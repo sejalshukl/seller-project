@@ -610,7 +610,7 @@
                                     <th>Present Condition/सध्यस्थिति</th>
                                     <th>Is It In Use??/वापरात आहे का ?</th>
                                     <th>Is It In Rented?/भाड्याने दिले आहे का ?</th>
-                                    <th>State Of Affairs/सध्यस्थिति</th>
+                                    {{-- <th>State Of Affairs/सध्यस्थिति</th> --}}
                                     <th>Compound Wall/कंपाऊंड वॉल आहे का?</th>
                                     <th>Is Eligible To Admission/योग्य प्रवेश उपलब्ध आहे का?</th>
                                     <th>Area/क्षेत्रफळ</th>
@@ -635,7 +635,7 @@
                                         <td>{{$surveypropertys->present_condition}}</td>
                                         <td>{{$surveypropertys->is_it_in_use}}</td>
                                         <td>{{$surveypropertys->is_it_rented}}</td>
-                                        <td>{{$surveypropertys->state_of_affairs}}</td>
+                                        {{-- <td>{{$surveypropertys->state_of_affairs}}</td> --}}
                                         <td>{{$surveypropertys->compound_wall}}</td>
                                         <td>{{$surveypropertys->is_eligible_to_admission}}</td>
                                         <td>{{$surveypropertys->area}}</td>

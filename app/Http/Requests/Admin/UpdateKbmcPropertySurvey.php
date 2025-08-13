@@ -20,7 +20,7 @@ class UpdateKbmcPropertySurvey extends FormRequest
      * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
      */
      public function rules(): array
-{
+    {
     // Base rules (draft mode: all nullable)
     $rules = [
         'malmata_types' => 'nullable',
@@ -95,7 +95,7 @@ class UpdateKbmcPropertySurvey extends FormRequest
     }
 
     return $rules;
-}
+    }
 
 
 }

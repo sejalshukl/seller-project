@@ -324,7 +324,7 @@
                                     <th>Survey Number/सर्वे क्र</th>
                                     <th>Group Number/गट क्र</th>
                                     <th>Part Number/हिस्सा क्र</th>
-                                    <th>State Of Affairs/सध्यस्थिति</th>
+                                    {{-- <th>State Of Affairs/सध्यस्थिति</th> --}}
                                     <th>Compound Wall/कंपाऊंड वॉल आहे का?</th>
                                     <th>Is Eligible To Admission/योग्य प्रवेश उपलब्ध आहे का?</th>
                                     <th>Area/क्षेत्रफळ</th>
@@ -345,7 +345,7 @@
                                         <td>{{$surveypropertys->survey_no}}</td>
                                         <td>{{$surveypropertys->group_no}}</td>
                                         <td>{{$surveypropertys->part_no}}</td>
-                                        <td>{{$surveypropertys->state_of_affairs}}</td>
+                                        {{-- <td>{{$surveypropertys->state_of_affairs}}</td> --}}
                                         <td>{{$surveypropertys->compound_wall}}</td>
                                         <td>{{$surveypropertys->is_eligible_to_admission}}</td>
                                         <td>{{$surveypropertys->area}}</td>
