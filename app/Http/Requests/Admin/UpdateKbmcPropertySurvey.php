@@ -60,6 +60,7 @@ class UpdateKbmcPropertySurvey extends FormRequest
 
     // === CREATE (POST) ===
     if ($this->isMethod('post')) {
+        
         $rules['property_layout'] = 'required|file|mimes:jpg,jpeg,png,pdf|max:2048';
         $rules['survey_no_doc']   = 'required|file|mimes:jpg,jpeg,png,pdf|max:2048';
         $rules['seven_tewelve']   = 'required|file|mimes:jpg,jpeg,png,pdf|max:2048';
