@@ -47,7 +47,7 @@ class UpdateKbmcPropertySurvey extends FormRequest
         'administrative_approval' => 'nullable',
         'final_bill' => 'nullable',
 
-        'sub_malmata' => 'required|required_if:malmata_types,उद्यान,शौचालय,शाळा',
+        'sub_malmata' => 'nullable|required_if:malmata_types,उद्यान,शौचालय,शाळा',
         'length' => 'required',
         'breadth' => 'required',
         'longitude' => 'nullable',
