@@ -24,19 +24,19 @@ class UpdateKbmcPropertySurvey extends FormRequest
      {
     // === Common rules ===
        $rules = [
-        'malmata_types' => 'nullable|string',
-        'ward' => 'nullable|string',
-        'address' =>'nullable|string',
-        'survey_no' =>'nullable',
-        'group_no' =>'nullable',
-        'part_no' =>'nullable',
-        'compound_wall' =>'nullable',
-        'is_eligible_to_admission' => 'nullable',
-        'area' => 'nullable',
-        'type_of_property_transfer' => 'nullable',
-        'construction_year' => 'nullable',
-        'geo_location' => 'nullable',
-        'other_information' => 'nullable',
+        'malmata_types' => 'required',
+        'ward' => 'required',
+        'address' =>'required',
+        'survey_no' =>'required',
+        'group_no' =>'required',
+        'part_no' =>'required',
+        'compound_wall' =>'required',
+        'is_eligible_to_admission' => 'required',
+        'area' => 'required',
+        'type_of_property_transfer' => 'required',
+        'construction_year' => 'required',
+        'geo_location' => 'required',
+        'other_information' => 'required',
 
         'other_doc' => 'nullable',
         'oc_cc_doc' => 'nullable',
@@ -47,20 +47,21 @@ class UpdateKbmcPropertySurvey extends FormRequest
         'administrative_approval' => 'nullable',
         'final_bill' => 'nullable',
 
-        'sub_malmata' => 'nullable|required_if:malmata_types,उद्यान,शौचालय,शाळा',
-        'length' => 'nullable|numeric',
-        'breadth' => 'nullable|numeric',
+        'sub_malmata' => 'required|required_if:malmata_types,उद्यान,शौचालय,शाळा',
+        'length' => 'required',
+        'breadth' => 'required',
         'longitude' => 'nullable',
         'lattitude' => 'nullable',
         'user' => 'nullable',
-        'present_condition' => 'nullable',
+        'present_condition' => 'required',
         'is_it_in_use' => 'nullable',
         'is_it_rented' => 'nullable',
+        'rented_has_been_fixed'=>'required'
     ];
 
     // === CREATE (POST) ===
     if ($this->isMethod('post')) {
-        
+
         $rules['property_layout'] = 'required|file|mimes:jpg,jpeg,png,pdf|max:2048';
         $rules['survey_no_doc']   = 'required|file|mimes:jpg,jpeg,png,pdf|max:2048';
         $rules['seven_tewelve']   = 'required|file|mimes:jpg,jpeg,png,pdf|max:2048';

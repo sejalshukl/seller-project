@@ -169,6 +169,15 @@
                                 </select>
                                 <span class="text-danger invalid construction_year_err"></span>
                             </div>
+                            <div class="col-md-4">
+                                <label for="rented_has_been_fixed" class="col-form-label">Has the rent been fixed by the three-member committee? / त्रिसदस्य समितीकडून भाडे निश्चिती झाली आहे का?<span class="text-danger">*</span></label>
+                                 <select name="rented_has_been_fixed" id="rented_has_been_fixed" class="form-control">
+                                    <option value="">--त्रिसदस्य समितीकडून भाडे निश्चिती झाली आहे का?--</option>
+                                    <option value="हो" class="">हो</option>
+                                    <option value="नाही" class="">नाही</option>
+                                 </select>
+                                 <span class="text-danger invalid rented_has_been_fixed_err"></span>
+                            </div>
                               <div class="col-md-4">
                                 <label class="col-form-label" for="geo_location">Geo Location/भौगोलिक स्थान <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="geo_location" name="geo_location" placeholder="Enter Geo Location">
@@ -449,6 +458,15 @@
                                     @endfor
                                  </select>
                                 <span class="text-danger invalid construction_year_err"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="rented_has_been_fixed" class="col-form-label">Has the rent been fixed by the three-member committee? / त्रिसदस्य समितीकडून भाडे निश्चिती झाली आहे का?<span class="text-danger">*</span></label>
+                                 <select name="rented_has_been_fixed" id="rented_has_been_fixed" class="form-control">
+                                    <option value="">--त्रिसदस्य समितीकडून भाडे निश्चिती झाली आहे का?--</option>
+                                    <option value="हो" class="">हो</option>
+                                    <option value="नाही" class="">नाही</option>
+                                 </select>
+                                 <span class="text-danger invalid rented_has_been_fixed_err"></span>
                             </div>
                             <div class="col-md-4">
                                 <label class="col-form-label" for="geo_location">Geo Location/भौगोलिक स्थान<span class="text-danger">*</span></label>
@@ -879,6 +897,7 @@
                     $("#editForm input[name='breadth']").val(data.surveyproperty.breadth);
                     // $("#editForm select[name='type_of_property_transfer']").val(data.surveyproperty.type_of_property_transfer);
                     $("#editForm select[name='construction_year']").val(data.surveyproperty.construction_year);
+                    $("#editForm select[name='rented_has_been_fixed']").val(data.surveyproperty.rented_has_been_fixed);
                     $("#editForm input[name='geo_location']").val(data.surveyproperty.geo_location);
                     $("#editForm input[name='lattitude']").val(data.surveyproperty.lattitude);
                     $("#editForm input[name='longitude']").val(data.surveyproperty.longitude);
