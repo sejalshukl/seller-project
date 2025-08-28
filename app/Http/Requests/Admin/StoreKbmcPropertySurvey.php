@@ -78,7 +78,7 @@ class StoreKbmcPropertySurvey extends FormRequest
             // 'state_of_affairs'=>'required',
             'compound_wall'=>'required',
             'is_eligible_to_admission'=>'required',
-            'area'=>'required',
+            'area'=>'required|numeric',
             'type_of_property_transfer'=>'required',
             'construction_year'=>'required',
             'geo_location'=>'required',

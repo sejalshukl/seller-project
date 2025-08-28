@@ -137,12 +137,12 @@
                             </div>
                              <div class="col-md-4">
                                  <label for="length" class="col-form-label">Length <span class="text-danger">*</span></label>
-                                 <input type="number" class="form-control" id="addlength" name="length" placeholder="Enter Length">
+                                 <input type="number" class="form-control" id="addlength" name="length" placeholder="Enter Length" step="any">
                                  <span class="text-danger invalid length_err"></span>
                              </div>
                              <div class="col-md-4">
                                 <label for="breadth" class="col-form-label">Breadth <span class="text-danger">*</span></label>
-                                <input type="number" class="form-control" id="addbreadth" name="breadth" placeholder="Enter Breadth">
+                                <input type="number" class="form-control" id="addbreadth" name="breadth" placeholder="Enter Breadth" step="any">
                                 <span class="text-danger invalid breadth_err"></span>
                              </div>
                              <div class="col-md-4">
@@ -425,20 +425,20 @@
                                   </select>
                                 <span class="text-danger invalid is_eligible_to_admission_err"></span>
                             </div>
-                            <div class="col-md-4">
-                                <label class="col-form-label" for="area">Area/क्षेत्रफळ<span class="text-danger">*</span></label>
-                                <input type="number" class="form-control" id="editarea" name="area" type="integer" placeholder="Enter area" readonly value="{{ old('area', $data->area ?? '')}}">
-                                <span class="text-danger invalid area_err"></span>
-                            </div>
-                            <div class="col-md-4">
+                             <div class="col-md-4">
                                <label for="length" class="col-form-label">Length<span class="text-danger">*</span></label>
-                               <input type="number" class="form-control" id="editlength" name="length" type="integer" placeholder="Enter Length" value="{{ old('length' , $data->length ?? '') }}">
+                               <input type="number" class="form-control" id="editlength" name="length" type="integer"  step="any" placeholder="Enter Length" value="{{ old('length' , $data->length ?? '') }}">
                                <span class="text-danger invalid length_err"></span>
                             </div>
                             <div class="col-md-4">
                                 <label for="breadth" class="col-form-label">Breadth<span class="text-danger">*</span></label>
-                                 <input type="number" class="form-control" id="editbreadth" name="breadth" type="integer" placeholder="Enter Breadth" value="{{ old('breadth',$data->breadth ?? '') }}">
+                                 <input type="number" class="form-control" id="editbreadth" name="breadth" type="integer" step="any" placeholder="Enter Breadth" value="{{ old('breadth',$data->breadth ?? '') }}">
                                  <span class="text-danger invalid breadth_err"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="col-form-label" for="area">Area/क्षेत्रफळ<span class="text-danger">*</span></label>
+                                <input type="number" class="form-control" id="editarea" name="area" type="integer" placeholder="Enter area" readonly value="{{ old('area', $data->area ?? '')}}">
+                                <span class="text-danger invalid area_err"></span>
                             </div>
                              <div class="col-md-4">
                                 <label class="col-form-label" for="type_of_property_transfer">Type Of Transfer Property/मालमत्ता हस्तांतरित प्रकार<span class="text-danger">*</span></label>
@@ -1153,23 +1153,33 @@
 </script>
 {{-- For the add  & Edit Area files--}}
 <script>
-    $(document).ready(function(){
+$(document).ready(function(){
 
-        $('body').on('keyup', '#addlength, #addbreadth', function(){
-            let length = parseFloat($('#addlength').val()) || 0;
-            let breadth = parseFloat($('#addbreadth').val()) || 0;
+    $('body').on('keyup', '#addlength, #addbreadth', function(){
+        let length = $('#addlength').val();
+        let breadth = $('#addbreadth').val();
 
-            let area = length * breadth;
+        if(length && breadth){
+            let area = (parseFloat(length) * parseFloat(breadth));
             $('#addarea').val(area);
-        });
-        $('body').on('keyup', '#editlength, #editbreadth', function(){
-            let length = parseFloat($('#editlength').val()) || 0;
-            let breadth = parseFloat($('#editbreadth').val()) || 0;
-
-            let area = length * breadth;
-            $('#editarea').val(area);
-        });
+        } else {
+            $('#addarea').val('');
+        }
     });
+
+    $('body').on('keyup', '#editlength, #editbreadth', function(){
+        let length = $('#editlength').val();
+        let breadth = $('#editbreadth').val();
+
+        if(length && breadth){
+            let area = (parseFloat(length) * parseFloat(breadth));
+            $('#editarea').val(area);
+        } else {
+            $('#editarea').val('');
+        }
+    });
+
+});
 </script>
 {{-- for the add --}}
 <script>
