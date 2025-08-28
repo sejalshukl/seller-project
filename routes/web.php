@@ -36,7 +36,9 @@ Route::middleware(['guest', 'PreventBackHistory', 'firewall.all'])->group(functi
     Route::get('/draft',[App\Http\Controllers\Admin\KbmcPropertySurveyController::class,'draft'])->name('kbmc-proerty-survey.draft');
     Route::get('/submmited',[App\Http\Controllers\Admin\KbmcPropertySurveyController::class,'submmited'])->name('kbmc-proerty-survey.submmited');
     // web.php
-   Route::get('/get-sub-malmata/{malmataType}', [App\Http\Controllers\Admin\KbmcPropertySurveyController::class, 'getSubMalmata']);
+    Route::get('/get-sub-malmata/{malmataType}', [App\Http\Controllers\Admin\KbmcPropertySurveyController::class, 'getSubMalmata']);
+    Route::put('/kbmc-proerty-survey/{survey}', [App\Http\Controllers\Admin\KbmcPropertySurveyController::class,'update'])->name('kbmc-proerty-survey.update');
+
 
 
 

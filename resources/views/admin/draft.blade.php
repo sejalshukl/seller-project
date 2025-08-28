@@ -9,6 +9,7 @@
         <div class="col">
             <form class="form-horizontal form-bordered" method="post" id="editForm">
                 @csrf
+                @method('PUT')
                 <section class="card">
                     <header class="card-header">
                         <h4 class="card-title">Edit Kbmc Property Survey</h4>
@@ -74,12 +75,12 @@
                                 <label class="col-form-label" for="group_no">Gut Number/गट क्र<span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="group_no" name="group_no" type="text" placeholder="Enter group_no">
                                 <span class="text-danger invalid group_no_err"></span>
-                            </div>
+                             </div>
                               <div class="col-md-4">
                                 <label class="col-form-label" for="part_no">Hissa Number/हिस्सा क्र<span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="part_no" name="part_no" type="text" placeholder="Enter part_no">
                                 <span class="text-danger invalid part_no_err"></span>
-                            </div>
+                             </div>
                                <div class="col-md-4">
                               <label for="user" class="col-form-label">User/वापरकर्ता ?<span class="text-danger">*</span></label>
                               <select name="user" id="user" class="form-select">
@@ -168,20 +169,20 @@
                                     @endfor
                                  </select>
                                 <span class="text-danger invalid construction_year_err"></span>
-                            </div>
-                            <div class="col-md-4">
+                              </div>
+                              <div class="col-md-4">
                                 <label class="col-form-label" for="geo_location">Geo Location/भौगोलिक स्थान<span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="geo_location" name="geo_location" type="text" placeholder="Enter geo_location" value="{{ $record->geo_location ?? '' }}">
                                 <span class="text-danger invalid geo_location_err"></span>
-                            </div>
-                            <div class="col-md-12 mt-3">
+                             </div>
+                             <div class="col-md-12 mt-3">
                               <button type="button" class="btn btn-primary" onclick="getLocationEdit()">Get Current Location</button>
-                            </div>
+                             </div>
                              <div class="col-md-4">
                               <label for="lattitude" class="col-form-label">Lattitude <span class="text-danger">*</span></label>
                               <input type="text" class="form-control" id="lattitude" name="lattitude" placeholder="Enter lattitude" value="{{ $record->lattitude ?? '' }}">
                               <span class="text-danager invalid lattitude_err"></span>
-                            </div>
+                             </div>
                             <div class="col-md-4">
                                 <label for="longitude" class="col-form-label">Longitude <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="longitude" name="longitude" placeholder="Enter longitude" value="{{ $record->longitude ?? '' }}">
@@ -197,7 +198,7 @@
                                 <input type="file" class="form-control" id="property_layout" name="property_layout" type="text" placeholder="Enter property_layout">
                                   <a id="propertyLayoutViewFile" target="_blank" title="View Document">View Doc</a>
                                 <span class="text-danger invalid property_layout_err"></span>
-                              </div>
+                            </div>
                                <div class="col-md-4">
                                 <label class="col-form-label" for="survey_no_doc">Survey Number Doc/सर्वे क्र<span class="text-danger">*</span></label>
                                 <input type="file" class="form-control" id="survey_no_doc" name="survey_no_doc" type="text" placeholder="Enter survey_no_doc">
@@ -227,20 +228,20 @@
                                <input type="file" class="form-control" id="pic_three" name="pic_three" placeholder="Please choose the file">
                                <a id="picThree" target="_blank" title="View Document">View Doc</a>
                                <span class="text-danger invalid pic_three_err"></span>
-                             </div>
+                            </div>
                               <div class="col-md-4">
                                <label for="pic_four" class="col-form-label">Photo 4 <span class="text-danger">*</span></label>
                                <input type="file" class="form-control" id="pic_four" name="pic_four" placeholder="Please choose the file">
                                 <a id="picFour" target="_blank" title="View Document">View Doc</a>
                                <span class="text-danger invalid pic_four_err"></span>
-                               </div>
+                              </div>
                                <div class="col-md-4">
                                    <label for="other_doc" class="col-form-label">Other Document<span class="text-danger"></span></label>
                                    <input type="file" class="form-control" id="other_doc" name="other_doc" placeholder="Please choose the file">
                                    <a id="otherDoc" target="_blank" title="View Document">View Doc</a>
                                    <span class="text-danger invalid other_doc_err"></span>
                                </div>
-                            <div id="filess-uploadss-sectionss" class="d-none">
+                              <div id="filess-uploadss-sectionss" class="d-none">
                                <div class="col-md-4">
                                     <label class="col-form-label" for="estimates">Estimates/सात बारा<span class="text-danger">*</span></label>
                                     <input type="file" class="form-control" id="estimates" name="estimates" type="text" placeholder="Enter seven tewelve">
@@ -355,13 +356,13 @@
                                         <td>{{$surveypropertys->other_information}}</td>
                                         <td>
                                         @can(['kbmc-proerty-survey.edit'])
-                                            <button class="edit-element btn btn-secondary px-2 py-1" title="Edit letter" data-id="{{ $surveypropertys->id }}">
+                                            <button class="edit-element btn btn-secondary px-2 py-1" title="Edit KbmcProperty" data-id="{{ $surveypropertys->id }}">
                                                 <i data-feather="edit"></i>
                                             </button>
                                         @endcan
 
                                         @can(['kbmc-proerty-survey.delete'])
-                                            <button class="btn btn-danger rem-element px-2 py-1" title="Delete letter" data-id="{{ $surveypropertys->id }}">
+                                            <button class="btn btn-danger rem-element px-2 py-1" title="Delete KbmcProperty" data-id="{{ $surveypropertys->id }}">
                                                 <i data-feather="trash-2"></i>
                                             </button>
                                         @endcan

@@ -168,8 +168,18 @@ class KbmcPropertySurveyController extends Controller
         }
 
         // List of image fields
-        $imageFields = [ 'pic_one','pic_two','pic_three','pic_four','other_doc','property_layout','survey_no_doc','seven_tewelve',
-       'tdr_documents','conversion_deed','oc_cc_doc'];
+        $imageFields = [
+            'pic_one',
+            'pic_two',
+            'pic_three',
+            'pic_four',
+            'other_doc',
+            'property_layout',
+            'survey_no_doc',
+            'seven_tewelve',
+            'tdr_documents',
+            'conversion_deed',
+            'oc_cc_doc'];
 
         foreach ($imageFields as $field) {
             if ($request->hasFile($field)) {

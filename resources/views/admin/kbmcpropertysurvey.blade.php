@@ -40,6 +40,8 @@
                                     <option value="नगर भवन">नगर भवन</option>
                                     <option value="महिला कल्याण केंद्र">महिला कल्याण केंद्र</option>
                                     <option value="डिस्पेंसरी">डिस्पेंसरी</option>
+                                    <option value="शॉपिंग सेंटर व भाजी मार्किट">शॉपिंग सेंटर व भाजी मार्किट</option>
+                                    <option value="कल्चरल सेंटर">कल्चरल सेंटर</option>
                                 </select>
                                 <span class="text-danger invalid malmata_types_err"></span>
                             </div>
@@ -83,7 +85,7 @@
                               <label for="user" class="col-form-label">User/वापरकर्ता ?<span class="text-danger">*</span></label>
                               <select name="user" id="user" class="form-select">
                                    <option value="" class="">--User/वापरकर्ता ?--</option>
-                                   <option value="नगरसेवक">नगरसेवक</option>
+                                   <option value="इतर">इतर</option>
                                    <option value="कु.ब.न.प.">कु.ब.न.प.</option>
                               </select>
                               <span class="text-danger invalid user_err"></span>
@@ -306,7 +308,7 @@
                                 <select name="malmata_types" id="edit_malmata_types" class="form-select" data-edit-main="{{ old('malmata_types', $model->malmata_types ?? '') }}">
                                     <option value="">--Select Malmata Types/मालमत्ता प्रकार--</option>
                                     @php
-                                        $malmataTypes = ["उद्यान", "समाज मंदिर", "मोकळी जागा", "जिमखाना", "जिम", "अभ्यासिका", "वाचनालय", "शॉपिंग सेंटर", "भाजी मार्केट", "हॉल", "दवाखाना", "वाहन तळ", "टाऊन सेंटर", "शौचालय", "मैदाने", "शाळा", "इतर","नगर भवन","महिला कल्याण केंद्र","डिस्पेंसरी"];
+                                        $malmataTypes = ["उद्यान", "समाज मंदिर", "मोकळी जागा", "जिमखाना", "जिम", "अभ्यासिका", "वाचनालय", "शॉपिंग सेंटर", "भाजी मार्केट", "हॉल", "दवाखाना", "वाहन तळ", "टाऊन सेंटर", "शौचालय", "मैदाने", "शाळा", "इतर","नगर भवन","महिला कल्याण केंद्र","डिस्पेंसरी","शॉपिंग सेंटर व भाजी मार्किट","कल्चरल सेंटर"];
                                     @endphp
                                     @foreach ($malmataTypes as $type)
                                         <option value="{{ $type }}" {{ old('malmata_types', $model->malmata_types ?? '') == $type ? 'selected' : '' }}>
@@ -364,7 +366,7 @@
                               <label for="user" class="col-form-label">User/वापरकर्ता ?<span class="text-danger">*</span></label>
                               <select name="user" id="user" class="form-select">
                                    <option value="" class="">--User/वापरकर्ता ?--</option>
-                                   <option value="नगरसेवक">नगरसेवक</option>
+                                   <option value="इतर">इतर</option>
                                    <option value="कु.ब.न.प.">कु.ब.न.प.</option>
                               </select>
                               <span class="text-danger invalid user_err"></span>
@@ -375,7 +377,6 @@
                                      <option value="" class="">--Select Present Condition/सध्यस्थिति--</option>
                                      <option value="बिल्डिंग">बिल्डिंग</option>
                                      <option value="मोकळी जागा">मोकळी जागा</option>
-                                     <option value="accommodation reservation">accommodation reservation</option>
                                </select>
                                <span class="text-danager invalid present_condition_err"></span>
                             </div>
