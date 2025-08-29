@@ -7,17 +7,22 @@
             <div class="card">
                 <div class="card-body">
                     <div class="row">
-                        @foreach ($surveyproperty as $typeName => $items)
+                        @foreach ($propertyTypes as $typeName)
+                            @php
+                                $items = $surveyproperty[$typeName] ?? collect();
+                                $points = $items->map(fn($i) => ['lat' => $i->lattitude, 'lng' => $i->longitude]);
+                            @endphp
+
                             <div class="col-auto mb-2">
                                 <label class="d-flex align-items-center">
                                     <input type="checkbox" name="property_types[]" value="{{ $typeName }}"
-                                        class="me-2 property-checkbox" data-points='@json($items->map(fn($i) => ['lat' => $i->lattitude, 'lng' => $i->longitude]))'>
+                                        class="me-2 property-checkbox" data-points='@json($points)'>
                                     {{ $typeName }}
                                 </label>
                             </div>
                         @endforeach
-
                     </div>
+
                 </div>
             </div>
         </div>
@@ -32,10 +37,12 @@
     </div>
 </x-admin.layout>
 
-<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDzqdZhscvYnKvd1Zb9Sh6sLwf_mAL3Z2Y"></script>
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCsQRPtAFnaxHQqjf6lPbuqkIQPH2daBJc&callback=initMap" async
+    defer></script>
 <script>
     let map;
     let markers = {};
+    let defaultMarker;
 
     function initMap() {
         var defaultLocation = {
@@ -57,7 +64,7 @@
                     };
 
                     map.setCenter(userLocation);
-                    defaultMarker.setMap(null);
+                    if (defaultMarker) defaultMarker.setMap(null);
 
                     new google.maps.Marker({
                         position: userLocation,
@@ -85,7 +92,6 @@
                             map: map,
                             title: this.value
                         });
-                        // store marker reference if you want to remove later
                         this.markers = (this.markers || []);
                         this.markers.push(marker);
                     });
@@ -96,7 +102,6 @@
                 }
             });
         });
-
     }
 
     window.onload = initMap;

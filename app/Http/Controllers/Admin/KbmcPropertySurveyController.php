@@ -241,7 +241,40 @@ class KbmcPropertySurveyController extends Controller
 
     public function viewProertySurvey()
     {
-        $surveyproperty = KbmcPropertySurvey::where('is_draft', 0)->latest()->get()->groupBy('malmata_types');
-        return view('admin.view-proerty-survey')->with(['surveyproperty' => $surveyproperty]);
+        $propertyTypes = [
+            'उद्यान',
+            'समाज मंदिर',
+            'मोकळी जागा',
+            'जिमखाना',
+            'जिम',
+            'अभ्यासिका',
+            'वाचनालय',
+            'शॉपिंग सेंटर',
+            'भाजी मार्केट',
+            'हॉल',
+            'दवाखाना',
+            'वाहन तळ',
+            'टाऊन सेंटर',
+            'शौचालय',
+            'मैदाने',
+            'शाळा',
+            'इतर',
+            'नगर भवन',
+            'महिला कल्याण केंद्र',
+            'डिस्पेंसरी',
+            'शॉपिंग सेंटर व भाजी मार्किट',
+            'कल्चरल सेंटर'
+        ];
+
+        // Get survey records from DB grouped by type
+        $surveyproperty = KbmcPropertySurvey::where('is_draft', 0)
+            ->latest()
+            ->get()
+            ->groupBy('malmata_types');
+
+        return view('admin.view-proerty-survey')->with([
+            'surveyproperty' => $surveyproperty,
+            'propertyTypes'  => $propertyTypes
+        ]);
     }
 }
