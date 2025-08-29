@@ -20,7 +20,7 @@
                         <input type="hidden" id="edit_model_id" name="edit_model_id" value="">
                         <div class="mb-3 row">
 
-                        <div class="col-md-4">
+                         <div class="col-md-4">
                                 <label class="col-form-label" for="malmata_types">
                                     Property Types/मालमत्ता प्रकार <span class="text-danger">*</span>
                                 </label>
@@ -137,11 +137,6 @@
                                 <span class="text-danger invalid is_eligible_to_admission_err"></span>
                             </div>
                             <div class="col-md-4">
-                                <label class="col-form-label" for="area">Area/क्षेत्रफळ<span class="text-danger">*</span></label>
-                                <input type="number" class="form-control" id="editarea" name="area" type="integer" placeholder="Enter area" step="any" readonly value="{{ old('area', $data->area ?? '')}}">
-                                <span class="text-danger invalid area_err"></span>
-                            </div>
-                            <div class="col-md-4">
                                <label for="length" class="col-form-label">Length<span class="text-danger">*</span></label>
                                <input type="number" class="form-control" id="editlength" name="length" type="integer" placeholder="Enter Length" step="any" value="{{ old('length' , $data->length ?? '') }}">
                                <span class="text-danger invalid length_err"></span>
@@ -150,6 +145,11 @@
                                 <label for="breadth" class="col-form-label">Breadth<span class="text-danger">*</span></label>
                                  <input type="number" class="form-control" id="editbreadth" name="breadth" type="integer" placeholder="Enter Breadth" step="any" value="{{ old('breadth',$data->breadth ?? '') }}">
                                  <span class="text-danger invalid breadth_err"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="col-form-label" for="area">Area/क्षेत्रफळ<span class="text-danger">*</span></label>
+                                <input type="number" class="form-control" id="editarea" name="area" type="integer" placeholder="Enter area" step="any" readonly value="{{ old('area', $data->area ?? '')}}">
+                                <span class="text-danger invalid area_err"></span>
                             </div>
                              <div class="col-md-4">
                                 <label class="col-form-label" for="type_of_property_transfer">Type Of Transfer Property/मालमत्ता हस्तांतरित प्रकार<span class="text-danger">*</span></label>
