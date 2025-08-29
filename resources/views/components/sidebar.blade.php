@@ -105,6 +105,12 @@
                                     Submitted
                                 </a>
                             </li>
+                            <li class="nav-item">
+                                <a href="{{ route('view-proerty-survey.view') }}"
+                                class="nav-link {{ request()->routeIs('view-proerty-survey.view') ? 'active' : '' }}">
+                                    View Proerty Survey
+                                </a>
+                            </li>
                         </ul>
                     </div>
                 </li>
