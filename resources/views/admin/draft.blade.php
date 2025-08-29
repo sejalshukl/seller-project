@@ -138,17 +138,17 @@
                             </div>
                             <div class="col-md-4">
                                 <label class="col-form-label" for="area">Area/क्षेत्रफळ<span class="text-danger">*</span></label>
-                                <input type="number" class="form-control" id="editarea" name="area" type="integer" placeholder="Enter area" readonly value="{{ old('area', $data->area ?? '')}}">
+                                <input type="number" class="form-control" id="editarea" name="area" type="integer" placeholder="Enter area" step="any" readonly value="{{ old('area', $data->area ?? '')}}">
                                 <span class="text-danger invalid area_err"></span>
                             </div>
                             <div class="col-md-4">
                                <label for="length" class="col-form-label">Length<span class="text-danger">*</span></label>
-                               <input type="number" class="form-control" id="editlength" name="length" type="integer" placeholder="Enter Length" value="{{ old('length' , $data->length ?? '') }}">
+                               <input type="number" class="form-control" id="editlength" name="length" type="integer" placeholder="Enter Length" step="any" value="{{ old('length' , $data->length ?? '') }}">
                                <span class="text-danger invalid length_err"></span>
                             </div>
                             <div class="col-md-4">
                                 <label for="breadth" class="col-form-label">Breadth<span class="text-danger">*</span></label>
-                                 <input type="number" class="form-control" id="editbreadth" name="breadth" type="integer" placeholder="Enter Breadth" value="{{ old('breadth',$data->breadth ?? '') }}">
+                                 <input type="number" class="form-control" id="editbreadth" name="breadth" type="integer" placeholder="Enter Breadth" step="any" value="{{ old('breadth',$data->breadth ?? '') }}">
                                  <span class="text-danger invalid breadth_err"></span>
                             </div>
                              <div class="col-md-4">
