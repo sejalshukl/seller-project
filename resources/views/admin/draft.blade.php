@@ -85,7 +85,7 @@
                               <label for="user" class="col-form-label">User/वापरकर्ता ?<span class="text-danger">*</span></label>
                               <select name="user" id="user" class="form-select">
                                    <option value="" class="">--User/वापरकर्ता ?--</option>
-                                   <option value="नगरसेवक">नगरसेवक</option>
+                                   <option value="इतर">इतर</option>
                                    <option value="कु.ब.न.प.">कु.ब.न.प.</option>
                               </select>
                               <span class="text-danger invalid user_err"></span>
@@ -170,6 +170,15 @@
                                  </select>
                                 <span class="text-danger invalid construction_year_err"></span>
                               </div>
+                            <div class="col-md-4">
+                                <label for="rented_has_been_fixed" class="col-form-label">Has the rent been fixed by the three-member committee? / त्रिसदस्य समितीकडून भाडे निश्चिती झाली आहे का?<span class="text-danger">*</span></label>
+                                 <select name="rented_has_been_fixed" id="rented_has_been_fixed" class="form-control">
+                                    <option value="">--त्रिसदस्य समितीकडून भाडे निश्चिती झाली आहे का?--</option>
+                                    <option value="हो" class="">हो</option>
+                                    <option value="नाही" class="">नाही</option>
+                                 </select>
+                                 <span class="text-danger invalid rented_has_been_fixed_err"></span>
+                            </div>
                               <div class="col-md-4">
                                 <label class="col-form-label" for="geo_location">Geo Location/भौगोलिक स्थान<span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="geo_location" name="geo_location" type="text" placeholder="Enter geo_location" value="{{ $record->geo_location ?? '' }}">
