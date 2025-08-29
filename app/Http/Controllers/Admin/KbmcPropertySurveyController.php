@@ -241,7 +241,7 @@ class KbmcPropertySurveyController extends Controller
 
     public function viewProertySurvey()
     {
-        $surveyproperty = KbmcPropertySurvey::where('is_draft', 0)->latest()->get();
+        $surveyproperty = KbmcPropertySurvey::where('is_draft', 0)->latest()->get()->groupBy('malmata_types');
         return view('admin.view-proerty-survey')->with(['surveyproperty' => $surveyproperty]);
     }
 }

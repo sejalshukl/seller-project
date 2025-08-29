@@ -7,16 +7,16 @@
             <div class="card">
                 <div class="card-body">
                     <div class="row">
-                        @foreach ($surveyproperty as $index => $type)
+                        @foreach ($surveyproperty as $typeName => $items)
                             <div class="col-auto mb-2">
                                 <label class="d-flex align-items-center">
-                                    <input type="checkbox" name="property_types[]" value="{{ $type->id }}"
-                                        class="me-2 property-checkbox" data-lat="{{ $type->lattitude }}"
-                                        data-lng="{{ $type->longitude }}">
-                                    {{ $type->malmata_types }}
+                                    <input type="checkbox" name="property_types[]" value="{{ $typeName }}"
+                                        class="me-2 property-checkbox" data-points='@json($items->map(fn($i) => ['lat' => $i->lattitude, 'lng' => $i->longitude]))'>
+                                    {{ $typeName }}
                                 </label>
                             </div>
                         @endforeach
+
                     </div>
                 </div>
             </div>
@@ -35,7 +35,7 @@
 <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDzqdZhscvYnKvd1Zb9Sh6sLwf_mAL3Z2Y"></script>
 <script>
     let map;
-    let markers = {}; // store markers by property ID
+    let markers = {};
 
     function initMap() {
         var defaultLocation = {
@@ -48,38 +48,55 @@
             center: defaultLocation
         });
 
-        // Checkbox events
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+                function(position) {
+                    var userLocation = {
+                        lat: position.coords.latitude,
+                        lng: position.coords.longitude
+                    };
+
+                    map.setCenter(userLocation);
+                    defaultMarker.setMap(null);
+
+                    new google.maps.Marker({
+                        position: userLocation,
+                        map: map,
+                        title: "You are here"
+                    });
+                },
+                function() {
+                    console.warn("User denied Geolocation, using default.");
+                }
+            );
+        }
+
         document.querySelectorAll('.property-checkbox').forEach(cb => {
             cb.addEventListener('change', function() {
-                let lat = parseFloat(this.dataset.lat);
-                let lng = parseFloat(this.dataset.lng);
-                let id = this.value; // property id
+                let points = JSON.parse(this.dataset.points);
 
                 if (this.checked) {
-                    // Add marker if checked
-                    let newMarker = new google.maps.Marker({
-                        position: {
-                            lat: lat,
-                            lng: lng
-                        },
-                        map: map,
-                        title: this.nextSibling.textContent.trim()
-                    });
-
-                    markers[id] = newMarker;
-                    map.setCenter({
-                        lat: lat,
-                        lng: lng
+                    points.forEach(p => {
+                        let marker = new google.maps.Marker({
+                            position: {
+                                lat: parseFloat(p.lat),
+                                lng: parseFloat(p.lng)
+                            },
+                            map: map,
+                            title: this.value
+                        });
+                        // store marker reference if you want to remove later
+                        this.markers = (this.markers || []);
+                        this.markers.push(marker);
                     });
                 } else {
-                    // Remove marker if unchecked
-                    if (markers[id]) {
-                        markers[id].setMap(null);
-                        delete markers[id];
+                    if (this.markers) {
+                        this.markers.forEach(m => m.setMap(null));
                     }
                 }
             });
         });
+
     }
 
     window.onload = initMap;
