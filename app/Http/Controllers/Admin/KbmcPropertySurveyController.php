@@ -40,6 +40,7 @@ class KbmcPropertySurveyController extends Controller
      */
     public function store(StoreKbmcPropertySurvey $request)
     {
+        // dd($request->all());
     try {
         // DB::beginTransaction();
         // dd($request->all());
