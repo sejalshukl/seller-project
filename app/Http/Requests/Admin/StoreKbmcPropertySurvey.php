@@ -65,7 +65,8 @@ class StoreKbmcPropertySurvey extends FormRequest
             'present_condition'=>'nullable',
             'is_it_in_use'=>'nullable',
             'is_it_rented'=>'nullable',
-            'rented_has_been_fixed'=>'nullable'
+            'rented_has_been_fixed'=>'nullable',
+            'reservation_num'=>'nullable'
         ];
       }
         return [
@@ -111,7 +112,8 @@ class StoreKbmcPropertySurvey extends FormRequest
             'present_condition'=>'required',
             'is_it_in_use'=>'required',
             'is_it_rented'=>'required',
-            'rented_has_been_fixed'=>'required'
+            'rented_has_been_fixed'=>'required',
+            'reservation_num'=>'required'
         ];
     }
 }

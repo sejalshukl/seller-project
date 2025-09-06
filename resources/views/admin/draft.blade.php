@@ -160,6 +160,11 @@
                                 </select>
                                 <span class="text-danger invalid type_of_property_transfer_err"></span>
                             </div>
+                              <div class="col-md-4">
+                                <label for="reservation_num" class="col-form-label">Reservation No/आरक्षण क्रमांक<span class="text-danger">*</span></label>
+                                <input type="number" class="form-control" id="reservation_num" name="reservation_num" placeholder="Enter reservation number">
+                                <span class="text-danger invalid reservation_num_err"></span>
+                            </div>
                             <div class="col-md-4">
                                 <label class="col-form-label" for="construction_year">Construction Year/बांधकाम वर्ष<span class="text-danger">*</span></label>
                                  <select name="construction_year" id="construction_year" class="form-select">

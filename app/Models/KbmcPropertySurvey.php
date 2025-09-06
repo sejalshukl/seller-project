@@ -52,6 +52,7 @@ class KbmcPropertySurvey extends Model
        'oc_cc_doc',
        'conversion_deed',
        'tdr_documents',
-       'rented_has_been_fixed'
+       'rented_has_been_fixed',
+       'reservation_num'
     ];
 }

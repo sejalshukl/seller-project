@@ -53,6 +53,7 @@ class UpdateKbmcPropertySurvey extends FormRequest
             'breadth'   => 'nullable|numeric',
             'longitude' => 'nullable',
             'lattitude' => 'nullable',
+            'reservation_num'=>'nullable'
         ];
 
         foreach ($imageFields as $field) {
