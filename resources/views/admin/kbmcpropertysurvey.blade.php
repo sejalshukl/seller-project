@@ -358,17 +358,17 @@
                             </div>
                                <div class="col-md-4">
                                 <label class="col-form-label" for="survey_no">Survey Number/सर्वे क्र<span class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="survey_no" name="survey_no" type="text" placeholder="Enter survey_no">
+                                <input type="text" class="form-control" id="survey_no" name="survey_no" type="text" placeholder="Enter survey no">
                                 <span class="text-danger invalid survey_no_err"></span>
                             </div>
                                <div class="col-md-4">
                                 <label class="col-form-label" for="group_no">Gut Number/गट क्र<span class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="group_no" name="group_no" type="text" placeholder="Enter group_no">
+                                <input type="text" class="form-control" id="group_no" name="group_no" type="text" placeholder="Enter group no">
                                 <span class="text-danger invalid group_no_err"></span>
                             </div>
                               <div class="col-md-4">
                                 <label class="col-form-label" for="part_no">Hissa Number/हिस्सा क्र<span class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="part_no" name="part_no" type="text" placeholder="Enter part_no">
+                                <input type="text" class="form-control" id="part_no" name="part_no" type="text" placeholder="Enter part no">
                                 <span class="text-danger invalid part_no_err"></span>
                             </div>
                                <div class="col-md-4">
@@ -470,7 +470,7 @@
                             </div>
                             <div class="col-md-4">
                                 <label class="col-form-label" for="geo_location">Geo Location/भौगोलिक स्थान<span class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="geo_location" name="geo_location" type="text" placeholder="Enter geo_location"  value="{{ $record->geo_location ?? ''}}">
+                                <input type="text" class="form-control" id="geo_location" name="geo_location" type="text" placeholder="Enter geo location"  value="{{ $record->geo_location ?? ''}}">
                                 <span class="text-danger invalid geo_location_err"></span>
                             </div>
                             <div class="col-md-12 mt-3">
@@ -488,24 +488,24 @@
                             </div>
                             <div class="col-md-4">
                                 <label class="col-form-label" for="other_information">Other Information /इतर माहिती<span class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="other_information" name="other_information" type="text" placeholder="Enter other_information">
+                                <input type="text" class="form-control" id="other_information" name="other_information" type="text" placeholder="Enter other information">
                                 <span class="text-danger invalid other_information_err"></span>
                             </div>
                                <div class="col-md-4">
                                 <label class="col-form-label" for="property_layout">Property Layout/मालमत्ता लेआउट<span class="text-danger">*</span></label>
-                                <input type="file" class="form-control" id="property_layout" name="property_layout" type="text" placeholder="Enter property_layout">
+                                <input type="file" class="form-control" id="property_layout" name="property_layout" type="text" placeholder="Enter property layout">
                                   <a id="propertyLayoutViewFile" target="_blank" title="View Document">View Doc</a>
                                 <span class="text-danger invalid property_layout_err"></span>
                               </div>
                                <div class="col-md-4">
                                 <label class="col-form-label" for="survey_no_doc">Survey Number Doc/सर्वे क्र<span class="text-danger">*</span></label>
-                                <input type="file" class="form-control" id="survey_no_doc" name="survey_no_doc" type="text" placeholder="Enter survey_no_doc">
+                                <input type="file" class="form-control" id="survey_no_doc" name="survey_no_doc" type="text" placeholder="Enter survey no doc">
                                   <a id="surveyNoViewfile" target="_blank" title="View Document">View Doc</a>
                                 <span class="text-danger invalid survey_no_doc_err"></span>
                               </div>
                                <div class="col-md-4">
                                 <label class="col-form-label" for="seven_tewelve">7/12 / ७/१२ <span class="text-danger">*</span></label>
-                                <input type="file" class="form-control" id="seven_tewelve" name="seven_tewelve" type="text" placeholder="Enter seven_tewelve">
+                                <input type="file" class="form-control" id="seven_tewelve" name="seven_tewelve" type="text" placeholder="Enter seven tewelve">
                                   <a id="sevenTewelveViewFile" target="_blank" title="View Document">View Doc</a>
                                 <span class="text-danger invalid seven_tewelve_err"></span>
                               </div>
