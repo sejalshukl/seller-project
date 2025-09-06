@@ -549,6 +549,7 @@
                     $("#editForm input[name='length']").val(data.surveyproperty.length);
                     $("#editForm input[name='breadth']").val(data.surveyproperty.breadth);
                     // $("#editForm select[name='type_of_property_transfer']").val(data.surveyproperty.type_of_property_transfer);
+                    $("#editForm input[name='reservation_num']").val(data.surveyproperty.reservation_num);
                     $("#editForm select[name='construction_year']").val(data.surveyproperty.construction_year);
                     $("#editForm select[name='rented_has_been_fixed']").val(data.surveyproperty.rented_has_been_fixed);
                     $("#editForm input[name='geo_location']").val(data.surveyproperty.geo_location);
