@@ -153,64 +153,116 @@ class KbmcPropertySurveyController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateKbmcPropertySurvey $request, $id)
-    {
-        try {
-            // dd($request->all());
-            DB::beginTransaction();
+    // public function update(UpdateKbmcPropertySurvey $request, $id)
+    // {
+    //     try {
+    //         // dd($request->all());
+    //         DB::beginTransaction();
 
-            $surveyproperty = KbmcPropertySurvey::findOrFail($id);
-            // dd($surveyproperty);
-            $input = $request->validated();
-            // dd($input);
-            if ($request->input('action') === 'submit') {
-                $input['is_draft'] = 0;
-            } else {
-                $input['is_draft'] = 1;
-            }
+    //         $surveyproperty = KbmcPropertySurvey::findOrFail($id);
+    //         // dd($surveyproperty);
+    //         $input = $request->validated();
+    //         // dd($input);
+    //         if ($request->input('action') === 'submit') {
+    //             $input['is_draft'] = 0;
+    //         } else {
+    //             $input['is_draft'] = 1;
+    //         }
 
-            // List of image fields
-            $imageFields = [
-                'pic_one',
-                'pic_two',
-                'pic_three',
-                'pic_four',
-                'other_doc',
-                'property_layout',
-                'survey_no_doc',
-                'seven_tewelve',
-                'tdr_documents',
-                'conversion_deed',
-                'oc_cc_doc'
-            ];
+    //         // List of image fields
+    //         $imageFields = [
+    //             'pic_one',
+    //             'pic_two',
+    //             'pic_three',
+    //             'pic_four',
+    //             'other_doc',
+    //             'property_layout',
+    //             'survey_no_doc',
+    //             'seven_tewelve',
+    //             'tdr_documents',
+    //             'conversion_deed',
+    //             'oc_cc_doc'
+    //         ];
 
-            foreach ($imageFields as $field) {
-                if ($request->hasFile($field)) {
-                    // Optional: Delete old image if it exists
-                    if ($surveyproperty->$field && Storage::disk('public')->exists($surveyproperty->$field)) {
-                        Storage::disk('public')->delete($surveyproperty->$field);
-                    }
+    //         foreach ($imageFields as $field) {
+    //             if ($request->hasFile($field)) {
+    //                 // Optional: Delete old image if it exists
+    //                 if ($surveyproperty->$field && Storage::disk('public')->exists($surveyproperty->$field)) {
+    //                     Storage::disk('public')->delete($surveyproperty->$field);
+    //                 }
 
-                    // Store new image
-                    $path = $request->file($field)->store('kbmc_images', 'public');
-                    $input[$field] = $path;
+    //                 // Store new image
+    //                 $path = $request->file($field)->store('kbmc_images', 'public');
+    //                 $input[$field] = $path;
+    //             }
+    //         }
+
+    //         $surveyproperty->update($input);
+
+    //         DB::commit();
+
+    //         return response()->json([
+    //             'success' => $input['is_draft']
+    //                 ? 'Saved as draft successfully!'
+    //                 : 'Updated and submitted successfully!'
+    //         ]);
+    //     } catch (\Exception $e) {
+    //         DB::rollBack();
+    //         return $this->respondWithAjax($e, 'updating', 'kbmcpropertysurvey');
+    //     }
+    // }
+
+public function update(UpdateKbmcPropertySurvey $request, $id)
+{
+    try {
+        $surveyproperty = KbmcPropertySurvey::findOrFail($id);
+        $input = $request->validated();
+
+        $isSubmit = $request->input('action') === 'submit';
+        $input['is_draft'] = $isSubmit ? 0 : 1;
+
+        $imageFields = [
+            'pic_one','pic_two','pic_three','pic_four',
+            'other_doc','property_layout','survey_no_doc','seven_tewelve',
+            'estimates','techinal_section','administrative_approval','final_bill',
+            'oc_cc_doc','conversion_deed','tdr_documents'
+        ];
+
+        foreach ($imageFields as $field) {
+            if ($request->hasFile($field)) {
+                // पुराना delete
+                if (!empty($surveyproperty->$field) && Storage::disk('public')->exists($surveyproperty->$field)) {
+                    Storage::disk('public')->delete($surveyproperty->$field);
                 }
+                $input[$field] = $request->file($field)->store('kbmc_images', 'public');
+            } else {
+                if (empty($surveyproperty->$field)) {
+
+                    return response()->json([
+                        'error' => "The {$field} field is required."
+                    ], 422);
+                }
+               
+                $input[$field] = $surveyproperty->$field;
             }
-
-            $surveyproperty->update($input);
-
-            DB::commit();
-
-            return response()->json([
-                'success' => $input['is_draft']
-                    ? 'Saved as draft successfully!'
-                    : 'Updated and submitted successfully!'
-            ]);
-        } catch (\Exception $e) {
-            DB::rollBack();
-            return $this->respondWithAjax($e, 'updating', 'kbmcpropertysurvey');
         }
+
+        $surveyproperty->update($input);
+
+        return response()->json([
+            'success' => $isSubmit
+                ? 'Updated and submitted successfully!'
+                : 'Saved as draft successfully!'
+        ]);
+
+    } catch (\Exception $e) {
+        return response()->json([
+            'error' => 'Something went wrong: ' . $e->getMessage()
+        ], 500);
     }
+}
+
+
 
 
     /**
@@ -277,4 +329,6 @@ class KbmcPropertySurveyController extends Controller
             'propertyTypes'  => $propertyTypes
         ]);
     }
+
+
 }

@@ -365,8 +365,8 @@
                         </div>
                     </div>
                     <div class="card-footer">
-                        <button type="submit" class="btn btn-primary" id="addSubmit" name="action" value="submit">Submit</button>
-                        <button type="submit" class="btn btn-primary" id="saveAsDraft" name="action" value="draft">Save As Draft</button>
+                        <button type="submit" class="btn btn-primary" id="isSubmit" name="action" value="submit">Submit</button>
+                        <button type="submit" class="btn btn-primary" id="isDraft" name="action" value="draft">Save As Draft</button>
                         <button type="reset" class="btn btn-warning">Reset</button>
                     </div>
                 </section>
@@ -609,7 +609,6 @@
                     $("#editForm input[name='area']").val(data.surveyproperty.area);
                     $("#editForm input[name='length']").val(data.surveyproperty.length);
                     $("#editForm input[name='breadth']").val(data.surveyproperty.breadth);
-                    // $("#editForm select[name='type_of_property_transfer']").val(data.surveyproperty.type_of_property_transfer);
                     $("#editForm select[name='reservation_num']").val(data.surveyproperty.reservation_num);
                     $("#editForm select[name='construction_year']").val(data.surveyproperty.construction_year);
                     $("#editForm select[name='rented_has_been_fixed']").val(data.surveyproperty.rented_has_been_fixed);
@@ -633,6 +632,7 @@
                     $('#editForm #picThree').attr('href', "{{ asset('storage') }}/"+data.surveyproperty.pic_three);
                     $('#editForm #picFour').attr('href', "{{ asset('storage') }}/"+data.surveyproperty.pic_four);
                     $('#editForm #otherDoc').attr('href', "{{ asset('storage') }}/"+data.surveyproperty.other_doc);
+                      // $("#editForm select[name='type_of_property_transfer']").val(data.surveyproperty.type_of_property_transfer);
                 } else {
                     alert(data.error);
                 }

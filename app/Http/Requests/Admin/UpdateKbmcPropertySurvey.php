@@ -2,102 +2,86 @@
 
 namespace App\Http\Requests\Admin;
 
-use App\Models\KbmcPropertySurvey;
 use Illuminate\Foundation\Http\FormRequest;
+use App\Models\KbmcPropertySurvey;
+use Illuminate\Contracts\Validation\Validator;
+use Illuminate\Http\Exceptions\HttpResponseException;
+use Illuminate\Support\Facades\Storage;
 
 class UpdateKbmcPropertySurvey extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
     public function authorize(): bool
     {
         return true;
     }
 
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
-     */
+    public function rules(): array
+    {
+        // Determine if submit button was clicked
+        $isSubmit = $this->input('action') === 'submit';
 
-   public function rules(): array
-{
-    $id = $this->route('id');
-    $surveyproperty = KbmcPropertySurvey::find($id);
+        // Common file validation
+        $fileRules = 'nullable|file|mimes:jpg,jpeg,png,pdf|max:5120';
 
-    $imageFields = [
-        'pic_one',
-        'pic_two',
-        'pic_three',
-        'pic_four',
-        'other_doc',
-        'property_layout',
-        'survey_no_doc',
-        'seven_tewelve',
-        'tdr_documents',
-        'conversion_deed',
-        'oc_cc_doc'
-    ];
-
-    // --- Draft Mode ---
-    if ($this->input('action') === 'draft') {
-        $rules = [
-            'malmata_types' => 'nullable',
-            'ward' => 'nullable',
-            'address' => 'nullable',
-            'survey_no' => 'required',
-            'group_no'  => 'required',
-            'part_no'   => 'required',
-            'length'    => 'nullable|numeric',
-            'breadth'   => 'nullable|numeric',
-            'longitude' => 'nullable',
-            'lattitude' => 'nullable',
-            'reservation_num'=>'nullable'
+        // List of image/file fields
+        $imageFields = [
+            'pic_one','pic_two','pic_three','pic_four',
+            'other_doc','property_layout','survey_no_doc','seven_tewelve',
+            'estimates','techinal_section','administrative_approval','final_bill',
+            'oc_cc_doc','conversion_deed','tdr_documents'
         ];
 
+        // List of normal fields
+        $normalFields = [
+            'malmata_types','ward','address','survey_no','group_no',
+            'part_no','length','breadth','longitude','lattitude',
+            'reservation_num','user','present_condition','is_it_in_use',
+            'is_it_rented','compound_wall','is_eligible_to_admission',
+            'type_of_property_transfer','present_condition','construction_year',
+            'rented_has_been_fixed','geo_location','other_information'
+        ];
+
+        $rules = [];
+
+        // Get current record for update
+        $record = $this->route('id') ? KbmcPropertySurvey::find($this->route('id')) : null;
+
+        // IMAGE FILE VALIDATION
         foreach ($imageFields as $field) {
-            $rules[$field] = 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048';
+            if ($isSubmit) {
+                if ($record) {
+                    // Check if old file exists in storage
+                    $hasOldFile = !empty($record->$field) && Storage::disk('public')->exists($record->$field);
+                    $hasNewFile = $this->hasFile($field);
+
+                    // Required only if no old file & no new upload
+                    $rules[$field] = (!$hasOldFile && !$hasNewFile)
+                        ? 'required|file|mimes:jpg,jpeg,png,pdf|max:5120'
+                        : $fileRules;
+                } else {
+                    // For store: required if not uploaded
+                    $rules[$field] = $this->hasFile($field)
+                        ? $fileRules
+                        : 'required|file|mimes:jpg,jpeg,png,pdf|max:5120';
+                }
+            } else {
+                // Draft save: optional
+                $rules[$field] = $fileRules;
+            }
+        }
+
+        // NORMAL FIELDS VALIDATION
+        foreach ($normalFields as $field) {
+            $rules[$field] = $isSubmit ? 'required|string|max:255' : 'nullable|string|max:255';
         }
 
         return $rules;
     }
 
-    // --- Submit Mode ---
-    $rules = [
-        'malmata_types' => 'required',
-        'ward' => 'required',
-        'address' => 'required',
-        'survey_no' => 'required',
-        'group_no'  => 'required',
-        'part_no'   => 'required',
-        'length'    => 'required|numeric',
-        'breadth'   => 'required|numeric',
-        'longitude' => 'required',
-        'lattitude' => 'required',
-        'user'      => 'required',
-        'present_condition' => 'required',
-        'is_it_in_use'      => 'required',
-        'is_it_rented'      => 'required',
-        'rented_has_been_fixed' => 'required',
-    ];
-
-    foreach ($imageFields as $field) {
-        if ($surveyproperty && $surveyproperty->$field) {
-            // Already exists → not required
-            $rules[$field] = 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048';
-        } else {
-            // Only required if NOT uploaded in DB and NOT uploaded now
-            $rules[$field] = 'sometimes|required|file|mimes:jpg,jpeg,png,pdf|max:2048';
-        }
+    protected function failedValidation(Validator $validator)
+    {
+        throw new HttpResponseException(response()->json([
+            'errors' => $validator->errors()
+        ], 422));
     }
-
-    return $rules;
 }
-
-}
-
-
-
-
-
