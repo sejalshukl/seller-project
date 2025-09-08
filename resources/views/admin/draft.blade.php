@@ -210,74 +210,123 @@
                                <div class="col-md-4">
                                 <label class="col-form-label" for="property_layout">Property Layout/मालमत्ता लेआउट<span class="text-danger">*</span></label>
                                 <input type="file" class="form-control" id="property_layout" name="property_layout" type="text" placeholder="Enter property layout">
-                                  <a id="propertyLayoutViewFile" target="_blank" title="View Document">View Doc</a>
+                                @foreach($surveyproperty as $property)
+                                 @if($property->property_layout)
+                                    <a href="{{ Storage::url($property->property_layout) }}"
+                                    target="_blank" title="View Document">View Doc</a>
+                                @endif
+                                @endforeach
                                 <span class="text-danger invalid property_layout_err"></span>
                             </div>
                                <div class="col-md-4">
                                 <label class="col-form-label" for="survey_no_doc">Survey Number Doc/सर्वे क्र<span class="text-danger">*</span></label>
                                 <input type="file" class="form-control" id="survey_no_doc" name="survey_no_doc" type="text" placeholder="Enter survey no doc">
-                                  <a id="surveyNoViewfile" target="_blank" title="View Document">View Doc</a>
+                                @foreach ($surveyproperty as $property)
+                                    @if($property->survey_no_doc)
+                                   <a href="{{ Storage::url($property->survey_no_doc) }}" id="surveyNoViewfile" target="_blank" title="View Document">View Doc</a>
+                                @endif
+                                @endforeach
                                 <span class="text-danger invalid survey_no_doc_err"></span>
                               </div>
                                <div class="col-md-4">
                                 <label class="col-form-label" for="seven_tewelve">7/12 / ७/१२ <span class="text-danger">*</span></label>
                                 <input type="file" class="form-control" id="seven_tewelve" name="seven_tewelve" type="text" placeholder="Enter seven tewelve">
-                                  <a id="sevenTewelveViewFile" target="_blank" title="View Document">View Doc</a>
+                                @foreach ($surveyproperty as $property)
+                                   @if($property->seven_tewelve)
+                                  <a href="{{ Storage::url($property->seven_tewelve) }}" id="sevenTewelveViewFile" target="_blank" title="View Document">View Doc</a>
+                                @endif
+                                 @endforeach
                                 <span class="text-danger invalid seven_tewelve_err"></span>
                               </div>
                               <div class="col-md-4">
                                <label for="pic_one" class="col-form-label">Photo 1 <span class="text-danger">*</span></label>
                                <input type="file" class="form-control" id="pic_one" name="pic_one" placeholder="please choose file">
-                                <a id="picOne" target="_blank" title="View Document">View Doc</a>
+                               @foreach ($surveyproperty as $property)
+                                @if ($property->pic_one)
+                                 <a href="{{ Storage::url($property->pic_one) }}"  id="picOne" target="_blank" title="View Document">View Doc</a>
+                               @endif
+                               @endforeach
                                <span class="text-danger invalid pic_one_err"></span>
                              </div>
                              <div class="col-md-4">
                                  <label for="pic_two" class="col-form-label">Photo 2 <span class="text-danger">*</span></label>
                                  <input type="file" class="form-control" id="pic_two" name="pic_two" placeholder="please choose file">
-                                 <a id="picTwo" target="_blank" title="View Document">View Doc</a>
+                                 @foreach ($surveyproperty as $property )
+                                   @if ($property->pic_one)
+                                    <a href="{{ Storage::url($property->pic_two) }}"  id="picOne" target="_blank" title="View Document">View Doc</a>
+                                   @endif
+                                 @endforeach
                                  <span class="text-danger invalid pic_two_err"></span>
                              </div>
                              <div class="col-md-4">
                                <label for="pic_three" class="col-form-label">Photo 3 <span class="text-danger">*</span></label>
                                <input type="file" class="form-control" id="pic_three" name="pic_three" placeholder="Please choose the file">
-                               <a id="picThree" target="_blank" title="View Document">View Doc</a>
+                               @foreach ($surveyproperty as  $property)
+                                @if ($property->pic_three)
+                                    <a href="{{ Storage::url($property->pic_three)}}" id="picThree" target="_blank" title="View Document">View Doc</a>
+                               @endif
+                               @endforeach
                                <span class="text-danger invalid pic_three_err"></span>
                             </div>
                               <div class="col-md-4">
                                <label for="pic_four" class="col-form-label">Photo 4 <span class="text-danger">*</span></label>
                                <input type="file" class="form-control" id="pic_four" name="pic_four" placeholder="Please choose the file">
-                                <a id="picFour" target="_blank" title="View Document">View Doc</a>
+                               @foreach ($surveyproperty as $property )
+                                @if ($property->pic_four)
+                                       <a href="{{ Storage::url($property->pic_four) }}" id="picFour" target="_blank" title="View Document">View Doc</a>
+                                @endif
+                               @endforeach
                                <span class="text-danger invalid pic_four_err"></span>
                               </div>
                                <div class="col-md-4">
                                    <label for="other_doc" class="col-form-label">Other Document<span class="text-danger"></span></label>
                                    <input type="file" class="form-control" id="other_doc" name="other_doc" placeholder="Please choose the file">
-                                   <a id="otherDoc" target="_blank" title="View Document">View Doc</a>
+                                   @foreach ($surveyproperty as $property)
+                                     @if ($property->other_doc)
+                                      <a href="{{ Storage::url($property->other_doc) }}"  id="otherDoc" target="_blank" title="View Document">View Doc</a>
+                                     @endif
+                                   @endforeach
                                    <span class="text-danger invalid other_doc_err"></span>
                                </div>
                               <div id="filess-uploadss-sectionss" class="d-none">
                                <div class="col-md-4">
                                     <label class="col-form-label" for="estimates">Estimates/सात बारा<span class="text-danger">*</span></label>
                                     <input type="file" class="form-control" id="estimates" name="estimates" type="text" placeholder="Enter seven tewelve">
-                                    <a id="estimatesOne" target="_blank" title="view document">View Doc</a>
+                                    @foreach ($surveyproperty as  $property)
+                                     @if ($property->estimates)
+                                        <a href="{{ Storage::url($property->estimates) }}" id="estimatesOne" target="_blank" title="view document">View Doc</a>
+                                     @endif
+                                    @endforeach
                                     <span class="text-danger invalid estimates_err"></span>
                                 </div>
                                 <div class="col-md-4">
                                     <label class="col-form-label" for="techinal_section">Technical Sanction/तांत्रिक मान्यता<span class="text-danger">*</span></label>
                                     <input type="file" class="form-control" id="techinal_section" name="techinal_section" type="text" placeholder="Enter technical sanction">
-                                    <a id="technicalSection" target="_blank" title="view document">View Doc</a>
+                                    @foreach ($surveyproperty as $property)
+                                      @if ($property->techinal_section)
+                                         <a href="{{ Storage::url($property->techinal_section) }}" id="technicalSection" target="_blank" title="view document">View Doc</a>
+                                      @endif
+                                    @endforeach
                                     <span class="text-danger invalid techinal_section_err"></span>
                                 </div>
                                 <div class="col-md-4">
                                     <label class="col-form-label" for="administrative_approval">Administrative Approval/सात बारा<span class="text-danger">*</span></label>
                                     <input type="file" class="form-control" id="administrative_approval" name="administrative_approval" type="text" placeholder="Enter administrative approval">
-                                    <a id="administrativeApproval" target="_blank" title="view document">View Doc</a>
+                                    @foreach ($surveyproperty as $property )
+                                      @if ($property->administrative_approval)
+                                            <a href="{{ Storage::url($property->administrative_approval) }}" id="administrativeApproval" target="_blank" title="view document">view doc</a>
+                                      @endif
+                                    @endforeach
                                     <span class="text-danger invalid administrative_approval_err"></span>
                                 </div>
                                 <div class="col-md-4">
                                     <label class="col-form-label" for="final_bill">Final Bill/सात बारा<span class="text-danger">*</span></label>
                                     <input type="file" class="form-control" id="final_bill" name="final_bill" type="text" placeholder="Enter final bill">
-                                    <a id="finalBill" target="_blank" title="view document">View doc</a>
+                                    @foreach ($surveyproperty as $property)
+                                     @if ($property->final_bill)
+                                       <a href="{{ Storage::url($property->final_bill) }}" id="finalBill" target="_blank" title="view document">View doc</a>
+                                     @endif
+                                    @endforeach
                                     <span class="text-danger invalid final_bill_err"></span>
                                 </div>
                             </div>
@@ -285,19 +334,31 @@
                                 <div class="col-md-4">
                                     <label class="col-form-label" for="oc_cc_doc">Oc-Cc/ बांधकाम पूर्णत्वाचा दाखला<span class="text-danger">*</span></label>
                                     <input type="file" class="form-control" id="oc_cc_doc" name="oc_cc_doc">
-                                    <a id="OcView" target="_blank" title="view document">View doc</a>
+                                    @foreach ($surveyproperty as $property )
+                                    @if($property->oc_cc_doc)
+                                     <a href="{{ Storage::url($property->oc_cc_doc) }}" id="OcView" target="_blank" title="view document">View doc</a>
+                                    @endif
+                                    @endforeach
                                     <span class="text-danger invalid oc_cc_doc_err"></span>
                                 </div>
                                 <div class="col-md-4">
                                     <label class="col-form-label" for="conversion_deed">conversion deed / खरेदी प्रमाणपत्र<span class="text-danger">*</span></label>
                                     <input type="file" class="form-control" id="conversion_deed" name="conversion_deed">
-                                    <a id="conversionDead" target="_blank" title="view document">view doc</a>
+                                    @foreach ($surveyproperty as $property)
+                                    @if ($property->conversion_deed)
+                                      <a href="{{ Storage::url($property->conversion_deed) }}" id="conversionDead" target="_blank" title="view document">view doc</a>
+                                    @endif
+                                    @endforeach
                                     <span class="text-danger invalid conversion_deed_err"></span>
                                 </div>
                                 <div class="col-md-4">
                                     <label class="col-form-label" for="tdr_documents">TDR Documents / TDR प्रमाणपत्र<span class="text-danger">*</span></label>
                                     <input type="file" class="form-control" id="tdr_documents" name="tdr_documents">
-                                    <a id="tdrView" target="_blank" title="view document">View doc</a>
+                                    @foreach ($surveyproperty as $property)
+                                    @if ($property->tdr_documents)
+                                       <a href="{{ Storage::url($property->tdr_documents) }}" id="tdrView" target="_blank" title="view document">View doc</a>
+                                    @endif
+                                    @endforeach
                                     <span class="text-danger invalid tdr_documents_err"></span>
                                 </div>
                             </div>
@@ -549,7 +610,7 @@
                     $("#editForm input[name='length']").val(data.surveyproperty.length);
                     $("#editForm input[name='breadth']").val(data.surveyproperty.breadth);
                     // $("#editForm select[name='type_of_property_transfer']").val(data.surveyproperty.type_of_property_transfer);
-                    $("#editForm input[name='reservation_num']").val(data.surveyproperty.reservation_num);
+                    $("#editForm select[name='reservation_num']").val(data.surveyproperty.reservation_num);
                     $("#editForm select[name='construction_year']").val(data.surveyproperty.construction_year);
                     $("#editForm select[name='rented_has_been_fixed']").val(data.surveyproperty.rented_has_been_fixed);
                     $("#editForm input[name='geo_location']").val(data.surveyproperty.geo_location);
