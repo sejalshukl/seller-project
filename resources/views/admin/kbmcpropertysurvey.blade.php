@@ -1201,33 +1201,15 @@ $(document).ready(function(){
 <script>
  function getLocation() {
     if (navigator.geolocation) {
-        navigator.geolocation.getCurrentPosition(
-            function(position) {
-                const latitude = position.coords.latitude;
-                const longitude = position.coords.longitude;
-
-                // Fill the inputs
-                document.getElementById('lattitude').value = latitude;
-                document.getElementById('longitude').value = longitude;
-                document.getElementById('geo_location').value = `Latitude: ${latitude}, Longitude: ${longitude}`;
-            },
-            function(error) {
-                switch(error.code) {
-                    case error.PERMISSION_DENIED:
-                        alert("Permission denied for location access.");
-                        break;
-                    case error.POSITION_UNAVAILABLE:
-                        alert("Location information is unavailable.");
-                        break;
-                    case error.TIMEOUT:
-                        alert("The request to get user location timed out.");
-                        break;
-                    case error.UNKNOWN_ERROR:
-                        alert("An unknown error occurred.");
-                        break;
-                }
-            }
-        );
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(showPositionEdit, showErrorEdit, {
+                enableHighAccuracy: true,
+                timeout: 10000,
+                maximumAge: 0
+            });
+        } else {
+            alert("Geolocation is not supported by this browser.");
+        }
     } else {
         alert("Geolocation is not supported by this browser.");
     }
