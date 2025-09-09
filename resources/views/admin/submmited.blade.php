@@ -38,6 +38,7 @@
                                     <th>Is Eligible To Admission/योग्य प्रवेश उपलब्ध आहे का?</th>
                                     <th>Area/क्षेत्रफळ</th>
                                     <th>Type Of Property Transfer/मालमत्ता हस्तांतरित प्रकार</th>
+                                    <th>Reservation No/आरक्षण क्रमांक</th>
                                     <th>Construction Year/बांधकाम वर्ष</th>
                                     <th>Geo Locaton</th>
                                     <th>Other Information/इतर माहिती</th>
@@ -59,6 +60,7 @@
                                         <td>{{$surveypropertys->is_eligible_to_admission}}</td>
                                         <td>{{$surveypropertys->area}}</td>
                                         <td>{{$surveypropertys->type_of_property_transfer}}</td>
+                                        <td>{{ $surveypropertys->reservation_num }}</td>
                                         <td>{{$surveypropertys->construction_year}}</td>
                                         <td>{{$surveypropertys->geo_location}}</td>
                                         <td>{{$surveypropertys->other_information}}</td>
