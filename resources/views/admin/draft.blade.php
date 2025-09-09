@@ -356,7 +356,7 @@
                             </div>
                             <div id="filess-uploadss-sectionss" class="d-none">
                                 <div class="col-md-4">
-                                    <label class="col-form-label" for="estimates">Estimates/सात बारा<span
+                                    <label class="col-form-label" for="estimates">Estimates/अंदाज<span
                                             class="text-danger">*</span></label>
                                     <input type="file" class="form-control" id="estimates" name="estimates"
                                         type="text" placeholder="Enter seven tewelve">
@@ -365,8 +365,7 @@
                                     <span class="text-danger invalid estimates_err"></span>
                                 </div>
                                 <div class="col-md-4">
-                                    <label class="col-form-label" for="techinal_section">Technical Sanction/तांत्रिक
-                                        मान्यता<span class="text-danger">*</span></label>
+                                    <label class="col-form-label" for="techinal_section">Technical Sanction/तांत्रिक मान्यता<span class="text-danger">*</span></label>
                                     <input type="file" class="form-control" id="techinal_section"
                                         name="techinal_section" type="text"
                                         placeholder="Enter technical sanction">
@@ -375,8 +374,7 @@
                                     <span class="text-danger invalid techinal_section_err"></span>
                                 </div>
                                 <div class="col-md-4">
-                                    <label class="col-form-label" for="administrative_approval">Administrative
-                                        Approval/सात बारा<span class="text-danger">*</span></label>
+                                    <label class="col-form-label" for="administrative_approval">Administrative Approval/प्रशासकीय मान्यता<span class="text-danger">*</span></label>
                                     <input type="file" class="form-control" id="administrative_approval"
                                         name="administrative_approval" type="text"
                                         placeholder="Enter administrative approval">
@@ -385,7 +383,7 @@
                                     <span class="text-danger invalid administrative_approval_err"></span>
                                 </div>
                                 <div class="col-md-4">
-                                    <label class="col-form-label" for="final_bill">Final Bill/सात बारा<span
+                                    <label class="col-form-label" for="final_bill">Final Bill/अंतिम बिल<span
                                             class="text-danger">*</span></label>
                                     <input type="file" class="form-control" id="final_bill" name="final_bill"
                                         type="text" placeholder="Enter final bill">
