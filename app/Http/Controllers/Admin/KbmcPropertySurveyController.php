@@ -242,7 +242,7 @@ public function update(UpdateKbmcPropertySurvey $request, $id)
                         'error' => "The {$field} field is required."
                     ], 422);
                 }
-               
+
                 $input[$field] = $surveyproperty->$field;
             }
         }
@@ -280,6 +280,8 @@ public function update(UpdateKbmcPropertySurvey $request, $id)
             return $this->respondWithAjax($e, 'deleting', 'kbmcsurveyreport');
         }
     }
+
+    
 
     protected function respondWithAjax($e, $action = '', $entity = '')
     {
