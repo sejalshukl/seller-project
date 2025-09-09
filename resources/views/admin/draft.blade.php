@@ -517,6 +517,48 @@
     </div>
 
 </x-admin.layout>
+<script>
+    $(document).ready(function() {
+        if ($.fn.DataTable.isDataTable('#buttons-datatables')) {
+            $('#buttons-datatables').DataTable().destroy();
+        }
+
+        $('#buttons-datatables').DataTable({
+            // responsive: true,
+            // scrollX: false,
+            pageLength: 10,
+            lengthMenu: [5, 10, 25, 50, 100],
+            dom: 'Bfrtip',
+            buttons: ['copy', 'csv', 'excel', 'pdf', 'print'],
+            columnDefs: [{
+                    targets: [0],
+                    visible: true
+                },
+                {
+                    targets: [1],
+                    visible: true
+                },
+                {
+                    targets: [8],
+                    visible: true
+                },
+                {
+                    targets: [10],
+                    visible: true
+                },
+                {
+                    targets: [14],
+                    visible: true
+                },
+                {
+                    targets: '_all',
+                    visible: false
+                }
+            ]
+        });
+    });
+</script>
+
 <!-- Edit -->
 <script>
     $("#buttons-datatables").on("click", ".edit-element", function(e) {
