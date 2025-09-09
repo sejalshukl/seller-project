@@ -41,18 +41,18 @@ class KbmcPropertySurveyController extends Controller
      */
     public function store(StoreKbmcPropertySurvey $request)
     {
-    try {
-        // DB::beginTransaction();
-        // dd($request->all());
-        // Get validated input
-        $input = $request->validated();
-        // dd($input);
-        //  Log::info('input',[$input]);
-        // Check action
-        if ($request->input('action') === 'submit') {
-            $input['is_draft'] = 0; // Submit button clicked
-        } else {
-            $input['is_draft'] = 1; // Draft or fallback
+        try {
+            // DB::beginTransaction();
+            // dd($request->all());
+            // Get validated input
+            $input = $request->validated();
+            // dd($input);
+            //  Log::info('input',[$input]);
+            // Check action
+            if ($request->input('action') === 'submit') {
+                $input['is_draft'] = 0; // Submit button clicked
+            } else {
+                $input['is_draft'] = 1; // Draft or fallback
 
             }
             //  Log::info('input 53',[$input]);
@@ -104,7 +104,6 @@ class KbmcPropertySurveyController extends Controller
 
     public function draft()
     {
-
         $surveyproperty = KbmcPropertySurvey::where('is_draft', 1)
             ->latest()
             ->get();
@@ -212,55 +211,54 @@ class KbmcPropertySurveyController extends Controller
     //     }
     // }
 
-public function update(UpdateKbmcPropertySurvey $request, $id)
-{
-    try {
-        $surveyproperty = KbmcPropertySurvey::findOrFail($id);
-        $input = $request->validated();
+    public function update(UpdateKbmcPropertySurvey $request, $id)
+    {
+        try {
+            $surveyproperty = KbmcPropertySurvey::findOrFail($id);
+            $input = $request->all();
 
-        $isSubmit = $request->input('action') === 'submit';
-        $input['is_draft'] = $isSubmit ? 0 : 1;
+            $isSubmit = $request->input('action') === 'submit';
+            $input['is_draft'] = $isSubmit ? 0 : 1;
 
-        $imageFields = [
-            'pic_one','pic_two','pic_three','pic_four',
-            'other_doc','property_layout','survey_no_doc','seven_tewelve',
-            'estimates','techinal_section','administrative_approval','final_bill',
-            'oc_cc_doc','conversion_deed','tdr_documents'
-        ];
+            $imageFields = [
+                'pic_one',
+                'pic_two',
+                'pic_three',
+                'pic_four',
+                'other_doc',
+                'property_layout',
+                'survey_no_doc',
+                'seven_tewelve',
+                'estimates',
+                'techinal_section',
+                'administrative_approval',
+                'final_bill',
+                'oc_cc_doc',
+                'conversion_deed',
+                'tdr_documents'
+            ];
 
-        foreach ($imageFields as $field) {
-            if ($request->hasFile($field)) {
-                // पुराना delete
-                if (!empty($surveyproperty->$field) && Storage::disk('public')->exists($surveyproperty->$field)) {
-                    Storage::disk('public')->delete($surveyproperty->$field);
+            foreach ($imageFields as $field) {
+                if ($request->hasFile($field)) {
+                    $file = $request->file($field);
+                    $path = $file->store('kbmc_images', 'public');
+                    $input[$field] = $path;
                 }
-                $input[$field] = $request->file($field)->store('kbmc_images', 'public');
-            } else {
-                if (empty($surveyproperty->$field)) {
-
-                    return response()->json([
-                        'error' => "The {$field} field is required."
-                    ], 422);
-                }
-               
-                $input[$field] = $surveyproperty->$field;
             }
+
+            $surveyproperty->update($input);
+
+            return response()->json([
+                'success' => $isSubmit
+                    ? 'Updated and submitted successfully!'
+                    : 'Saved as draft successfully!'
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'error' => 'Something went wrong: ' . $e->getMessage()
+            ], 500);
         }
-
-        $surveyproperty->update($input);
-
-        return response()->json([
-            'success' => $isSubmit
-                ? 'Updated and submitted successfully!'
-                : 'Saved as draft successfully!'
-        ]);
-
-    } catch (\Exception $e) {
-        return response()->json([
-            'error' => 'Something went wrong: ' . $e->getMessage()
-        ], 500);
     }
-}
 
 
 
@@ -329,6 +327,4 @@ public function update(UpdateKbmcPropertySurvey $request, $id)
             'propertyTypes'  => $propertyTypes
         ]);
     }
-
-
 }
