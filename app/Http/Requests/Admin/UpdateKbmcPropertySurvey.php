@@ -73,6 +73,21 @@ class UpdateKbmcPropertySurvey extends FormRequest
         if ($isDraft) {
             return [];
         }
+
+        foreach ($normalFields as $field) {
+            $rules[$field] = $isSubmit ? 'required|string|max:255' : 'nullable|string|max:255';
+        }
+
+        $transferType = $this->input('type_of_property_transfer');
+
+        if ($transferType === 'कु.ब.न.प. द्वारे बांधलेले') {
+            $imageFields = ['estimates', 'techinal_section', 'administrative_approval', 'final_bill'];
+        } elseif ($transferType === 'accommodation reservation') {
+            $imageFields = ['oc_cc_doc', 'conversion_deed', 'tdr_documents'];
+        } else {
+            $imageFields = [];
+        }
+
         // $record = $this->route('id') ? KbmcPropertySurvey::find($this->route('id')) : null;
         $record = $this->edit_model_id ? KbmcPropertySurvey::find($this->edit_model_id) : null;
 
@@ -88,9 +103,9 @@ class UpdateKbmcPropertySurvey extends FormRequest
             }
         }
 
-        foreach ($normalFields as $field) {
-            $rules[$field] = $isSubmit ? 'required|string|max:255' : 'nullable|string|max:255';
-        }
+        // foreach ($normalFields as $field) {
+        //     $rules[$field] = $isSubmit ? 'required|string|max:255' : 'nullable|string|max:255';
+        // }
 
         return $rules;
     }
