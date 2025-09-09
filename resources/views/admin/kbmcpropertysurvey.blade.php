@@ -556,7 +556,7 @@
                                </div>
                             <div id="filess-uploadss-sectionss" class="d-none">
                                <div class="col-md-4">
-                                    <label class="col-form-label" for="estimates">Estimates/सात बारा<span class="text-danger">*</span></label>
+                                    <label class="col-form-label" for="estimates">Estimates/अंदाज<span class="text-danger">*</span></label>
                                     <input type="file" class="form-control" id="estimates" name="estimates" type="text" placeholder="Enter seven tewelve">
                                     <a id="estimatesOne" target="_blank" title="view document">View Doc</a>
                                     <span class="text-danger invalid estimates_err"></span>
