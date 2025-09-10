@@ -70,18 +70,18 @@ class UserController extends Controller
     public function edit(User $user)
     {
         $roles = Role::whereNot('name', 'like', '%super%')->get();
-        $user->loadMissing('roles');
+        // $user->loadMissing('roles');
+        $currentRole = $user->roles->first();
 
         if ($user) {
 
-            $roleHtml = '<span>
-                <option value="">--Select Role --</option>';
+            // $roleHtml = '<span> <option value="">--Select Role --</option>';
+            $roleHtml = '<option value="">--Select Role--</option>';
             foreach ($roles as $role):
-                $is_select = $role->id == $user->roles[0]->id ? "selected" : "";
+                $is_select = $currentRole && $role->id == $currentRole->id ? "selected" : "";
                 $roleHtml .= '<option value="' . $role->id . '" ' . $is_select . '>' . $role->name . '</option>';
             endforeach;
-            $roleHtml .= '</span>';
-
+            // $roleHtml .= '</span>';
 
             $response = [
                 'result' => 1,

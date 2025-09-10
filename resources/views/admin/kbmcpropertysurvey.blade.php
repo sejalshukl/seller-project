@@ -717,7 +717,7 @@
                             </div>
                             <div id="filess-uploadss-sectionss" class="d-none">
                                 <div class="col-md-4">
-                                    <label class="col-form-label" for="estimates">Estimates/सात बारा<span
+                                    <label class="col-form-label" for="estimates">Estimates/अंदाज<span
                                             class="text-danger">*</span></label>
                                     <input type="file" class="form-control" id="estimates" name="estimates"
                                         type="text" placeholder="Enter seven tewelve">
@@ -734,7 +734,7 @@
                                 </div>
                                 <div class="col-md-4">
                                     <label class="col-form-label" for="administrative_approval">Administrative
-                                        Approval/सात बारा<span class="text-danger">*</span></label>
+                                        Approval/प्रशासकीय मान्यता<span class="text-danger">*</span></label>
                                     <input type="file" class="form-control" id="administrative_approval"
                                         name="administrative_approval" type="text"
                                         placeholder="Enter seven tewelve">
@@ -742,7 +742,7 @@
                                     <span class="text-danger invalid administrative_approval_err"></span>
                                 </div>
                                 <div class="col-md-4">
-                                    <label class="col-form-label" for="final_bill">Final Bill/सात बारा<span
+                                    <label class="col-form-label" for="final_bill">Final Bill/अंतिम बिल<span
                                             class="text-danger">*</span></label>
                                     <input type="file" class="form-control" id="final_bill" name="final_bill"
                                         type="text" placeholder="Enter seven tewelve">
@@ -800,8 +800,7 @@
                                 <div class="">
                                     <button id="addToTable" class="btn btn-primary">Add <i
                                             class="fa fa-plus"></i></button>
-                                    <button id="btnCancel" class="btn btn-danger"
-                                        style="display:none;">Cancel</button>
+                                    <button id="btnCancel" class="btn btn-danger" style="display:none;">Cancel</button>
                                 </div>
                             </div>
                         </div>
@@ -997,7 +996,6 @@
                 editFormBehaviour();
                 if (!data.error) {
 
-
                     let subOptionHtml = "";
                     if (data.surveyproperty.malmata_types == "उद्यान") {
                         subOptionHtml += `
@@ -1151,7 +1149,7 @@
                     $("#editForm input[name='length']").val(data.surveyproperty.length);
                     $("#editForm input[name='breadth']").val(data.surveyproperty.breadth);
                     // $("#editForm select[name='type_of_property_transfer']").val(data.surveyproperty.type_of_property_transfer);
-                    $("#editForm select[name='reservation_num']").val(data.surveyproperty
+                    $("#editForm input[name='reservation_num']").val(data.surveyproperty
                         .reservation_num);
                     $("#editForm select[name='construction_year']").val(data.surveyproperty
                         .construction_year);
@@ -1164,36 +1162,120 @@
                         .other_information);
                     $("#editForm select[name='type_of_property_transfer']").val(data.surveyproperty
                         .type_of_property_transfer);
-                    $('#editForm #estimatesOne').attr('href', "{{ asset('storage') }}/" + data
-                        .surveyproperty.estimates);
-                    $('#editForm #technicalSection').attr('href', "{{ asset('storage') }}/" + data
-                        .surveyproperty.techinal_section);
-                    $('#editForm #administrativeApproval').attr('href', "{{ asset('storage') }}/" +
-                        data.surveyproperty.administrative_approval);
-                    $('#editForm #finalBill').attr('href', "{{ asset('storage') }}/" + data
-                        .surveyproperty.final_bill);
-                    $('#editForm #tdrView').attr('href', "{{ asset('storage') }}/" + data
-                        .surveyproperty.tdr_documents);
-                    $('#editForm #conversionDead').attr('href', "{{ asset('storage') }}/" + data
-                        .surveyproperty.conversion_deed);
-                    $('#editForm #OcView').attr('href', "{{ 'storage' }}/" + data
-                        .surveyproperty.oc_cc_doc);
-                    $('#editForm #propertyLayoutViewFile').attr('href', "{{ asset('storage') }}/" +
-                        data.surveyproperty.property_layout);
-                    $('#editForm #surveyNoViewfile').attr('href', "{{ asset('storage') }}/" + data
-                        .surveyproperty.survey_no_doc);
-                    $('#editForm #sevenTewelveViewFile').attr('href', "{{ asset('storage') }}/" +
-                        data.surveyproperty.seven_tewelve);
-                    $('#editForm #picOne').attr('href', "{{ asset('storage') }}/" + data
-                        .surveyproperty.pic_one);
-                    $('#editForm #picTwo').attr('href', "{{ asset('storage') }}/" + data
-                        .surveyproperty.pic_two);
-                    $('#editForm #picThree').attr('href', "{{ asset('storage') }}/" + data
-                        .surveyproperty.pic_three);
-                    $('#editForm #picFour').attr('href', "{{ asset('storage') }}/" + data
-                        .surveyproperty.pic_four);
-                    $('#editForm #otherDoc').attr('href', "{{ asset('storage') }}/" + data
-                        .surveyproperty.other_doc);
+
+                    if (data.surveyproperty.estimates) {
+                        $('#editForm #estimatesOne').attr('href', "{{ asset('storage') }}/" + data
+                            .surveyproperty.estimates);
+                    } else {
+                        $('#estimatesOne').attr('href', '#').addClass(
+                            'd-none');
+                    }
+
+                    if (data.surveyproperty.techinal_section) {
+                        $('#editForm #technicalSection').attr('href', "{{ asset('storage') }}/" +
+                            data
+                            .surveyproperty.techinal_section);
+                    } else {
+                        $('#technicalSection').attr('href', '#').addClass(
+                            'd-none');
+                    }
+
+                    if (data.surveyproperty.administrative_approval) {
+                        $('#editForm #administrativeApproval').attr('href',
+                            "{{ asset('storage') }}/" +
+                            data.surveyproperty.administrative_approval);
+                    } else {
+                        $('#administrativeApproval').attr('href', '#').addClass('d-none');
+                    }
+
+                    if (data.surveyproperty.final_bill) {
+                        $('#editForm #finalBill').attr('href', "{{ asset('storage') }}/" + data
+                            .surveyproperty.final_bill);
+                    } else {
+                        $('#finalBill').attr('href', '#').addClass('d-none');
+                    }
+
+                    if (data.surveyproperty.tdr_documents) {
+                        $('#editForm #tdrView').attr('href', "{{ asset('storage') }}/" + data
+                            .surveyproperty.tdr_documents);
+                    } else {
+                        $('#tdrView').attr('href', '#').addClass('d-none');
+                    }
+
+
+                    if (data.surveyproperty.conversion_deed) {
+                        $('#editForm #conversionDead').attr('href', "{{ asset('storage') }}/" +
+                            data
+                            .surveyproperty.conversion_deed);
+                    } else {
+                        $('#conversionDead').attr('href', '#').addClass('d-none');
+                    }
+
+                    if (data.surveyproperty.oc_cc_doc) {
+                        $('#editForm #OcView').attr('href', "{{ 'storage' }}/" + data
+                            .surveyproperty.oc_cc_doc);
+                    } else {
+                        $('#OcView').attr('href', '#').addClass('d-none');
+                    }
+
+                    if (data.surveyproperty.property_layout) {
+                        $('#editForm #propertyLayoutViewFile').attr('href',
+                            "{{ asset('storage') }}/" +
+                            data.surveyproperty.property_layout);
+                    } else {
+                        $('#propertyLayoutViewFile').attr('href', '#').addClass('d-none');
+                    }
+
+                    if (data.surveyproperty.survey_no_doc) {
+                        $('#editForm #surveyNoViewfile').attr('href', "{{ asset('storage') }}/" +
+                            data
+                            .surveyproperty.survey_no_doc);
+                    } else {
+                        $('#surveyNoViewfile').attr('href', '#').addClass('d-none');
+                    }
+
+                    if (data.surveyproperty.seven_tewelve) {
+                        $('#editForm #sevenTewelveViewFile').attr('href',
+                            "{{ asset('storage') }}/" +
+                            data.surveyproperty.seven_tewelve);
+                    } else {
+                        $('#sevenTewelveViewFile').attr('href', '#').addClass('d-none');
+                    }
+
+                    if (data.surveyproperty.pic_one) {
+                        $('#editForm #picOne').attr('href', "{{ asset('storage') }}/" + data
+                            .surveyproperty.pic_one);
+                    } else {
+                        $('#picOne').attr('href', '#').addClass('d-none');
+                    }
+
+                    if (data.surveyproperty.pic_two) {
+                        $('#editForm #picTwo').attr('href', "{{ asset('storage') }}/" + data
+                            .surveyproperty.pic_two);
+                    } else {
+                        $('#picTwo').attr('href', '#').addClass('d-none');
+                    }
+
+                    if (data.surveyproperty.pic_three) {
+                        $('#editForm #picThree').attr('href', "{{ asset('storage') }}/" + data
+                            .surveyproperty.pic_three);
+                    } else {
+                        $('#picThree').attr('href', '#').addClass('d-none');
+                    }
+
+                    if (data.surveyproperty.pic_four) {
+                        $('#editForm #picFour').attr('href', "{{ asset('storage') }}/" + data
+                            .surveyproperty.pic_four);
+                    } else {
+                        $('#picFour').attr('href', '#').addClass('d-none');
+                    }
+
+                    if (data.surveyproperty.other_doc) {
+                        $('#editForm #otherDoc').attr('href', "{{ asset('storage') }}/" + data
+                            .surveyproperty.other_doc);
+                    } else {
+                        $('#otherDoc').attr('href', '#').addClass('d-none');
+                    }
                 } else {
                     alert(data.error);
                 }

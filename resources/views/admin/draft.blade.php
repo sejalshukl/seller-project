@@ -265,14 +265,14 @@
                                 <label for="lattitude" class="col-form-label">Lattitude <span
                                         class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="lattitude" name="lattitude"
-                                    placeholder="Enter lattitude" value="{{ $record->lattitude ?? '' }}">
+                                    placeholder="Enter lattitude" value="{{ $record->lattitude ?? '' }}" onchange="updateAddressFromCoords()">
                                 <span class="text-danager invalid lattitude_err"></span>
                             </div>
                             <div class="col-md-4">
                                 <label for="longitude" class="col-form-label">Longitude <span
                                         class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="longitude" name="longitude"
-                                    placeholder="Enter longitude" value="{{ $record->longitude ?? '' }}">
+                                    placeholder="Enter longitude" value="{{ $record->longitude ?? '' }}" onchange="updateAddressFromCoords()">
                                 <span class="text-danager invalid longitude_err"></span>
                             </div>
                             <div class="col-md-4">
@@ -741,7 +741,6 @@
                         $('#sevenTewelveEditViewFile').attr('href', '#').addClass('d-none');
                     }
 
-
                     if (data.surveyproperty.pic_one) {
                         $('#picOneEditViewFile').attr('href', "{{ asset('storage') }}/" + data
                             .surveyproperty.pic_one).removeClass('d-none');
@@ -1030,7 +1029,7 @@
     });
 </script>
 
-<script>
+{{-- <script>
     function getLocation() {
         if (navigator.geolocation) {
             navigator.geolocation.getCurrentPosition(
@@ -1065,11 +1064,10 @@
             alert("Geolocation is not supported by this browser.");
         }
     }
-</script>
+</script> --}}
 
 <script>
     document.addEventListener("DOMContentLoaded", function() {
-        // Automatically get location when page loads
         getLocationEdit();
     });
 
@@ -1089,19 +1087,10 @@
         let lat = position.coords.latitude;
         let lon = position.coords.longitude;
 
-        // Set latitude & longitude
         document.getElementById("lattitude").value = lat;
         document.getElementById("longitude").value = lon;
 
-        // Reverse geocoding to get address
-        fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json`)
-            .then(response => response.json())
-            .then(data => {
-                if (data && data.display_name) {
-                    document.getElementById("geo_location").value = data.display_name;
-                }
-            })
-            .catch(err => console.error("Error fetching address:", err));
+        updateAddress(lat, lon);
     }
 
     function showErrorEdit(error) {
@@ -1118,5 +1107,23 @@
             default:
                 alert("Unknown error occurred.");
         }
+    }
+
+    function updateAddressFromCoords() {
+        let lat = document.getElementById("lattitude").value;
+        let lon = document.getElementById("longitude").value;
+
+        updateAddress(lat, lon);
+    }
+
+    function updateAddress(lat, lon) {
+        fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json`)
+            .then(response => response.json())
+            .then(data => {
+                if (data && data.display_name) {
+                    document.getElementById("geo_location").value = data.display_name;
+                }
+            })
+            .catch(err => console.error("Error fetching address:", err));
     }
 </script>
