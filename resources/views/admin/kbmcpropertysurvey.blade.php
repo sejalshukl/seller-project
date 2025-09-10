@@ -656,11 +656,7 @@
                                     लेआउट<span class="text-danger">*</span></label>
                                 <input type="file" class="form-control" id="property_layout"
                                     name="property_layout" type="text" placeholder="Enter property layout">
-                                @if (!empty($surveyproperty->property_layout))
-                                    <a href="{{ asset('uploads/property_layout/' . $surveyproperty->property_layout) }}"
-                                        id="propertyLayoutViewFile" target="_blank" title="View Document">View
-                                        Doc</a>
-                                @endif
+                                <a id="propertyLayoutViewFile" target="_blank" title="View Document">View Doc</a>
                                 <span class="text-danger invalid property_layout_err"></span>
                             </div>
                             <div class="col-md-4">
