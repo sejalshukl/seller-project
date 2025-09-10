@@ -235,7 +235,7 @@
                                 <label for="lattitude" class="col-form-label">Latitude <span
                                         class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="lattitude" name="lattitude"
-                                    placeholder="Latitude" readonly>
+                                    placeholder="Latitude" onchange="addAddressFromCoords()">
                                 <span class="text-danger invalid lattitude_err"></span>
                             </div>
 
@@ -243,7 +243,7 @@
                                 <label for="longitude" class="col-form-label">Longitude <span
                                         class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="longitude" name="longitude"
-                                    placeholder="Longitude" readonly>
+                                    placeholder="Longitude" onchange="addAddressFromCoords()">
                                 <span class="text-danger invalid longitude_err"></span>
                             </div>
                             <div class="col-md-4">
@@ -317,8 +317,10 @@
                                     <span class="text-danger invalid estimates_err"></span>
                                 </div>
                                 <div class="col-md-4">
-                                    <label class="col-form-label" for="techinal_section">Techinical Sanction/तांत्रिक मान्यता<span class="text-danger">*</span></label>
-                                    <input type="file" class="form-control" id="techinal_section" name="techinal_section">
+                                    <label class="col-form-label" for="techinal_section">Techinical Sanction/तांत्रिक
+                                        मान्यता<span class="text-danger">*</span></label>
+                                    <input type="file" class="form-control" id="techinal_section"
+                                        name="techinal_section">
                                     <span class="text-danger invalid techinal_section_err"></span>
                                 </div>
                                 <div class="col-md-4">
@@ -617,7 +619,7 @@
                             <div class="col-md-4">
                                 <label class="col-form-label" for="geo_location">Geo Location/भौगोलिक स्थान<span
                                         class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="geo_location" name="geo_location"
+                                <input type="text" class="form-control" id="editgeo_location" name="geo_location"
                                     type="text" placeholder="Enter geo location"
                                     value="{{ $record->geo_location ?? '' }}">
                                 <span class="text-danger invalid geo_location_err"></span>
@@ -629,15 +631,17 @@
                             <div class="col-md-4">
                                 <label for="lattitude" class="col-form-label">Lattitude <span
                                         class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="lattitude" name="lattitude"
-                                    placeholder="Enter lattitude" value="{{ $record->lattitude ?? '' }}">
+                                <input type="text" class="form-control" id="editlattitude" name="lattitude"
+                                    placeholder="Enter lattitude" value="{{ $record->lattitude ?? '' }}"
+                                    onchange="updateAddressFromCoords()">
                                 <span class="text-danager invalid lattitude_err"></span>
                             </div>
                             <div class="col-md-4">
                                 <label for="longitude" class="col-form-label">Longitude <span
                                         class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="longitude" name="longitude"
-                                    placeholder="Enter longitude" value="{{ $record->longitude ?? '' }}">
+                                <input type="text" class="form-control" id="editlongitude" name="longitude"
+                                    placeholder="Enter longitude" value="{{ $record->longitude ?? '' }}"
+                                    onchange="updateAddressFromCoords()">
                                 <span class="text-danager invalid longitude_err"></span>
                             </div>
                             <div class="col-md-4">
@@ -716,9 +720,11 @@
                                 <span class="text-danger invalid other_doc_err"></span>
                             </div>
                             <div id="filess-uploadss-sectionss" class="d-none">
-                               <div class="col-md-4">
-                                    <label class="col-form-label" for="estimates">Estimates/सात बारा<span class="text-danger">*</span></label>
-                                    <input type="file" class="form-control" id="estimates" name="estimates" type="text" placeholder="Enter seven tewelve">
+                                <div class="col-md-4">
+                                    <label class="col-form-label" for="estimates">Estimates/सात बारा<span
+                                            class="text-danger">*</span></label>
+                                    <input type="file" class="form-control" id="estimates" name="estimates"
+                                        type="text" placeholder="Enter seven tewelve">
                                     <a id="estimatesOne" target="_blank" title="view document">View Doc</a>
                                     <span class="text-danger invalid estimates_err"></span>
                                 </div>
@@ -731,14 +737,19 @@
                                     <span class="text-danger invalid techinal_section_err"></span>
                                 </div>
                                 <div class="col-md-4">
-                                    <label class="col-form-label" for="administrative_approval">Administrative Approval/सात बारा<span class="text-danger">*</span></label>
-                                    <input type="file" class="form-control" id="administrative_approval" name="administrative_approval" type="text" placeholder="Enter seven tewelve">
+                                    <label class="col-form-label" for="administrative_approval">Administrative
+                                        Approval/सात बारा<span class="text-danger">*</span></label>
+                                    <input type="file" class="form-control" id="administrative_approval"
+                                        name="administrative_approval" type="text"
+                                        placeholder="Enter seven tewelve">
                                     <a id="administrativeApproval" target="_blank" title="view document">View Doc</a>
                                     <span class="text-danger invalid administrative_approval_err"></span>
                                 </div>
                                 <div class="col-md-4">
-                                    <label class="col-form-label" for="final_bill">Final Bill/सात बारा<span class="text-danger">*</span></label>
-                                    <input type="file" class="form-control" id="final_bill" name="final_bill" type="text" placeholder="Enter seven tewelve">
+                                    <label class="col-form-label" for="final_bill">Final Bill/सात बारा<span
+                                            class="text-danger">*</span></label>
+                                    <input type="file" class="form-control" id="final_bill" name="final_bill"
+                                        type="text" placeholder="Enter seven tewelve">
                                     <a id="finalBill" target="_blank" title="view document">View doc</a>
                                     <span class="text-danger invalid final_bill_err"></span>
                                 </div>
@@ -793,7 +804,8 @@
                                 <div class="">
                                     <button id="addToTable" class="btn btn-primary">Add <i
                                             class="fa fa-plus"></i></button>
-                                    <button id="btnCancel" class="btn btn-danger" style="display:none;">Cancel</button>
+                                    <button id="btnCancel" class="btn btn-danger"
+                                        style="display:none;">Cancel</button>
                                 </div>
                             </div>
                         </div>
@@ -1453,17 +1465,56 @@
 <script>
     function getLocation() {
         if (navigator.geolocation) {
-            if (navigator.geolocation) {
-                navigator.geolocation.getCurrentPosition(showPositionEdit, showErrorEdit, {
-                    enableHighAccuracy: true,
-                    timeout: 10000,
-                    maximumAge: 0
-                });
-            } else {
-                alert("Geolocation is not supported by this browser.");
-            }
+            navigator.geolocation.getCurrentPosition(showPosition, showError, {
+                enableHighAccuracy: true,
+                timeout: 10000,
+                maximumAge: 0
+            });
         } else {
             alert("Geolocation is not supported by this browser.");
+        }
+    }
+
+    function showPosition(position) {
+        let lat = position.coords.latitude;
+        let lon = position.coords.longitude;
+
+        document.getElementById("lattitude").value = lat;
+        document.getElementById("longitude").value = lon;
+
+        addAddress(lat, lon);
+    }
+
+    function addAddress(lat, lon) {
+        fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json`)
+            .then(response => response.json())
+            .then(data => {
+                if (data && data.display_name) {
+                    document.getElementById("geo_location").value = data.display_name;
+                }
+            })
+            .catch(err => console.error("Error fetching address:", err));
+    }
+
+    function addAddressFromCoords() {
+        let lat = document.getElementById("lattitude").value;
+        let lon = document.getElementById("longitude").value;
+        addAddress(lat, lon);
+    }
+
+    function showError(error) {
+        switch (error.code) {
+            case error.PERMISSION_DENIED:
+                alert("Permission denied for location.");
+                break;
+            case error.POSITION_UNAVAILABLE:
+                alert("Location unavailable.");
+                break;
+            case error.TIMEOUT:
+                alert("Request timed out.");
+                break;
+            default:
+                alert("Unknown error occurred.");
         }
     }
 </script>
@@ -1485,19 +1536,28 @@
         let lat = position.coords.latitude;
         let lon = position.coords.longitude;
 
-        // Overwrite existing values
-        document.getElementById("lattitude").value = lat;
-        document.getElementById("longitude").value = lon;
+        document.getElementById("editlattitude").value = lat;
+        document.getElementById("editlongitude").value = lon;
 
-        // Reverse geocoding to update address
+        updateAddress(lat, lon);
+    }
+
+    function updateAddress(lat, lon) {
         fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json`)
             .then(response => response.json())
             .then(data => {
                 if (data && data.display_name) {
-                    document.getElementById("geo_location").value = data.display_name;
+                    document.getElementById("editgeo_location").value = data.display_name;
                 }
             })
             .catch(err => console.error("Error fetching address:", err));
+    }
+
+    function updateAddressFromCoords() {
+        let lat = document.getElementById("editlattitude").value;
+        let lon = document.getElementById("editlongitude").value;
+
+        updateAddress(lat, lon);
     }
 
     function showErrorEdit(error) {

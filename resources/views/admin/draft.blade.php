@@ -365,7 +365,8 @@
                                     <span class="text-danger invalid estimates_err"></span>
                                 </div>
                                 <div class="col-md-4">
-                                    <label class="col-form-label" for="techinal_section">Technical Sanction/तांत्रिक मान्यता<span class="text-danger">*</span></label>
+                                    <label class="col-form-label" for="techinal_section">Technical Sanction/तांत्रिक
+                                        मान्यता<span class="text-danger">*</span></label>
                                     <input type="file" class="form-control" id="techinal_section"
                                         name="techinal_section" type="text"
                                         placeholder="Enter technical sanction">
@@ -374,7 +375,8 @@
                                     <span class="text-danger invalid techinal_section_err"></span>
                                 </div>
                                 <div class="col-md-4">
-                                    <label class="col-form-label" for="administrative_approval">Administrative Approval/प्रशासकीय मान्यता<span class="text-danger">*</span></label>
+                                    <label class="col-form-label" for="administrative_approval">Administrative
+                                        Approval/प्रशासकीय मान्यता<span class="text-danger">*</span></label>
                                     <input type="file" class="form-control" id="administrative_approval"
                                         name="administrative_approval" type="text"
                                         placeholder="Enter administrative approval">
@@ -539,6 +541,10 @@
                     visible: true
                 },
                 {
+                    targets: [4],
+                    visible: true
+                },
+                {
                     targets: [8],
                     visible: true
                 },
@@ -606,100 +612,16 @@
                     $("#editForm select[name='sub_malmata']").html(subOptionHtml);
 
                     if (data.surveyproperty.type_of_property_transfer ===
-                        "accommodation reservation") {
-
-                        $('#editForm #estimatesOne, #technicalSection, #administrativeApproval, #finalBill')
-                            .addClass('d-none');
-                        $('#filess-uploadss-sectionss').addClass('d-none');
-
-                        if (data.surveyproperty.tdr_documents) {
-                            $('#editForm #tdrView')
-                                .attr('href', "/storage/" + data.surveyproperty.tdr_documents)
-                                .removeClass('d-none');
-                        } else {
-                            $('#editForm #tdrView').addClass('d-none');
-                        }
-
-                        if (data.surveyproperty.conversion_deed) {
-                            $('#editForm #conversionDead')
-                                .attr('href', "/storage/" + data.surveyproperty.conversion_deed)
-                                .removeClass('d-none');
-                        } else {
-                            $('#editForm #conversionDead').addClass('d-none');
-                        }
-
-                        if (data.surveyproperty.oc_cc_doc) {
-                            $('#editForm #OcView')
-                                .attr('href', "/storage/" + data.surveyproperty.oc_cc_doc)
-                                .removeClass('d-none');
-                        } else {
-                            $('#editForm #OcView').addClass('d-none');
-                        }
-
-                        if (
-                            data.surveyproperty.tdr_documents ||
-                            data.surveyproperty.conversion_deed ||
-                            data.surveyproperty.oc_cc_doc
-                        ) {
-                            $('#edit_files').removeClass('d-none');
-                        } else {
-                            $('#edit_files').addClass('d-none');
-                        }
-
-                    } else if (data.surveyproperty.type_of_property_transfer ===
-                        "कु.ब.न.प. द्वारे बांधलेले") {
-
-                        $('#editForm #tdrView, #conversionDead, #OcView').addClass('d-none');
+                        'कु.ब.न.प. द्वारे बांधलेले') {
+                        $('#filess-uploadss-sectionss').removeClass('d-none');
                         $('#edit_files').addClass('d-none');
-
-                        if (data.surveyproperty.estimates) {
-                            $('#editForm #estimatesOne')
-                                .attr('href', "/storage/" + data.surveyproperty.estimates)
-                                .removeClass('d-none');
-                        } else {
-                            $('#editForm #estimatesOne').addClass('d-none');
-                        }
-
-                        if (data.surveyproperty.techinal_section) {
-                            $('#editForm #technicalSection')
-                                .attr('href', "/storage/" + data.surveyproperty.techinal_section)
-                                .removeClass('d-none');
-                        } else {
-                            $('#editForm #technicalSection').addClass('d-none');
-                        }
-
-                        if (data.surveyproperty.administrative_approval) {
-                            $('#editForm #administrativeApproval')
-                                .attr('href', "/storage/" + data.surveyproperty
-                                    .administrative_approval)
-                                .removeClass('d-none');
-                        } else {
-                            $('#editForm #administrativeApproval').addClass('d-none');
-                        }
-
-                        if (data.surveyproperty.final_bill) {
-                            $('#editForm #finalBill')
-                                .attr('href', "/storage/" + data.surveyproperty.final_bill)
-                                .removeClass('d-none');
-                        } else {
-                            $('#editForm #finalBill').addClass('d-none');
-                        }
-
-                        if (
-                            data.surveyproperty.estimates ||
-                            data.surveyproperty.techinal_section ||
-                            data.surveyproperty.administrative_approval ||
-                            data.surveyproperty.final_bill
-                        ) {
-                            $('#filess-uploadss-sectionss').removeClass('d-none');
-                        } else {
-                            $('#filess-uploadss-sectionss').addClass('d-none');
-                        }
-
+                    } else if (data.surveyproperty.type_of_property_transfer ===
+                        'accommodation reservation') {
+                        $('#edit_files').removeClass('d-none');
+                        $('#filess-uploadss-sectionss').addClass('d-none');
                     } else {
-                        $('#editForm #tdrView, #conversionDead, #OcView, #estimatesOne, #technicalSection, #administrativeApproval, #finalBill')
-                            .addClass('d-none');
-                        $('#edit_files, #filess-uploadss-sectionss').addClass('d-none');
+                        $('#edit_files').addClass('d-none');
+                        $('#filess-uploadss-sectionss').addClass('d-none');
                     }
 
                     $("#editForm input[name='edit_model_id']").val(data.surveyproperty.id);
@@ -727,7 +649,7 @@
                     $("#editForm input[name='area']").val(data.surveyproperty.area);
                     $("#editForm input[name='length']").val(data.surveyproperty.length);
                     $("#editForm input[name='breadth']").val(data.surveyproperty.breadth);
-                    $("#editForm select[name='reservation_num']").val(data.surveyproperty
+                    $("#editForm input[name='reservation_num']").val(data.surveyproperty
                         .reservation_num);
                     $("#editForm select[name='construction_year']").val(data.surveyproperty
                         .construction_year);
@@ -970,7 +892,6 @@
     });
 </script>
 
-{{-- for the add --}}
 <script>
     $(document).ready(function() {
         $('body').on('change', '#malmata_types, #edit_malmata_types', function() {
@@ -1010,7 +931,7 @@
         });
     })
 </script>
-{{-- for the edit --}}
+
 <script>
     $(document).ready(function() {
         $('body').on('change', '#malmata_types', function() {
@@ -1050,7 +971,6 @@
     });
 </script>
 
-{{-- for the type of property transfer add --}}
 <script>
     $(document).ready(function() {
         $('#type_of_property_transfer').on('change', function() {
@@ -1070,7 +990,7 @@
         })
     })
 </script>
-{{-- for the type of property transfer edit --}}
+
 <script>
     $(document).ready(function() {
         $('body').on('change', '#edit_type_of_property_transfer', function() {
@@ -1089,7 +1009,7 @@
         });
     })
 </script>
-{{-- For the add  & Edit Area files --}}
+
 <script>
     $(document).ready(function() {
 
@@ -1109,6 +1029,7 @@
         });
     });
 </script>
+
 <script>
     function getLocation() {
         if (navigator.geolocation) {
@@ -1145,6 +1066,7 @@
         }
     }
 </script>
+
 <script>
     document.addEventListener("DOMContentLoaded", function() {
         // Automatically get location when page loads
