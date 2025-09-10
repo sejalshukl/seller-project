@@ -1,6 +1,7 @@
 <!doctype html>
-<html lang="en" data-layout="vertical" data-topbar="dark" data-sidebar="dark" data-sidebar-size="lg" data-bs-theme="{{ $themeMode }}" data-body-image="img-1" data-preloader="enable" data-sidebar-visibility="show" data-layout-style="default"
-    data-layout-width="fluid" data-layout-position="fixed">
+<html lang="en" data-layout="vertical" data-topbar="dark" data-sidebar="dark" data-sidebar-size="lg"
+    data-bs-theme="{{ $themeMode }}" data-body-image="img-1" data-preloader="enable" data-sidebar-visibility="show"
+    data-layout-style="default" data-layout-width="fluid" data-layout-position="fixed">
 
 <head>
     <meta charset="utf-8" />
@@ -42,7 +43,8 @@
 
                     <div class="row">
                         <div class="col-12">
-                            <div class="page-title-box d-sm-flex align-items-center justify-content-between bg-transparent">
+                            <div
+                                class="page-title-box d-sm-flex align-items-center justify-content-between bg-transparent">
                                 <h4 class="mb-sm-0">{{ $heading }}</h4>
 
                                 <div class="page-title-right">
@@ -53,7 +55,7 @@
                                         <li class="breadcrumb-item {{ isset($subheading) ? '' : 'active' }}">
                                             {{ $heading }}
                                         </li>
-                                        @if(isset($subheading))
+                                        @if (isset($subheading))
                                             <li class="breadcrumb-item active">
                                                 {{ $subheading }}
                                             </li>
@@ -94,8 +96,12 @@
 
 
     <!-- JAVASCRIPT -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js" integrity="sha512-AA1Bzp5Q0K1KanKKmvN/4d3IRKVlv9PYgwFPvm32nPO6QS8yH1HO7LbgB1pgiOxPtfeg5zEn2ba64MUcqJx6CA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+        integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"
+        integrity="sha512-AA1Bzp5Q0K1KanKKmvN/4d3IRKVlv9PYgwFPvm32nPO6QS8yH1HO7LbgB1pgiOxPtfeg5zEn2ba64MUcqJx6CA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="{{ asset('admin/libs/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
     <script src="{{ asset('admin/libs/simplebar/simplebar.min.js') }}"></script>
     <script src="{{ asset('admin/libs/node-waves/waves.min.js') }}"></script>
@@ -126,18 +132,22 @@
 <script>
     $(document).ready(function() {
 
-        $("#btnCancel").click(function() {
+        $("#btnCancel").click(function(e) {
+            e.preventDefault();
             $("#addContainer").slideUp();
             $("#editContainer").slideUp();
             $(this).hide();
             $("#addToTable").show();
+
+            $("#addForm")[0].reset();
+            $(".invalid").text("");
+            $(".form-control, .form-select").removeClass("is-invalid");
         });
     });
 
     $(document).ready(function() {
         $("#addToTable").click(function(e) {
             e.preventDefault();
-            // var id = $(this).attr('data-id');
             $("#addContainer").slideDown();
             $("#editContainer").slideUp();
             $("#btnCancel").show();
@@ -146,30 +156,27 @@
     });
 </script>
 
-{{-- Add / Update Form validation --}}
 <script>
     function resetErrors() {
         var form = document.getElementById('addForm');
-        if(form)
-        {
+        if (form) {
             var data = new FormData(form);
             for (var [key, value] of data) {
                 var field = key.replace('[]', '');
                 $('.' + field + '_err').text('');
-                $("[name='"+field+"']").removeClass('is-invalid');
-                $("[name='"+field+"']").addClass('is-valid');
+                $("[name='" + field + "']").removeClass('is-invalid');
+                $("[name='" + field + "']").addClass('is-valid');
             }
         }
 
         var form = document.getElementById('editForm');
-        if(form)
-        {
+        if (form) {
             var data = new FormData(form);
             for (var [key, value] of data) {
                 var field = key.replace('[]', '');
                 $('.' + field + '_err').text('');
-                $("[name='"+field+"']").removeClass('is-invalid');
-                $("[name='"+field+"']").addClass('is-valid');
+                $("[name='" + field + "']").removeClass('is-invalid');
+                $("[name='" + field + "']").addClass('is-valid');
             }
         }
     }
@@ -178,8 +185,8 @@
         $.each(msg, function(key, value) {
             var field = key.replace('[]', '');
             $('.' + field + '_err').text(value);
-            $("[name='"+field+"']").addClass('is-invalid');
-            $("[name='"+field+"']").removeClass('is-valid');
+            $("[name='" + field + "']").addClass('is-invalid');
+            $("[name='" + field + "']").removeClass('is-valid');
         });
     }
 
@@ -188,7 +195,9 @@
         $("#btnCancel").show();
         $("#addToTable").hide();
         $("#editContainer").slideDown();
-        $("html, body").animate({ scrollTop: 0 }, "slow");
+        $("html, body").animate({
+            scrollTop: 0
+        }, "slow");
     }
 </script>
 

@@ -16,63 +16,64 @@ class DashboardController extends Controller
 
     public function index()
     {
-    $types = [
-        'उद्यान',
-        'समाज मंदिर',
-        'मोकळी जागा',
-        'जिमखाना',
-        'जिम',
-        'अभ्यासिका',
-        'वाचनालय',
-        'शॉपिंग सेंटर',
-        'भाजी मार्केट',
-        'हॉल',
-        'दवाखाना',
-        'वाहन तळ',
-        'टाऊन सेंटर',
-        'शौचालय',
-        'मैदाने',
-        'शाळा',
-        'इतर',
-        'नगर भवन',
-        'महिला कल्याण केंद्र',
-        'डिस्पेंसरी'
-    ]; // Add more if needed
+        $types = [
+            'उद्यान',
+            'समाज मंदिर',
+            'मोकळी जागा',
+            'जिमखाना',
+            'जिम',
+            'अभ्यासिका',
+            'वाचनालय',
+            'शॉपिंग सेंटर',
+            'भाजी मार्केट',
+            'हॉल',
+            'दवाखाना',
+            'वाहन तळ',
+            'टाऊन सेंटर',
+            'शौचालय',
+            'मैदाने',
+            'शाळा',
+            'इतर',
+            'नगर भवन',
+            'महिला कल्याण केंद्र',
+            'डिस्पेंसरी',
+            'शॉपिंग सेंटर व भाजी मार्किट',
+            'कल्चरल सेंटर'
+        ]; // Add more if needed
 
-    $counts = [];
+        $counts = [];
 
-    foreach ($types as $type) {
-        $total = DB::table('kbmc_property_surveys')
-            ->where('malmata_types', $type)
-            ->where('is_draft', 0)
-            ->count();
+        foreach ($types as $type) {
+            $total = DB::table('kbmc_property_surveys')
+                ->where('malmata_types', $type)
+                ->where('is_draft', 0)
+                ->count();
 
-        $rented = DB::table('kbmc_property_surveys')
-            ->where('malmata_types', $type)
-            ->where('is_draft', 0)
-            ->whereRaw("TRIM(is_it_rented) = 'हो'")
-            ->count();
+            $rented = DB::table('kbmc_property_surveys')
+                ->where('malmata_types', $type)
+                ->where('is_draft', 0)
+                ->whereRaw("TRIM(is_it_rented) = 'हो'")
+                ->count();
 
-        $counts[$type] = [
-            'total' => $total,
-            'rented' => $rented,
-        ];
+            $counts[$type] = [
+                'total' => $total,
+                'rented' => $rented,
+            ];
+        }
+
+        return view('admin.dashboard', compact('counts'));
     }
-
-    return view('admin.dashboard', compact('counts'));
-  }
 
 
     public function changeThemeMode()
     {
         $mode = request()->cookie('theme-mode');
 
-        if($mode == 'dark')
+        if ($mode == 'dark')
             Cookie::queue('theme-mode', 'light', 43800);
         else
             Cookie::queue('theme-mode', 'dark', 43800);
 
         return true;
     }
-
- }
+}

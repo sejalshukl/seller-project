@@ -569,6 +569,10 @@
 <script>
     $("#buttons-datatables").on("click", ".edit-element", function(e) {
         e.preventDefault();
+        $("#editForm")[0].reset();
+        $(".invalid").text("");
+        $(".form-control, .form-select").removeClass("is-valid");
+        $(".form-control, .form-select").removeClass("is-invalid");
         var model_id = $(this).attr("data-id");
         var url = "{{ route('kbmc-proerty-survey.edit', ':model_id') }}";
         $.ajax({

@@ -778,7 +778,7 @@
                         </div>
                     </div>
                     <div class="card-footer">
-                        <button type="submit" class="btn btn-primary" id="addSubmit" name="action"
+                        <button type="submit" class="btn btn-primary" id="editSubmit" name="action"
                             value="submit">Submit</button>
                         <button type="submit" class="btn btn-primary" id="saveAsDraft" name="action"
                             value="draft">Save As Draft</button>
@@ -788,7 +788,6 @@
             </form>
         </div>
     </div>
-
 
     <div class="row">
         <div class="col-lg-12">
@@ -882,8 +881,6 @@
         </div>
     </div>
 
-
-
 </x-admin.layout>
 
 <script>
@@ -931,13 +928,14 @@
         });
     });
 </script>
+
 {{-- Add --}}
 <script>
     let clickedButton = '';
 
     // Detect which button was clicked
     $("#addSubmit, #saveAsDraft").on('click', function() {
-        clickedButton = $(this).val(); // will be either "submit" or "draft"
+        clickedButton = $(this).val();
     });
 
     $("#addForm").submit(function(e) {
@@ -945,7 +943,7 @@
         $("#addSubmit").prop('disabled', true);
 
         var formdata = new FormData(this);
-        formdata.append('action', clickedButton); // append clicked button value manually
+        formdata.append('action', clickedButton);
 
         $.ajax({
             url: '{{ route('kbmc-proerty-survey.store') }}',
@@ -975,7 +973,6 @@
                 }
             }
         });
-
     });
 </script>
 
@@ -983,6 +980,9 @@
 <script>
     $("#buttons-datatables").on("click", ".edit-element", function(e) {
         e.preventDefault();
+        $("#editForm")[0].reset();
+        $(".invalid").text("");
+        $(".form-control, .form-select").removeClass("is-invalid");
         var model_id = $(this).attr("data-id");
         var url = "{{ route('kbmc-proerty-survey.edit', ':model_id') }}";
 
@@ -1287,15 +1287,13 @@
     });
 </script>
 
-
 <!-- Update -->
 <script>
     $(document).ready(function() {
-        let clickedAction = 'submit'; // default
+        let clickedAction = 'submit';
 
-        // Capture which submit button is clicked (submit or draft)
         $('[name="action"]').click(function() {
-            clickedAction = $(this).val(); // 'submit' or 'draft'
+            clickedAction = $(this).val();
         });
 
         $("#editForm").submit(function(e) {
@@ -1304,7 +1302,7 @@
 
             var formdata = new FormData(this);
             formdata.append('_method', 'PUT');
-            formdata.append('action', clickedAction); // append action type to send to controller
+            formdata.append('action', clickedAction);
 
             var model_id = $('#edit_model_id').val();
             var url = "{{ route('kbmc-proerty-survey.update', ':model_id') }}";
@@ -1344,7 +1342,6 @@
     });
 </script>
 
-
 <!-- Delete -->
 <script>
     $("#buttons-datatables").on("click", ".rem-element", function(e) {
@@ -1352,7 +1349,6 @@
         // alert("sejalshukla");
         swal({
                 title: "Are you sure to delete this Kbmc Property Survey ?",
-                // text: "Make sure if you have filled Vendor details before proceeding further",
                 icon: "info",
                 buttons: ["Cancel", "Confirm"]
             })
@@ -1390,6 +1386,7 @@
             });
     });
 </script>
+
 {{-- for the add --}}
 <script>
     $(document).ready(function() {
@@ -1430,6 +1427,7 @@
         });
     })
 </script>
+
 {{-- for the edit --}}
 <script>
     $(document).ready(function() {
@@ -1490,6 +1488,7 @@
         })
     })
 </script>
+
 {{-- for the type of property transfer edit --}}
 <script>
     $(document).ready(function() {
@@ -1509,6 +1508,7 @@
         });
     })
 </script>
+
 {{-- For the add  & Edit Area files --}}
 <script>
     $(document).ready(function() {
@@ -1539,6 +1539,7 @@
 
     });
 </script>
+
 {{-- for the add --}}
 <script>
     function getLocation() {
@@ -1596,6 +1597,7 @@
         }
     }
 </script>
+
 {{-- for the edit --}}
 <script>
     function getLocationEdit() {
