@@ -3,6 +3,7 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\KbmcPropertySurveyController;
 
 /*
 |--------------------------------------------------------------------------
@@ -35,6 +36,8 @@ Route::middleware(['guest', 'PreventBackHistory', 'firewall.all'])->group(functi
     Route::resource('kbmc-proerty-survey',App\Http\Controllers\Admin\KbmcPropertySurveyController::class);
     Route::get('/draft',[App\Http\Controllers\Admin\KbmcPropertySurveyController::class,'draft'])->name('kbmc-proerty-survey.draft');
     Route::get('/submmited',[App\Http\Controllers\Admin\KbmcPropertySurveyController::class,'submmited'])->name('kbmc-proerty-survey.submmited');
+     // web.php
+    // Route::get('kbmcpropertysurveys/{id}/view', [KbmcPropertySurveyController::class, 'viewSurvey'])->name('kbmcpropertysurveys.view');
     // web.php
     Route::get('/get-sub-malmata/{malmataType}', [App\Http\Controllers\Admin\KbmcPropertySurveyController::class, 'getSubMalmata']);
     Route::get('/view-proerty-survey', [App\Http\Controllers\Admin\KbmcPropertySurveyController::class, 'viewProertySurvey'])->name('view-proerty-survey.view');

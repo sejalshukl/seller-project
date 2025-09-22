@@ -119,14 +119,59 @@ class KbmcPropertySurveyController extends Controller
     }
 
 
+     public function show(string $id)
+     {
+        // dd($request->all());
+      try {
+        $surveyproperty = KbmcPropertySurvey::findOrFail($id);
+        // dd($surveyproperty);
+        // Return the data as a JSON response
+        return response()->json([
+            'result' => 1,
+            'surveyproperty' => $surveyproperty
+        ]);
+      } catch (\Exception $e) {
+        // Return error response in case of failure
+        return response()->json([
+            'result' => 0,
+            'message' => 'Error retrieving kbmcproperty survey information.',
+            'error' => $e->getMessage(),
+        ]);
+    }
+   }
 
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
-    {
-        //
-    }
+//    public function show($id)
+// {
+//     $property = KbmcPropertySurvey::find($id);
+
+//     if (!$property) {
+//         return response()->json(['error' => 'Property not found'], 404);
+//     }
+
+//     return response()->json([
+//         'Malmata Types' => $property->malmata_types,
+//         'Ward' => $property->ward,
+//         'Address' => $property->address,
+//         'Survey Number' => $property->survey_no,
+//         'Group Number' => $property->group_no,
+//         'Part Number' => $property->part_no,
+//         'State Of Affairs' => $property->state_of_affairs,
+//         'Compound Wall' => $property->compound_wall,
+//         'Eligible To Admission' => $property->is_eligible_to_admission,
+//         'Area' => $property->area,
+//         'Property Layout' => $property->property_layout,
+//         'Other Information' => $property->other_information,
+//         'Construction Year' => $property->construction_year,
+//         'Geo Location' => $property->geo_location,
+//         // Add more fields if needed
+//     ]);
+// }
+
+
+
 
     /**
      * Show the form for editing the specified resource.
