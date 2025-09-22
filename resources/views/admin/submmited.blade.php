@@ -1,6 +1,6 @@
 <x-admin.layout>
-    <x-slot name="title">Kbmc Draft Survey</x-slot>
-    <x-slot name="heading">Kbmc Draft Survey</x-slot>
+    <x-slot name="title">Kbmc Submitted Survey</x-slot>
+    <x-slot name="heading">Kbmc Submitted Survey</x-slot>
     {{-- <x-slot name="subheading">Test</x-slot> --}}
 
 
@@ -110,6 +110,51 @@
                                     </tbody>
                                 </table>
                             </div>
+                             <div id="additional-info-table" class="mt-4">
+                                    <h5 class="modal-title" id="vehicalModelLabel">Kbmc Property Survey(Image Documents)</h5>
+
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>Property Layout/मालमत्ता लेआउट</th>
+                                            <th>Survey Number Doc/सर्वे क्र</th>
+                                            <th>7/12 / ७/१२</th>
+                                            <th>Photo 1 </th>
+                                            <th>Photo 2</th>
+                                            <th>Photo 3</th>
+                                            <th>Photo 4</th>
+                                            <th>Other Documents</th>
+                                            {{-- <th>Oc-Cc file</th>
+                                            <th>Conversion Deed</th>
+                                            <th>TDR Documents</th> --}}
+                                        </tr>
+                                    </thead>
+                                    <tbody id="PropertyInformaticsStatsModel">
+                                    </tbody>
+                                </table>
+                            </div>
+                             <div id="additional-info-table" class="mt-4">
+                                    <h5 class="modal-title" id="vehicalModelLabel">Kbmc Property Survey(Image Documents)</h5>
+
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>Oc-Cc Document</th>
+                                            <th>Conversion Deed</th>
+                                            <th>Tdr Documents</th>
+                                            <th>Estimation</th>
+                                            <th>Technical Sanction</th>
+                                            <th>Administrative Approval</th>
+                                            <th>Final Bill</th>
+                                            {{-- <th>Oc-Cc file</th>
+                                            <th>Conversion Deed</th>
+                                            <th>TDR Documents</th> --}}
+                                        </tr>
+                                    </thead>
+                                    <tbody id="PropertyInformaticsStaticssModel">
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -167,6 +212,35 @@
 
                     $('#PropertyInformaticsModel').html(additionalDetailsHtml);
 
+                     let additionalInfoDetailsHtml = `
+                        <tr>
+                            <td><a href="{{ asset('storage/') }}/${data.surveyproperty.property_layout ?? 'N/A'}" target="_blank" class="view-docs">View Docs</a></td>
+                            <td><a href="{{ asset('storage/') }}/${data.surveyproperty.survey_no_doc ?? 'N/A'}" target="_blank" class="view-docs">View Docs</a></td>
+                            <td><a href="{{ asset('storage/') }}/${data.surveyproperty.seven_tewelve ?? 'N/A'}" target="_blank" class="view-docs">View Docs</a></td>
+                            <td><a href="{{ asset('storage/') }}/${data.surveyproperty.pic_one ?? 'N/A'}" target="_blank" class="view-docs">View Docs</a></td>
+                            <td><a href="{{ asset('storage/') }}/${data.surveyproperty.pic_two ?? 'N/A'}" target="_blank" class="view-docs">View Docs</a></td>
+                            <td><a href="{{ asset('storage/') }}/${data.surveyproperty.pic_three ?? 'N/A'}" target="_blank" class="view-docs">View Docs</a></td>
+                            <td><a href="{{ asset('storage/') }}/${data.surveyproperty.pic_four ?? 'N/A'}" target="_blank" class="view-docs">View Docs</a></td>
+                            <td><a href="{{ asset('storage/') }}/${data.surveyproperty.other_doc ?? 'N/A'}" target="_blank" class="view-docs">View Docs</a></td>
+                        </tr>
+                    `;
+
+                    $('#PropertyInformaticsStatsModel').html(additionalInfoDetailsHtml);
+
+                      let additionalInfoStatsDetailsHtml = `
+                        <tr>
+                            <td><a href="{{ asset('storage/') }}/${data.surveyproperty.oc_cc_doc ?? 'N/A'}" target="_blank" class="view-docs">View Docs</a></td>
+                            <td><a href="{{ asset('storage/') }}/${data.surveyproperty.conversion_deed ?? 'N/A'}" target="_blank" class="view-docs">View Docs</a></td>
+                            <td><a href="{{ asset('storage/') }}/${data.surveyproperty.tdr_documents ?? 'N/A'}" target="_blank" class="view-docs">View Docs</a></td>
+                            <td><a href="{{ asset('storage/') }}/${data.surveyproperty.estimates ?? 'N/A'}" target="_blank" class="view-docs">View Docs</a></td>
+                            <td><a href="{{ asset('storage/') }}/${data.surveyproperty.techinal_section ?? 'N/A'}" target="_blank" class="view-docs">View Docs</a></td>
+                            <td><a href="{{ asset('storage/') }}/${data.surveyproperty.administrative_approval?? 'N/A'}" target="_blank" class="view-docs">View Docs</a></td>
+                            <td><a href="{{ asset('storage/') }}/${data.surveyproperty.final_bill ?? 'N/A'}" target="_blank" class="view-docs">View Docs</a></td>
+
+                        </tr>
+                    `;
+
+                    $('#PropertyInformaticsStaticssModel').html(additionalInfoStatsDetailsHtml);
 
                     } else {
                         swal("Error!", data.error, "error");
