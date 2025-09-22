@@ -3,9 +3,6 @@
     <x-slot name="heading">Kbmc Submitted Survey</x-slot>
     {{-- <x-slot name="subheading">Test</x-slot> --}}
 
-
-
-
             <div class="row">
                 <div class="col-lg-12">
                     <div class="card">
@@ -158,7 +155,7 @@
                         </div>
                     </div>
                 </div>
-            </div>
+
 
 
 
