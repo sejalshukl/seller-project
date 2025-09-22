@@ -42,21 +42,13 @@ class KbmcPropertySurveyController extends Controller
     public function store(StoreKbmcPropertySurvey $request)
     {
         try {
-            // DB::beginTransaction();
-            // dd($request->all());
-            // Get validated input
             $input = $request->validated();
-            // dd($input);
-            //  Log::info('input',[$input]);
-            // Check action
             if ($request->input('action') === 'submit') {
                 $input['is_draft'] = 0; // Submit button clicked
             } else {
                 $input['is_draft'] = 1; // Draft or fallback
 
             }
-            //  Log::info('input 53',[$input]);
-            // Create record
 
             $imageFields = [
                 'pic_one',

@@ -265,14 +265,14 @@
                                 <label for="lattitude" class="col-form-label">Lattitude <span
                                         class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="lattitude" name="lattitude"
-                                    placeholder="Enter lattitude" value="{{ $record->lattitude ?? '' }}">
+                                    placeholder="Enter lattitude" value="{{ $record->lattitude ?? '' }}" onchange="updateAddressFromCoords()">
                                 <span class="text-danager invalid lattitude_err"></span>
                             </div>
                             <div class="col-md-4">
                                 <label for="longitude" class="col-form-label">Longitude <span
                                         class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="longitude" name="longitude"
-                                    placeholder="Enter longitude" value="{{ $record->longitude ?? '' }}">
+                                    placeholder="Enter longitude" value="{{ $record->longitude ?? '' }}" onchange="updateAddressFromCoords()">
                                 <span class="text-danager invalid longitude_err"></span>
                             </div>
                             <div class="col-md-4">
@@ -365,7 +365,8 @@
                                     <span class="text-danger invalid estimates_err"></span>
                                 </div>
                                 <div class="col-md-4">
-                                    <label class="col-form-label" for="techinal_section">Technical Sanction/तांत्रिक मान्यता<span class="text-danger">*</span></label>
+                                    <label class="col-form-label" for="techinal_section">Technical Sanction/तांत्रिक
+                                        मान्यता<span class="text-danger">*</span></label>
                                     <input type="file" class="form-control" id="techinal_section"
                                         name="techinal_section" type="text"
                                         placeholder="Enter technical sanction">
@@ -374,7 +375,8 @@
                                     <span class="text-danger invalid techinal_section_err"></span>
                                 </div>
                                 <div class="col-md-4">
-                                    <label class="col-form-label" for="administrative_approval">Administrative Approval/प्रशासकीय मान्यता<span class="text-danger">*</span></label>
+                                    <label class="col-form-label" for="administrative_approval">Administrative
+                                        Approval/प्रशासकीय मान्यता<span class="text-danger">*</span></label>
                                     <input type="file" class="form-control" id="administrative_approval"
                                         name="administrative_approval" type="text"
                                         placeholder="Enter administrative approval">
@@ -466,6 +468,7 @@
                                     <th>Is Eligible To Admission/योग्य प्रवेश उपलब्ध आहे का?</th>
                                     <th>Area/क्षेत्रफळ</th>
                                     <th>Type Of Property Transfer/मालमत्ता हस्तांतरित प्रकार</th>
+                                    <th>Reservation No/आरक्षण क्रमांक</th>
                                     <th>Construction Year/बांधकाम वर्ष</th>
                                     <th>Geo Locaton</th>
                                     <th>Other Information/इतर माहिती</th>
@@ -487,6 +490,7 @@
                                         <td>{{ $surveypropertys->is_eligible_to_admission }}</td>
                                         <td>{{ $surveypropertys->area }}</td>
                                         <td>{{ $surveypropertys->type_of_property_transfer }}</td>
+                                        <td>{{ $surveypropertys->reservation_num }}</td>
                                         <td>{{ $surveypropertys->construction_year }}</td>
                                         <td>{{ $surveypropertys->geo_location }}</td>
                                         <td>{{ $surveypropertys->other_information }}</td>
@@ -515,10 +519,60 @@
     </div>
 
 </x-admin.layout>
+<script>
+    $(document).ready(function() {
+        if ($.fn.DataTable.isDataTable('#buttons-datatables')) {
+            $('#buttons-datatables').DataTable().destroy();
+        }
+
+        $('#buttons-datatables').DataTable({
+            // responsive: true,
+            // scrollX: false,
+            pageLength: 10,
+            lengthMenu: [5, 10, 25, 50, 100],
+            dom: 'Bfrtip',
+            buttons: ['copy', 'csv', 'excel', 'pdf', 'print'],
+            columnDefs: [{
+                    targets: [0],
+                    visible: true
+                },
+                {
+                    targets: [1],
+                    visible: true
+                },
+                {
+                    targets: [4],
+                    visible: true
+                },
+                {
+                    targets: [8],
+                    visible: true
+                },
+                {
+                    targets: [10],
+                    visible: true
+                },
+                {
+                    targets: [15],
+                    visible: true
+                },
+                {
+                    targets: '_all',
+                    visible: false
+                }
+            ]
+        });
+    });
+</script>
+
 <!-- Edit -->
 <script>
     $("#buttons-datatables").on("click", ".edit-element", function(e) {
         e.preventDefault();
+        $("#editForm")[0].reset();
+        $(".invalid").text("");
+        $(".form-control, .form-select").removeClass("is-valid");
+        $(".form-control, .form-select").removeClass("is-invalid");
         var model_id = $(this).attr("data-id");
         var url = "{{ route('kbmc-proerty-survey.edit', ':model_id') }}";
         $.ajax({
@@ -562,100 +616,16 @@
                     $("#editForm select[name='sub_malmata']").html(subOptionHtml);
 
                     if (data.surveyproperty.type_of_property_transfer ===
-                        "accommodation reservation") {
-
-                        $('#editForm #estimatesOne, #technicalSection, #administrativeApproval, #finalBill')
-                            .addClass('d-none');
-                        $('#filess-uploadss-sectionss').addClass('d-none');
-
-                        if (data.surveyproperty.tdr_documents) {
-                            $('#editForm #tdrView')
-                                .attr('href', "/storage/" + data.surveyproperty.tdr_documents)
-                                .removeClass('d-none');
-                        } else {
-                            $('#editForm #tdrView').addClass('d-none');
-                        }
-
-                        if (data.surveyproperty.conversion_deed) {
-                            $('#editForm #conversionDead')
-                                .attr('href', "/storage/" + data.surveyproperty.conversion_deed)
-                                .removeClass('d-none');
-                        } else {
-                            $('#editForm #conversionDead').addClass('d-none');
-                        }
-
-                        if (data.surveyproperty.oc_cc_doc) {
-                            $('#editForm #OcView')
-                                .attr('href', "/storage/" + data.surveyproperty.oc_cc_doc)
-                                .removeClass('d-none');
-                        } else {
-                            $('#editForm #OcView').addClass('d-none');
-                        }
-
-                        if (
-                            data.surveyproperty.tdr_documents ||
-                            data.surveyproperty.conversion_deed ||
-                            data.surveyproperty.oc_cc_doc
-                        ) {
-                            $('#edit_files').removeClass('d-none');
-                        } else {
-                            $('#edit_files').addClass('d-none');
-                        }
-
-                    } else if (data.surveyproperty.type_of_property_transfer ===
-                        "कु.ब.न.प. द्वारे बांधलेले") {
-
-                        $('#editForm #tdrView, #conversionDead, #OcView').addClass('d-none');
+                        'कु.ब.न.प. द्वारे बांधलेले') {
+                        $('#filess-uploadss-sectionss').removeClass('d-none');
                         $('#edit_files').addClass('d-none');
-
-                        if (data.surveyproperty.estimates) {
-                            $('#editForm #estimatesOne')
-                                .attr('href', "/storage/" + data.surveyproperty.estimates)
-                                .removeClass('d-none');
-                        } else {
-                            $('#editForm #estimatesOne').addClass('d-none');
-                        }
-
-                        if (data.surveyproperty.techinal_section) {
-                            $('#editForm #technicalSection')
-                                .attr('href', "/storage/" + data.surveyproperty.techinal_section)
-                                .removeClass('d-none');
-                        } else {
-                            $('#editForm #technicalSection').addClass('d-none');
-                        }
-
-                        if (data.surveyproperty.administrative_approval) {
-                            $('#editForm #administrativeApproval')
-                                .attr('href', "/storage/" + data.surveyproperty
-                                    .administrative_approval)
-                                .removeClass('d-none');
-                        } else {
-                            $('#editForm #administrativeApproval').addClass('d-none');
-                        }
-
-                        if (data.surveyproperty.final_bill) {
-                            $('#editForm #finalBill')
-                                .attr('href', "/storage/" + data.surveyproperty.final_bill)
-                                .removeClass('d-none');
-                        } else {
-                            $('#editForm #finalBill').addClass('d-none');
-                        }
-
-                        if (
-                            data.surveyproperty.estimates ||
-                            data.surveyproperty.techinal_section ||
-                            data.surveyproperty.administrative_approval ||
-                            data.surveyproperty.final_bill
-                        ) {
-                            $('#filess-uploadss-sectionss').removeClass('d-none');
-                        } else {
-                            $('#filess-uploadss-sectionss').addClass('d-none');
-                        }
-
+                    } else if (data.surveyproperty.type_of_property_transfer ===
+                        'accommodation reservation') {
+                        $('#edit_files').removeClass('d-none');
+                        $('#filess-uploadss-sectionss').addClass('d-none');
                     } else {
-                        $('#editForm #tdrView, #conversionDead, #OcView, #estimatesOne, #technicalSection, #administrativeApproval, #finalBill')
-                            .addClass('d-none');
-                        $('#edit_files, #filess-uploadss-sectionss').addClass('d-none');
+                        $('#edit_files').addClass('d-none');
+                        $('#filess-uploadss-sectionss').addClass('d-none');
                     }
 
                     $("#editForm input[name='edit_model_id']").val(data.surveyproperty.id);
@@ -683,7 +653,7 @@
                     $("#editForm input[name='area']").val(data.surveyproperty.area);
                     $("#editForm input[name='length']").val(data.surveyproperty.length);
                     $("#editForm input[name='breadth']").val(data.surveyproperty.breadth);
-                    $("#editForm select[name='reservation_num']").val(data.surveyproperty
+                    $("#editForm input[name='reservation_num']").val(data.surveyproperty
                         .reservation_num);
                     $("#editForm select[name='construction_year']").val(data.surveyproperty
                         .construction_year);
@@ -774,7 +744,6 @@
                     } else {
                         $('#sevenTewelveEditViewFile').attr('href', '#').addClass('d-none');
                     }
-
 
                     if (data.surveyproperty.pic_one) {
                         $('#picOneEditViewFile').attr('href', "{{ asset('storage') }}/" + data
@@ -926,7 +895,6 @@
     });
 </script>
 
-{{-- for the add --}}
 <script>
     $(document).ready(function() {
         $('body').on('change', '#malmata_types, #edit_malmata_types', function() {
@@ -966,7 +934,7 @@
         });
     })
 </script>
-{{-- for the edit --}}
+
 <script>
     $(document).ready(function() {
         $('body').on('change', '#malmata_types', function() {
@@ -1006,7 +974,6 @@
     });
 </script>
 
-{{-- for the type of property transfer add --}}
 <script>
     $(document).ready(function() {
         $('#type_of_property_transfer').on('change', function() {
@@ -1026,7 +993,7 @@
         })
     })
 </script>
-{{-- for the type of property transfer edit --}}
+
 <script>
     $(document).ready(function() {
         $('body').on('change', '#edit_type_of_property_transfer', function() {
@@ -1045,7 +1012,7 @@
         });
     })
 </script>
-{{-- For the add  & Edit Area files --}}
+
 <script>
     $(document).ready(function() {
 
@@ -1065,7 +1032,8 @@
         });
     });
 </script>
-<script>
+
+{{-- <script>
     function getLocation() {
         if (navigator.geolocation) {
             navigator.geolocation.getCurrentPosition(
@@ -1100,10 +1068,10 @@
             alert("Geolocation is not supported by this browser.");
         }
     }
-</script>
+</script> --}}
+
 <script>
     document.addEventListener("DOMContentLoaded", function() {
-        // Automatically get location when page loads
         getLocationEdit();
     });
 
@@ -1123,19 +1091,10 @@
         let lat = position.coords.latitude;
         let lon = position.coords.longitude;
 
-        // Set latitude & longitude
         document.getElementById("lattitude").value = lat;
         document.getElementById("longitude").value = lon;
 
-        // Reverse geocoding to get address
-        fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json`)
-            .then(response => response.json())
-            .then(data => {
-                if (data && data.display_name) {
-                    document.getElementById("geo_location").value = data.display_name;
-                }
-            })
-            .catch(err => console.error("Error fetching address:", err));
+        updateAddress(lat, lon);
     }
 
     function showErrorEdit(error) {
@@ -1152,5 +1111,23 @@
             default:
                 alert("Unknown error occurred.");
         }
+    }
+
+    function updateAddressFromCoords() {
+        let lat = document.getElementById("lattitude").value;
+        let lon = document.getElementById("longitude").value;
+
+        updateAddress(lat, lon);
+    }
+
+    function updateAddress(lat, lon) {
+        fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json`)
+            .then(response => response.json())
+            .then(data => {
+                if (data && data.display_name) {
+                    document.getElementById("geo_location").value = data.display_name;
+                }
+            })
+            .catch(err => console.error("Error fetching address:", err));
     }
 </script>

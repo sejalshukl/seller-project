@@ -535,7 +535,7 @@
                 '_token': "{{ csrf_token() }}"
             },
             success: function(data, textStatus, jqXHR) {
-
+                console.log(data);
                 if (!data.error) {
                     $("#editForm input[name='edit_model_id']").val(data.user.id);
                     $("#edit_role").html(data.roleHtml);
